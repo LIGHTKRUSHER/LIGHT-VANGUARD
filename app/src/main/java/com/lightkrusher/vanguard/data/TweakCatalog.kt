@@ -225,7 +225,7 @@ val VANGUARD_TWEAKS: List<TweakDef> = listOf(
 "cmd package compile --reset com.mobile.legends"
 )
 )
-val PRESET_TWEAK_IDS: Map<String, Set> = mapOf(
+val PRESET_TWEAK_IDS: Map<String, Set<String>> = mapOf(
 "Balanced" to setOf(
 "anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
 ),
