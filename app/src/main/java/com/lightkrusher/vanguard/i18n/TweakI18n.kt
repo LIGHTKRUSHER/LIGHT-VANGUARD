@@ -61,7 +61,10 @@ private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
         "thermal_status" to ("温度ステータス通常固定" to "thermalservice の上書き状態を 0 (通常) にします。"),
         "app_standby" to ("アプリスタンバイ有効" to "低頻度アプリのバックグラウンド動作を制限します。"),
         "storage_fstrim" to ("ストレージ TRIM 最適化" to "内蔵ストレージの空きブロック整理 (fstrim) を実行します。"),
-        "art_dexopt_bg" to ("ART 背景 Dexopt 実行" to "Android のバイトコード最適化ジョブを実行します。")
+        "art_dexopt_bg" to ("ART 背景 Dexopt 実行" to "Android のバイトコード最適化ジョブを実行します。"),
+        "game_mode" to ("パッケージ別ゲームモード" to "指定したゲームパッケージの Android Game Mode を切り替えます。"),
+        "game_overlay" to ("ゲーム描画解像度ダウン検証" to "ゲーム内部の描画倍率を下げます (fps= は Android 13+ で有効)。"),
+        "compile_game" to ("ゲーム個別 ART コンパイル" to "指定ゲーム 1 本のバイトコードを最適化して読み込みを軽くします。")
     ),
     "zh" to mapOf(
         "anim_scale" to ("系统动画缩放 0.5x" to "将窗口过渡与系统动画速度加快至 0.5x。"),
@@ -83,7 +86,10 @@ private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
         "thermal_status" to ("温控状态设为正常" to "将 thermalservice 覆盖状态设为 0。"),
         "app_standby" to ("启用应用待机" to "限制不常用应用的后台活动。"),
         "storage_fstrim" to ("存储 TRIM 整理" to "对内部闪存执行空闲块清理 (fstrim)。"),
-        "art_dexopt_bg" to ("ART 后台 Dexopt 编译" to "触发系统后台字节码优化任务。")
+        "art_dexopt_bg" to ("ART 后台 Dexopt 编译" to "触发系统后台字节码优化任务。"),
+        "game_mode" to ("单包游戏模式" to "为指定游戏包名设置 Android Game Mode 配置文件。"),
+        "game_overlay" to ("游戏渲染分辨率缩放" to "降低指定游戏内部渲染比例 (fps= 仅 Android 13+ 生效)。"),
+        "compile_game" to ("单游戏 ART 编译优化" to "仅编译指定游戏包名的字节码以减轻加载压力。")
     ),
     "es" to mapOf(
         "anim_scale" to ("Escala de animación 0.5x" to "Acelera las transiciones y animaciones del sistema a 0.5x."),
@@ -105,7 +111,10 @@ private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
         "thermal_status" to ("Estado térmico en normal" to "Ajusta thermalservice override-status a 0."),
         "app_standby" to ("Activar App Standby" to "Limita apps poco usadas en segundo plano."),
         "storage_fstrim" to ("Optimización TRIM interna" to "Ejecuta limpieza de bloques libres (fstrim)."),
-        "art_dexopt_bg" to ("Compilación ART Dexopt" to "Ejecuta la optimización de bytecode en segundo plano.")
+        "art_dexopt_bg" to ("Compilación ART Dexopt" to "Ejecuta la optimización de bytecode en segundo plano."),
+        "game_mode" to ("Modo de juego por paquete" to "Configura el perfil Android Game Mode del paquete elegido."),
+        "game_overlay" to ("Downscale de resolución de juego" to "Reduce la escala interna del juego (fps= activo en Android 13+)."),
+        "compile_game" to ("Compilación ART de un juego" to "Compila el bytecode solo del juego elegido para cargar más fluido.")
     ),
     "pt" to mapOf(
         "anim_scale" to ("Escala de animação 0.5x" to "Acelera transições e animações do sistema para 0.5x."),
@@ -127,29 +136,35 @@ private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
         "thermal_status" to ("Status térmico normal" to "Define thermalservice override-status para 0."),
         "app_standby" to ("Ativar App Standby" to "Restringe apps pouco usados em segundo plano."),
         "storage_fstrim" to ("Otimização TRIM interna" to "Executa limpeza de blocos livres (fstrim)."),
-        "art_dexopt_bg" to ("Compilação ART Dexopt" to "Dispara otimização de bytecode em segundo plano.")
+        "art_dexopt_bg" to ("Compilação ART Dexopt" to "Dispara otimização de bytecode em segundo plano."),
+        "game_mode" to ("Modo de jogo por pacote" to "Define o perfil Android Game Mode para o pacote alvo."),
+        "game_overlay" to ("Downscale de resolução do jogo" to "Reduz a escala interna de renderização (fps= no Android 13+)."),
+        "compile_game" to ("Compilação ART de um jogo" to "Compila o bytecode apenas do jogo alvo para carregamento mais leve.")
     ),
     "ru" to mapOf(
         "anim_scale" to ("Масштаб анимаций 0.5x" to "Ускоряет переходы окон и системные анимации до 0.5x."),
-        "refresh_rate" to ("Фиксация высокой герцовки" to "Задаёт верхнюю и нижнюю частоту экрана 90 Гц."),
-        "pointer_speed" to ("Отклик касания и указателя" to "Повышает скорость реакции указателя и тача."),
-        "window_blur" to ("Отключить размытие окон" to "Снижает нагрузку на композитор без блюра."),
-        "fixed_perf" to ("Фиксированная производительность" to "Включает режим через службу питания Android."),
-        "adaptive_power" to ("Отключить адаптивную экономию" to "Снижает риск резкого сброса частот в играх."),
-        "low_power_off" to ("Держать энергосбережение выкл." to "Сбрасывает флаг low_power в 0 для ровных частот."),
-        "stay_awake_usb" to ("Не гасить экран на зарядке" to "Экран остаётся активным при подключённом питании."),
-        "hwui_renderer" to ("Рендерер HWUI Skiavk" to "Переводит отрисовку интерфейса HWUI на Vulkan."),
-        "gpu_driver_opt" to ("Обновляемый драйвер GPU" to "Разрешает выбор обновляемого графического драйвера."),
-        "hw_overlays" to ("Композиция GPU SurfaceFlinger" to "Направляет сборку слоёв через GPU SurfaceFlinger."),
-        "shader_cache" to ("Многопоточный Skia GLES" to "Включает многопоточный путь для тяжёлых шейдеров."),
-      "phantom_procs" to ("Лимит Phantom Process 128" to "Повышает лимит фоновых процессов от закрытия."),
+"refresh_rate" to ("Фиксация высокой герцовки" to "Задаёт верхнюю и нижнюю частоту экрана 90 Гц."),
+"pointer_speed" to ("Отклик касания и указателя" to "Повышает скорость реакции указателя и тача."),
+"window_blur" to ("Отключить размытие окон" to "Снижает нагрузку на композитор без блюра."),
+"fixed_perf" to ("Фиксированная производительность" to "Включает режим через службу питания Android."),
+"adaptive_power" to ("Отключить адаптивную экономию" to "Снижает риск резкого сброса частот в играх."),
+"low_power_off" to ("Держать энергосбережение выкл." to "Сбрасывает флаг low_power в 0 для ровных частот."),
+"stay_awake_usb" to ("Не гасить экран на зарядке" to "Экран остаётся активным при подключённом питании."),
+"hwui_renderer" to ("Рендерер HWUI Skiavk" to "Переводит отрисовку интерфейса HWUI на Vulkan."),
+"gpu_driver_opt" to ("Обновляемый драйвер GPU" to "Разрешает выбор обновляемого графического драйвера."),
+"hw_overlays" to ("Композиция GPU SurfaceFlinger" to "Направляет сборку слоёв через GPU SurfaceFlinger."),
+"shader_cache" to ("Многопоточный Skia GLES" to "Включает многопоточный путь для тяжёлых шейдеров."),
+"phantom_procs" to ("Лимит Phantom Process 128" to "Повышает лимит фоновых процессов от закрытия."),
 "cached_freezer" to ("Заморозка кэш-приложений" to "Замораживает фоновые приложения для экономии CPU."),
 "wifi_scan_throttle" to ("Ограничение скана Wi-Fi" to "Уменьшает частый фоновый поиск сетей Wi-Fi."),
 "ble_scan_off" to ("Отключить фоновый BLE-скан" to "Останавливает BLE-поиск при выключенном Bluetooth."),
 "thermal_status" to ("Сброс термостатуса в норму" to "Устанавливает thermalservice override-status в 0."),
 "app_standby" to ("Включить App Standby" to "Ограничивает фон редко используемых приложений."),
 "storage_fstrim" to ("TRIM-оптимизация памяти" to "Запускает очистку свободных блоков накопителя."),
-"art_dexopt_bg" to ("Фоновая компиляция ART" to "Запускает оптимизацию байт-кода приложений.")
+"art_dexopt_bg" to ("Фоновая компиляция ART" to "Запускает оптимизацию байт-кода приложений."),
+"game_mode" to ("Игровой режим для пакета" to "Задаёт профиль Android Game Mode для выбранной игры."),
+"game_overlay" to ("Снижение разрешения рендера" to "Уменьшает внутренний масштаб рендера (fps= на Android 13+)."),
+"compile_game" to ("ART-компиляция одной игры" to "Компилирует байт-код выбранного пакета для плавной загрузки.")
 )
 )
 fun TweakItem.localizedCategory(langCode: String): String = when (langCode) {
