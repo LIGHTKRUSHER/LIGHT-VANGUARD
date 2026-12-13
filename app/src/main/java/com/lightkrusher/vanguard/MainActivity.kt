@@ -47,7 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.lightkrusher.vanguard.data.StubVanguardBackend
+import com.lightkrusher.vanguard.data.ShizukuVanguardBackend
 import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.i18n.stringsFor
 import com.lightkrusher.vanguard.model.AppTab
@@ -73,7 +73,7 @@ import kotlin.math.sin
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val backend: VanguardBackend = StubVanguardBackend()
+        val backend: VanguardBackend = ShizukuVanguardBackend(applicationContext)
         setContent {
             VanguardApp(backend = backend)
         }
@@ -217,15 +217,18 @@ fun VanguardApp(backend: VanguardBackend) {
                         shape = RoundedCornerShape(99.dp),
                         color = Color(0xD90B1122),
                         border = BorderStroke(1.dp, colors.cardBorder),
-                        modifier = Modifier.clickable { backend.requestShizukuPermission() }
+                        modifier = Modifier.clickable {
+                            backend.requestShizukuPermission()
+                            telemetry = backend.getTelemetry()
+                        }
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Box(
-                             modifier = Modifier
+) {
+Box(
+modifier = Modifier
 .size(8.dp)
 .clip(CircleShape)
 .background(dotColor)
@@ -286,11 +289,11 @@ activeProfile = "Default"
 catalog = catalog.map { it.copy(active = false) }
 toastText = "Restore selesai ($count)"
 },
-onExportPreset = {
+    onExportPreset = {
 presetJson = backend.exportPresetJson(activeProfile)
 toastText = "Preset JSON siap disalin."
 },
-    onImportPreset = {
+onImportPreset = {
 val raw = presetJson.trim()
 if (raw.isEmpty()) {
 toastText = "Tempel JSON preset dulu."
@@ -365,7 +368,7 @@ modifier = Modifier
 .padding(WindowInsets.navigationBars.asPaddingValues())
 .padding(horizontal = 10.dp, vertical = 8.dp)
 ) {
-    Row(
+Row(
 modifier = Modifier.padding(6.dp),
 horizontalArrangement = Arrangement.spacedBy(4.dp)
 ) {
