@@ -1,24 +1,81 @@
 package com.lightkrusher.vanguard.ui.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lightkrusher.vanguard.R
 import com.lightkrusher.vanguard.ui.components.AccentPanelCard
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 
 @Composable
 fun AboutScreen() {
     val colors = LocalVanguardColors.current
+    val uriHandler = LocalUriHandler.current
+
     AccentPanelCard {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("LIGHT Vanguard v1.0.0", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text)
-            Text("Developer: LightKrusher", fontSize = 12.sp, color = colors.muted)
-            Text("Telegram: t.me/lightkrushercommunity", fontSize = 12.sp, color = colors.accent)
-            Text("MagiskModule: https://magiskmodule.com", fontSize = 12.sp, color = colors.accent)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.dev),
+                contentDescription = "LightKrusher",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(84.dp)
+                    .clip(CircleShape)
+                    .border(2.dp, colors.accent, CircleShape)
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = "LIGHT Vanguard v1.0.0",
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = colors.text
+            )
+            Text(
+                text = "Developer: LightKrusher",
+                fontSize = 12.sp,
+                color = colors.muted
+            )
+            Text(
+                text = "Telegram: t.me/lightkrushercommunity",
+                fontSize = 12.sp,
+                color = colors.accent,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable {
+                    runCatching { uriHandler.openUri("https://t.me") }
+                }
+            )
+            Text(
+                text = "MagiskModule: https://magiskmodule.com",
+                fontSize = 12.sp,
+                color = colors.accent,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable {
+                    runCatching { uriHandler.openUri("https://magiskmodule.com") }
+                }
+            )
         }
     }
 }
