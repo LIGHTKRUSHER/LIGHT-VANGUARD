@@ -1,0 +1,334 @@
+package com.lightkrusher.vanguard.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.lightkrusher.vanguard.i18n.UiStrings
+import com.lightkrusher.vanguard.model.MotionMode
+import com.lightkrusher.vanguard.model.manualSpecFor
+import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
+
+@Composable
+fun VanguardOrbBackground(motionMode: MotionMode) {
+    val colors = LocalVanguardColors.current
+    var tick by remember { mutableFloatStateOf(0f) }
+
+    LaunchedEffect(motionMode) {
+        if (motionMode == MotionMode.REDUCED) return@LaunchedEffect
+        var start = 0L
+        while (true) {
+            withFrameNanos { now ->
+                if (start == 0L) start = now
+                tick = (now - start) / 1_000_000_000f
+            }
+        }
+    }
+
+    Canvas(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(Color(0xFF0D1B36), colors.bg0),
+                    center = Offset(180f, 120f),
+                    radius = 1200f
+                )
+            )
+    ) {
+        if (motionMode == MotionMode.REDUCED) return@Canvas
+        for (i in 0 until 14) {
+            val baseX = (i * 0.19f) % 1f
+            val baseY = (i * 0.31f) % 1f
+            val vx = (if (i % 2 == 0) 1f else -1f) * (0.011f + (i % 5) * 0.0024f)
+            val vy = (if (i % 3 == 0) 1f else -1f) * (0.0085f + (i % 4) * 0.0018f)
+            val rawX = ((baseX + vx * tick) % 2f + 2f) % 2f
+            val rawY = ((baseY + vy * tick) % 2f + 2f) % 2f
+            val x = if (rawX > 1f) 2f - rawX else rawX
+            val y = if (rawY > 1f) 2f - rawY else rawY
+            val radius = (1.4f + (i % 4) * 0.7f).dp.toPx()
+            drawCircle(
+                color = colors.accent.copy(alpha = 0.24f),
+                radius = radius,
+                center = Offset(x * size.width, y * size.height)
+            )
+        }
+    }
+}
+
+@Composable
+fun AccentPanelCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = LocalVanguardColors.current
+    val shape = RoundedCornerShape(14.dp)
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .drawBehind {
+                drawRect(
+                    color = colors.accent,
+                    topLeft = Offset.Zero,
+                    size = Size(3.dp.toPx(), size.height)
+                )
+            },
+        shape = shape,
+        color = colors.card,
+        border = BorderStroke(1.dp, colors.cardBorder)
+    ) {
+        Column(modifier = Modifier.padding(12.dp), content = content)
+    }
+}
+
+@Composable
+fun PipMeterRow(label: String, filled: Int) {
+    val colors = LocalVanguardColors.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = label, fontSize = 8.5.sp, color = colors.muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            for (i in 1..5) {
+                Box(
+                    modifier = Modifier
+                        .width(7.dp)
+                        .height(3.5.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(
+                            if (i <= filled) colors.accent else Color.White.copy(alpha = 0.14f)
+                        )
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LearnMoreDialog(
+    title: String,
+    desc: String,
+    isOn: Boolean,
+    isFavorite: Boolean,
+    initialManualValue: String?,
+    strings: UiStrings,
+    onToggleFavorite: () -> Unit,
+    onApplyManual: (value: String, command: String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val colors = LocalVanguardColors.current
+    val spec = remember(title) { manualSpecFor(title) }
+    var picked by remember(title, initialManualValue) {
+        mutableStateOf(initialManualValue ?: spec?.options?.firstOrNull().orEmpty())
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 580.dp),
+            shape = RoundedCornerShape(15.dp),
+            color = Color(0xFF0B162D),
+            border = BorderStroke(1.dp, colors.accent)
+        ) {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(13.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = title,
+                        color = colors.text,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = if (isOn) "ON" else "OFF",
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isOn) Color(0xFF34D399) else colors.muted,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(99.dp))
+                            .background(
+                                if (isOn) Color(0x3310B981) else Color(0x3394A3B8)
+                            )
+                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                    )
+                }
+
+                InfoSection(strings.hChange, desc, colors.muted, colors.text)
+                InfoSection(strings.hFeel, strings.feelTxt, colors.muted, colors.text)
+                InfoSection(strings.hWhen, strings.whenTxt, colors.muted, colors.text)
+                InfoSection(strings.hWarn, strings.warnTxt, colors.warn, colors.text)
+                InfoSection(strings.hUndo, strings.undoTxt, colors.muted, colors.text)
+
+                Text(strings.hEffect, fontSize = 10.5.sp, color = colors.muted, fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    EffectChip(strings.fx1)
+                    EffectChip(strings.fx2)
+                }
+
+                Text(
+                    text = strings.noteTxt,
+                    fontSize = 10.5.sp,
+                    color = Color(0xFFFDE68A),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color(0x2EB45309))
+                        .border(1.dp, Color(0x6BF59E0B), RoundedCornerShape(10.dp))
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color.White.copy(alpha = 0.04f))
+                        .border(
+                            1.dp,
+                            if (isFavorite) colors.accent else colors.cardBorder,
+                            RoundedCornerShape(10.dp)
+                        )
+                        .clickable { onToggleFavorite() }
+                        .padding(vertical = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (isFavorite) strings.favOn else strings.favAdd,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (isFavorite) colors.accent else colors.text
+                    )
+                }
+               if (spec != null && spec.options.isNotEmpty()) {
+Text(strings.hManual, fontSize = 10.sp, color = colors.muted)
+FlowRow(
+horizontalArrangement = Arrangement.spacedBy(5.dp),
+verticalArrangement = Arrangement.spacedBy(5.dp)
+) {
+spec.options.forEach { opt ->
+val selected = opt == picked
+Box(
+modifier = Modifier
+.clip(RoundedCornerShape(9.dp))
+.background(
+if (selected) colors.accent.copy(alpha = 0.16f)
+else Color.Transparent
+)
+.border(
+1.dp,
+if (selected) colors.accent else colors.cardBorder,
+RoundedCornerShape(9.dp)
+)
+.clickable { picked = opt }
+.padding(horizontal = 9.dp, vertical = 5.dp)
+) {
+Text(
+text = opt,
+fontSize = 11.sp,
+fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+color = if (selected) colors.accent else colors.text
+)
+}
+}
+}
+Button(
+onClick = {
+onApplyManual(picked, spec.buildCommand(picked))
+onDismiss()
+},
+modifier = Modifier.fillMaxWidth(),
+shape = RoundedCornerShape(12.dp),
+colors = ButtonDefaults.buttonColors(
+containerColor = colors.accent,
+contentColor = Color(0xFF041018)
+)
+) {
+Text(strings.apply, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+}
+}
+OutlinedButton(
+onClick = onDismiss,
+modifier = Modifier.fillMaxWidth(),
+shape = RoundedCornerShape(12.dp),
+border = BorderStroke(1.dp, colors.cardBorder)
+) {
+Text(strings.close, color = colors.text, fontSize = 12.5.sp)
+}
+}
+}
+}
+}
+@Composable
+private fun InfoSection(label: String, body: String, labelColor: Color, bodyColor: Color) {
+Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+Text(label, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = labelColor)
+Text(body, fontSize = 11.sp, color = bodyColor, lineHeight = 15.sp)
+}
+}
+@Composable
+private fun EffectChip(text: String) {
+Text(
+text = text,
+fontSize = 10.sp,
+fontWeight = FontWeight.SemiBold,
+color = Color(0xFF34D399),
+modifier = Modifier
+.clip(RoundedCornerShape(99.dp))
+.background(Color(0x2910B981))
+.border(1.dp, Color(0x5934D399), RoundedCornerShape(99.dp))
+.padding(horizontal = 8.dp, vertical = 2.dp)
+)
+Spacer(Modifier.width(0.dp))
+}
