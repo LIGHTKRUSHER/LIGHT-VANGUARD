@@ -196,30 +196,55 @@ val VANGUARD_TWEAKS: List<TweakDef> = listOf(
         "dexopt",
         "cmd package bg-dexopt-job",
         "echo dexopt-idle"
-    )
-)
-
-val PRESET_TWEAK_IDS: Map<String, Set<String>> = mapOf(
-    "Balanced" to setOf(
-        "anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
     ),
-    "Esports" to setOf(
-        "anim_scale", "refresh_rate", "pointer_speed", "window_blur",
-        "fixed_perf", "adaptive_power", "low_power_off",
-        "phantom_procs", "cached_freezer", "wifi_scan_throttle", "ble_scan_off"
+    TweakDef(
+        "game_mode", "sys", "Sistem & Termal", "System & Thermal",
+        "Mode Game Per-Paket", "Per-Package Game Mode",
+        "Atur profil Game Mode Android khusus paket game pilihan.",
+        "Set Android Game Mode profile for the target game package.",
+        "game",
+        "cmd game mode performance com.mobile.legends",
+        "cmd game mode standard com.mobile.legends"
     ),
-    "Vanguard Push" to VANGUARD_TWEAKS.map { it.id }.toSet()
+    TweakDef(
+        "game_overlay", "gpu", "GPU & Grafis", "GPU & Graphics",
+        "Downscale Resolusi Game", "Game Resolution Downscale",
+        "Turunkan skala render internal game (fps= otomatis aktif di Android 13+).",
+        "Lower internal game render scale (fps= activates on Android 13+).",
+        "scale",
+        "device_config put game_overlay com.mobile.legends mode=2,downscaleFactor=0.8",
+        "device_config delete game_overlay com.mobile.legends"
+    ),
+    TweakDef(
+         "compile_game", "sys", "Sistem & Termal", "System & Thermal",
+"Kompilasi Game (ART)", "ART Game Compile",
+"Kompilasi bytecode khusus satu paket game agar loading lebih ringan.",
+"Compile bytecode for a single game package for smoother loading.",
+"compile",
+"cmd package compile -m speed-profile -f com.mobile.legends",
+"cmd package compile --reset com.mobile.legends"
 )
-
+)
+val PRESET_TWEAK_IDS: Map<String, Set> = mapOf(
+"Balanced" to setOf(
+"anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
+),
+"Esports" to setOf(
+"anim_scale", "refresh_rate", "pointer_speed", "window_blur",
+"fixed_perf", "adaptive_power", "low_power_off",
+"phantom_procs", "cached_freezer", "wifi_scan_throttle", "ble_scan_off"
+),
+"Vanguard Push" to VANGUARD_TWEAKS.map { it.id }.toSet()
+)
 fun TweakDef.toModel(active: Boolean): TweakItem = TweakItem(
-    id = id,
-    category = category,
-    categoryLabelId = categoryLabelId,
-    categoryLabelEn = categoryLabelEn,
-    titleId = titleId,
-    titleEn = titleEn,
-    descId = descId,
-    descEn = descEn,
-    iconId = iconId,
-    active = active
+id = id,
+category = category,
+categoryLabelId = categoryLabelId,
+categoryLabelEn = categoryLabelEn,
+titleId = titleId,
+titleEn = titleEn,
+descId = descId,
+descEn = descEn,
+iconId = iconId,
+active = active
 )
