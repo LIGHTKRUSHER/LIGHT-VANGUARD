@@ -64,16 +64,16 @@ fun AboutScreen() {
                 color = colors.accent,
                 textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable {
-                    runCatching { uriHandler.openUri("https://t.me") }
+                    runCatching { uriHandler.openUri("https://t.me/lightkrushercommunity") }
                 }
             )
             Text(
-                text = "MagiskModule: https://magiskmodule.com",
+                text = "MagiskModule: https://magiskmodule.com official",
                 fontSize = 12.sp,
                 color = colors.accent,
                 textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable {
-                    runCatching { uriHandler.openUri("https://magiskmodule.com") }
+                    runCatching { uriHandler.openUri("https://www.magiskmodule.com/author/lightkrusher") }
                 }
             )
         }
