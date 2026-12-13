@@ -64,6 +64,7 @@ import com.lightkrusher.vanguard.ui.screens.TweaksScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
 import kotlinx.coroutines.delay
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 import kotlin.math.PI
 import kotlin.math.asin
@@ -132,7 +133,7 @@ fun VanguardApp(backend: VanguardBackend) {
     }
 
     DisposableEffect(musicPlaying) {
-        @Volatile var running = musicPlaying
+        val running = AtomicBoolean(musicPlaying)
         if (musicPlaying) {
             thread(isDaemon = true, name = "vg-synth") {
                 val sampleRate = 22050
@@ -157,7 +158,7 @@ fun VanguardApp(backend: VanguardBackend) {
                     .build()
                 track.play()
                 var step = 0
-                while (running) {
+                while (running.get()) {
                     val freq = notes[step % notes.size]
                     step += 1
                     for (i in buf.indices) {
@@ -172,7 +173,7 @@ fun VanguardApp(backend: VanguardBackend) {
                 track.release()
             }
         }
-        onDispose { running = false }
+        onDispose { running.set(false) }
     }
 
     VanguardTheme(theme = theme) {
@@ -224,8 +225,8 @@ fun VanguardApp(backend: VanguardBackend) {
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Box(
-                                modifier = Modifier
-                              .size(8.dp)
+                             modifier = Modifier
+.size(8.dp)
 .clip(CircleShape)
 .background(dotColor)
 )
@@ -289,7 +290,7 @@ onExportPreset = {
 presetJson = backend.exportPresetJson(activeProfile)
 toastText = "Preset JSON siap disalin."
 },
-onImportPreset = {
+    onImportPreset = {
 val raw = presetJson.trim()
 if (raw.isEmpty()) {
 toastText = "Tempel JSON preset dulu."
@@ -302,7 +303,7 @@ toastText = "Import OK (${ids.size} tweak)"
 .onFailure { toastText = it.message ?: "Import gagal" }
 }
 },
-  onSelectLang = {
+onSelectLang = {
 langCode = it
 prefs.edit().putString("vg_lang", it).apply()
 },
@@ -364,7 +365,7 @@ modifier = Modifier
 .padding(WindowInsets.navigationBars.asPaddingValues())
 .padding(horizontal = 10.dp, vertical = 8.dp)
 ) {
-Row(
+    Row(
 modifier = Modifier.padding(6.dp),
 horizontalArrangement = Arrangement.spacedBy(4.dp)
 ) {
