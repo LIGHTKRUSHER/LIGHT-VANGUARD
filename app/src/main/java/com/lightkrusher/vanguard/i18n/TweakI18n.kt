@@ -1,0 +1,169 @@
+package com.lightkrusher.vanguard.i18n
+
+import com.lightkrusher.vanguard.model.TweakItem
+
+private val CATEGORY_TR: Map<String, Map<String, String>> = mapOf(
+    "ja" to mapOf(
+        "touch" to "画面・タッチ",
+        "cpu" to "CPU・電力",
+        "gpu" to "GPU・描画",
+        "ram" to "RAM・プロセス",
+        "sys" to "システム・温度"
+    ),
+    "zh" to mapOf(
+        "touch" to "屏幕与触控",
+        "cpu" to "CPU 与功耗",
+        "gpu" to "GPU 与图形",
+        "ram" to "内存与进程",
+        "sys" to "系统与温控"
+    ),
+    "es" to mapOf(
+        "touch" to "Pantalla y táctil",
+        "cpu" to "CPU y energía",
+        "gpu" to "GPU y gráficos",
+        "ram" to "RAM y procesos",
+        "sys" to "Sistema y térmico"
+    ),
+    "pt" to mapOf(
+        "touch" to "Tela e toque",
+        "cpu" to "CPU e energia",
+        "gpu" to "GPU e gráficos",
+        "ram" to "RAM e processos",
+        "sys" to "Sistema e térmico"
+    ),
+    "ru" to mapOf(
+        "touch" to "Экран и отклик",
+        "cpu" to "CPU и питание",
+        "gpu" to "GPU и графика",
+        "ram" to "ОЗУ и процессы",
+        "sys" to "Система и нагрев"
+    )
+)
+
+private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
+    "ja" to mapOf(
+        "anim_scale" to ("システムアニメ倍率" to "ウィンドウ遷移とアニメ速度を 0.5x に高速化します。"),
+        "refresh_rate" to ("高リフレッシュレート固定" to "画面の上限・下限リフレッシュレートを 90 Hz に設定します。"),
+        "pointer_speed" to ("タッチ・ポインター応答" to "ポインターと高速タッチの追従性を高めます。"),
+        "window_blur" to ("ウィンドウぼかし無効化" to "ぼかし描画を止めてコンポジタの負荷を下げます。"),
+        "fixed_perf" to ("固定パフォーマンスモード" to "Android 電源サービスで固定性能モードを有効化します。"),
+        "adaptive_power" to ("適応型省電力を停止" to "プレイ中の急なクロック低下を防ぎます。"),
+        "low_power_off" to ("省電力フラグを解除" to "グローバル low_power を 0 にして動作を安定させます。"),
+        "stay_awake_usb" to ("充電中は画面を点灯維持" to "電源接続中に画面が自動で暗くなるのを防ぎます。"),
+        "hwui_renderer" to ("HWUI Skiavk レンダラー" to "UI 描画の HWUI バックエンドに Vulkan を使用します。"),
+        "gpu_driver_opt" to ("ゲーム用 GPU ドライバ有効" to "更新可能なグラフィックスドライバ選択を許可します。"),
+        "hw_overlays" to ("SurfaceFlinger GPU 合成" to "画面合成処理を GPU SurfaceFlinger へ切り替えます。"),
+        "shader_cache" to ("Skia GLES マルチスレッド" to "高負荷シェーダー向けに並列描画経路を有効化します。"),
+        "phantom_procs" to ("Phantom プロセス上限 128" to "バックグラウンドプロセスの強制終了を抑えます。"),
+        "cached_freezer" to ("キャッシュアプリ凍結" to "待機中のアプリを凍結して CPU 消費を防ぎます。"),
+        "wifi_scan_throttle" to ("Wi-Fi 背景スキャン制限" to "ゲーム中の不要な Wi-Fi 再スキャンを抑えます。"),
+        "ble_scan_off" to ("BLE 背景スキャン無効" to "Bluetooth オフ時の自動 BLE スキャンを停止します。"),
+        "thermal_status" to ("温度ステータス通常固定" to "thermalservice の上書き状態を 0 (通常) にします。"),
+        "app_standby" to ("アプリスタンバイ有効" to "低頻度アプリのバックグラウンド動作を制限します。"),
+        "storage_fstrim" to ("ストレージ TRIM 最適化" to "内蔵ストレージの空きブロック整理 (fstrim) を実行します。"),
+        "art_dexopt_bg" to ("ART 背景 Dexopt 実行" to "Android のバイトコード最適化ジョブを実行します。")
+    ),
+    "zh" to mapOf(
+        "anim_scale" to ("系统动画缩放 0.5x" to "将窗口过渡与系统动画速度加快至 0.5x。"),
+        "refresh_rate" to ("锁定高刷新率" to "将屏幕最高与最低刷新率设为 90 Hz。"),
+        "pointer_speed" to ("触控与指针响应" to "提升指针灵敏度与快速触控跟手性。"),
+        "window_blur" to ("关闭窗口模糊" to "禁用窗口模糊效果以降低合成器负载。"),
+        "fixed_perf" to ("固定性能模式" to "通过 Android 电源服务启用固定性能模式。"),
+        "adaptive_power" to ("停用自适应省电" to "避免游戏过程中突然降频限速。"),
+        "low_power_off" to ("保持省电模式关闭" to "将全局 low_power 置零以维持频率稳定。"),
+        "stay_awake_usb" to ("充电时保持亮屏" to "连接电源时防止屏幕自动熄灭。"),
+        "hwui_renderer" to ("HWUI Skiavk 渲染器" to "为界面 HWUI 渲染器启用 Vulkan 后端。"),
+        "gpu_driver_opt" to ("启用可更新图形驱动" to "允许应用使用更新版 GPU 驱动。"),
+        "hw_overlays" to ("SurfaceFlinger GPU 合成" to "将图层合成交由 GPU SurfaceFlinger 处理。"),
+        "shader_cache" to ("Skia GLES 多线程渲染" to "为重负载着色器启用多线程渲染路径。"),
+        "phantom_procs" to ("幻影进程上限 128" to "放宽后台进程数量上限，减少误杀。"),
+        "cached_freezer" to ("缓存应用冻结" to "冻结后台缓存应用以减少 CPU 占用。"),
+        "wifi_scan_throttle" to ("限制后台 Wi-Fi 扫描" to "降低游戏期间重复 Wi-Fi 扫描频率。"),
+        "ble_scan_off" to ("关闭后台蓝牙扫描" to "蓝牙关闭时停止自动 BLE 扫描。"),
+        "thermal_status" to ("温控状态设为正常" to "将 thermalservice 覆盖状态设为 0。"),
+        "app_standby" to ("启用应用待机" to "限制不常用应用的后台活动。"),
+        "storage_fstrim" to ("存储 TRIM 整理" to "对内部闪存执行空闲块清理 (fstrim)。"),
+        "art_dexopt_bg" to ("ART 后台 Dexopt 编译" to "触发系统后台字节码优化任务。")
+    ),
+    "es" to mapOf(
+        "anim_scale" to ("Escala de animación 0.5x" to "Acelera las transiciones y animaciones del sistema a 0.5x."),
+        "refresh_rate" to ("Fijar tasa de refresco alta" to "Ajusta la tasa máxima y mínima de pantalla a 90 Hz."),
+        "pointer_speed" to ("Respuesta táctil y puntero" to "Aumenta la sensibilidad del puntero y toque rápido."),
+        "window_blur" to ("Desactivar blur de ventanas" to "Reduce la carga del compositor quitando el desenfoque."),
+        "fixed_perf" to ("Modo de rendimiento fijo" to "Activa el rendimiento fijo mediante el servicio power."),
+        "adaptive_power" to ("Desactivar ahorro adaptativo" to "Evita caídas bruscas de frecuencia al jugar."),
+        "low_power_off" to ("Mantener ahorro apagado" to "Deja low_power en 0 para sostener relojes estables."),
+        "stay_awake_usb" to ("Pantalla activa al cargar" to "Evita que la pantalla se apague conectada al cargador."),
+        "hwui_renderer" to ("Renderizador HWUI Skiavk" to "Usa el backend Vulkan para el renderizado HWUI."),
+        "gpu_driver_opt" to ("Driver gráfico actualizable" to "Permite usar el driver GPU actualizable en apps."),
+        "hw_overlays" to ("Composición GPU SurfaceFlinger" to "Dirige la composición de capas por GPU."),
+        "shader_cache" to ("Render multihilo Skia GLES" to "Activa ruta multihilo para shaders exigentes."),
+        "phantom_procs" to ("Límite Phantom Process 128" to "Amplía el límite de procesos en segundo plano."),
+        "cached_freezer" to ("Congelador de apps en caché" to "Congela apps en caché para liberar ciclos de CPU."),
+        "wifi_scan_throttle" to ("Limitar escaneo Wi-Fi" to "Reduce escaneos Wi-Fi repetidos en segundo plano."),
+        "ble_scan_off" to ("Apagar escaneo BLE pasivo" to "Detiene el escaneo BLE con Bluetooth apagado."),
+        "thermal_status" to ("Estado térmico en normal" to "Ajusta thermalservice override-status a 0."),
+        "app_standby" to ("Activar App Standby" to "Limita apps poco usadas en segundo plano."),
+        "storage_fstrim" to ("Optimización TRIM interna" to "Ejecuta limpieza de bloques libres (fstrim)."),
+        "art_dexopt_bg" to ("Compilación ART Dexopt" to "Ejecuta la optimización de bytecode en segundo plano.")
+    ),
+    "pt" to mapOf(
+        "anim_scale" to ("Escala de animação 0.5x" to "Acelera transições e animações do sistema para 0.5x."),
+        "refresh_rate" to ("Travar taxa de atualização alta" to "Define taxa máxima e mínima da tela em 90 Hz."),
+        "pointer_speed" to ("Resposta de toque e ponteiro" to "Aumenta a resposta do ponteiro e toque rápido."),
+        "window_blur" to ("Desativar blur de janelas" to "Reduz carga do compositor removendo desfoques."),
+        "fixed_perf" to ("Modo de desempenho fixo" to "Ativa desempenho fixo pelo serviço power do Android."),
+        "adaptive_power" to ("Desativar economia adaptativa" to "Evita quedas bruscas de clock durante jogos."),
+        "low_power_off" to ("Manter economia desligada" to "Mantém low_power em 0 para clocks estáveis."),
+        "stay_awake_usb" to ("Tela ligada ao carregar" to "Evita desligamento da tela enquanto carrega."),
+        "hwui_renderer" to ("Renderizador HWUI Skiavk" to "Usa backend Vulkan no renderizador HWUI."),
+        "gpu_driver_opt" to ("Driver gráfico atualizável" to "Permite uso de driver GPU atualizado nos apps."),
+        "hw_overlays" to ("Composição GPU SurfaceFlinger" to "Direciona composição de tela pela GPU."),
+        "shader_cache" to ("Render multithread Skia GLES" to "Ativa rota multithread para shaders pesados."),
+        "phantom_procs" to ("Limite Phantom Process 128" to "Aumenta o limite de processos em segundo plano."),
+        "cached_freezer" to ("Congelador de apps em cache" to "Congela apps em cache para poupar CPU."),
+        "wifi_scan_throttle" to ("Limitar busca Wi-Fi" to "Reduz buscas repetidas de Wi-Fi em segundo plano."),
+        "ble_scan_off" to ("Desativar busca BLE" to "Para buscas BLE quando o Bluetooth está desligado."),
+        "thermal_status" to ("Status térmico normal" to "Define thermalservice override-status para 0."),
+        "app_standby" to ("Ativar App Standby" to "Restringe apps pouco usados em segundo plano."),
+        "storage_fstrim" to ("Otimização TRIM interna" to "Executa limpeza de blocos livres (fstrim)."),
+        "art_dexopt_bg" to ("Compilação ART Dexopt" to "Dispara otimização de bytecode em segundo plano.")
+    ),
+    "ru" to mapOf(
+        "anim_scale" to ("Масштаб анимаций 0.5x" to "Ускоряет переходы окон и системные анимации до 0.5x."),
+        "refresh_rate" to ("Фиксация высокой герцовки" to "Задаёт верхнюю и нижнюю частоту экрана 90 Гц."),
+        "pointer_speed" to ("Отклик касания и указателя" to "Повышает скорость реакции указателя и тача."),
+        "window_blur" to ("Отключить размытие окон" to "Снижает нагрузку на композитор без блюра."),
+        "fixed_perf" to ("Фиксированная производительность" to "Включает режим через службу питания Android."),
+        "adaptive_power" to ("Отключить адаптивную экономию" to "Снижает риск резкого сброса частот в играх."),
+        "low_power_off" to ("Держать энергосбережение выкл." to "Сбрасывает флаг low_power в 0 для ровных частот."),
+        "stay_awake_usb" to ("Не гасить экран на зарядке" to "Экран остаётся активным при подключённом питании."),
+        "hwui_renderer" to ("Рендерер HWUI Skiavk" to "Переводит отрисовку интерфейса HWUI на Vulkan."),
+        "gpu_driver_opt" to ("Обновляемый драйвер GPU" to "Разрешает выбор обновляемого графического драйвера."),
+        "hw_overlays" to ("Композиция GPU SurfaceFlinger" to "Направляет сборку слоёв через GPU SurfaceFlinger."),
+        "shader_cache" to ("Многопоточный Skia GLES" to "Включает многопоточный путь для тяжёлых шейдеров."),
+      "phantom_procs" to ("Лимит Phantom Process 128" to "Повышает лимит фоновых процессов от закрытия."),
+"cached_freezer" to ("Заморозка кэш-приложений" to "Замораживает фоновые приложения для экономии CPU."),
+"wifi_scan_throttle" to ("Ограничение скана Wi-Fi" to "Уменьшает частый фоновый поиск сетей Wi-Fi."),
+"ble_scan_off" to ("Отключить фоновый BLE-скан" to "Останавливает BLE-поиск при выключенном Bluetooth."),
+"thermal_status" to ("Сброс термостатуса в норму" to "Устанавливает thermalservice override-status в 0."),
+"app_standby" to ("Включить App Standby" to "Ограничивает фон редко используемых приложений."),
+"storage_fstrim" to ("TRIM-оптимизация памяти" to "Запускает очистку свободных блоков накопителя."),
+"art_dexopt_bg" to ("Фоновая компиляция ART" to "Запускает оптимизацию байт-кода приложений.")
+)
+)
+fun TweakItem.localizedCategory(langCode: String): String = when (langCode) {
+"id" -> categoryLabelId
+"en" -> categoryLabelEn
+else -> CATEGORY_TR[langCode]?.get(category) ?: categoryLabelEn
+}
+fun TweakItem.localizedTitle(langCode: String): String = when (langCode) {
+"id" -> titleId
+"en" -> titleEn
+else -> TWEAK_TR[langCode]?.get(id)?.first ?: titleEn
+}
+fun TweakItem.localizedDesc(langCode: String): String = when (langCode) {
+"id" -> descId
+"en" -> descEn
+else -> TWEAK_TR[langCode]?.get(id)?.second ?: descEn
+}
