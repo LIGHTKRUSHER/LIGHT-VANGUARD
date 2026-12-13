@@ -13,18 +13,21 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.lightkrusher.vanguard.i18n.UiStrings
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.manualSpecFor
@@ -169,142 +173,218 @@ fun LearnMoreDialog(
         mutableStateOf(initialManualValue ?: spec?.options?.firstOrNull().orEmpty())
     }
 
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 580.dp),
-            shape = RoundedCornerShape(15.dp),
-            color = Color(0xFF0B162D),
-            border = BorderStroke(1.dp, colors.accent)
+                .fillMaxSize()
+                .background(Color(0x99000000))
+                .clickable(onClick = onDismiss),
+            contentAlignment = Alignment.BottomCenter
         ) {
-            Column(
+            Surface(
                 modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(13.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .fillMaxWidth()
+                    .heightIn(max = 680.dp)
+                    .clickable(enabled = false, onClick = {}),
+                shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+                color = Color(0xFF15161B),
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        color = colors.text,
-                        fontSize = 13.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = if (isOn) "ON" else "OFF",
-                        fontSize = 9.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isOn) Color(0xFF34D399) else colors.muted,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(99.dp))
-                            .background(
-                                if (isOn) Color(0x3310B981) else Color(0x3394A3B8)
-                            )
-                            .padding(horizontal = 7.dp, vertical = 2.dp)
-                    )
-                }
-
-                InfoSection(strings.hChange, desc, colors.muted, colors.text)
-                InfoSection(strings.hFeel, strings.feelTxt, colors.muted, colors.text)
-                InfoSection(strings.hWhen, strings.whenTxt, colors.muted, colors.text)
-                InfoSection(strings.hWarn, strings.warnTxt, colors.warn, colors.text)
-                InfoSection(strings.hUndo, strings.undoTxt, colors.muted, colors.text)
-
-                Text(strings.hEffect, fontSize = 10.5.sp, color = colors.muted, fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    EffectChip(strings.fx1)
-                    EffectChip(strings.fx2)
-                }
-
-                Text(
-                    text = strings.noteTxt,
-                    fontSize = 10.5.sp,
-                    color = Color(0xFFFDE68A),
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0x2EB45309))
-                        .border(1.dp, Color(0x6BF59E0B), RoundedCornerShape(10.dp))
-                        .padding(horizontal = 10.dp, vertical = 8.dp)
-                )
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White.copy(alpha = 0.04f))
-                        .border(
-                            1.dp,
-                            if (isFavorite) colors.accent else colors.cardBorder,
-                            RoundedCornerShape(10.dp)
-                        )
-                        .clickable { onToggleFavorite() }
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
+                        .padding(WindowInsets.navigationBars.asPaddingValues())
+                        .padding(horizontal = 20.dp, vertical = 18.dp)
                 ) {
-                    Text(
-                        text = if (isFavorite) strings.favOn else strings.favAdd,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (isFavorite) colors.accent else colors.text
-                    )
-                }
-               if (spec != null && spec.options.isNotEmpty()) {
-Text(strings.hManual, fontSize = 10.sp, color = colors.muted)
+                    Column(
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(58.dp)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(colors.accent.copy(alpha = 0.18f))
+                                    .border(1.dp, colors.accent.copy(alpha = 0.35f), RoundedCornerShape(18.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("⚡", fontSize = 24.sp)
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = title,
+                                    color = Color(0xFFF3F4F6),
+                                    fontSize = 19.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = if (isOn) "ON" else "OFF",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isOn) Color(0xFF34D399) else Color(0xFF9CA3AF),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(99.dp))
+                                        .background(
+                                            if (isOn) Color(0x2E10B981) else Color(0x2E9CA3AF)
+                                        )
+                                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = desc,
+                            color = Color(0xFFE5E7EB),
+                            fontSize = 13.5.sp,
+                          fontWeight = FontWeight.SemiBold,
+lineHeight = 19.sp
+)
+InfoSection(strings.hChange, desc, Color(0xFF9CA3AF), Color(0xFFE5E7EB))
+InfoSection(strings.hFeel, strings.feelTxt, Color(0xFF9CA3AF), Color(0xFFE5E7EB))
+InfoSection(strings.hWhen, strings.whenTxt, Color(0xFF9CA3AF), Color(0xFFE5E7EB))
+InfoSection(strings.hWarn, strings.warnTxt, Color(0xFFF59E0B), Color(0xFFE5E7EB))
+InfoSection(strings.hUndo, strings.undoTxt, Color(0xFF9CA3AF), Color(0xFFE5E7EB))
+Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+Text(
+text = strings.hEffect,
+fontSize = 12.5.sp,
+color = Color(0xFF9CA3AF),
+fontWeight = FontWeight.SemiBold
+)
+Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+EffectChip(strings.fx1)
+EffectChip(strings.fx2)
+}
+}
+Row(
+modifier = Modifier
+.fillMaxWidth()
+.clip(RoundedCornerShape(16.dp))
+.background(Color(0x2EB45309))
+.border(1.dp, Color(0x66F59E0B), RoundedCornerShape(16.dp))
+.padding(horizontal = 14.dp, vertical = 12.dp),
+horizontalArrangement = Arrangement.spacedBy(10.dp),
+verticalAlignment = Alignment.Top
+) {
+Text("💡", fontSize = 15.sp)
+Text(
+text = strings.noteTxt,
+fontSize = 12.5.sp,
+color = Color(0xFFFDE68A),
+lineHeight = 18.sp
+)
+}
+Box(
+modifier = Modifier
+.fillMaxWidth()
+.clip(RoundedCornerShape(16.dp))
+.background(Color.White.copy(alpha = 0.03f))
+.border(
+1.dp,
+if (isFavorite) colors.accent else colors.accent.copy(alpha = 0.45f),
+RoundedCornerShape(16.dp)
+)
+.clickable { onToggleFavorite() }
+.padding(vertical = 13.dp),
+contentAlignment = Alignment.Center
+) {
+Text(
+text = if (isFavorite) strings.favOn else strings.favAdd,
+fontSize = 13.sp,
+fontWeight = FontWeight.SemiBold,
+color = colors.accent
+)
+}
+if (spec != null && spec.options.isNotEmpty()) {
+Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+Text(
+text = strings.hManual,
+fontSize = 12.sp,
+color = Color(0xFF9CA3AF),
+fontWeight = FontWeight.SemiBold
+)
 FlowRow(
-horizontalArrangement = Arrangement.spacedBy(5.dp),
-verticalArrangement = Arrangement.spacedBy(5.dp)
+horizontalArrangement = Arrangement.spacedBy(8.dp),
+verticalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 spec.options.forEach { opt ->
 val selected = opt == picked
 Box(
 modifier = Modifier
-.clip(RoundedCornerShape(9.dp))
+.clip(RoundedCornerShape(12.dp))
 .background(
-if (selected) colors.accent.copy(alpha = 0.16f)
-else Color.Transparent
+if (selected) colors.accent.copy(alpha = 0.2f)
+else Color(0xFF23252D)
 )
 .border(
 1.dp,
-if (selected) colors.accent else colors.cardBorder,
-RoundedCornerShape(9.dp)
+if (selected) colors.accent else Color.White.copy(alpha = 0.1f),
+RoundedCornerShape(12.dp)
 )
-.clickable { picked = opt }
-.padding(horizontal = 9.dp, vertical = 5.dp)
+.clickable {
+picked = opt
+onApplyManual(opt, spec.buildCommand(opt))
+}
+.padding(horizontal = 12.dp, vertical = 8.dp)
 ) {
 Text(
 text = opt,
-fontSize = 11.sp,
-fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-color = if (selected) colors.accent else colors.text
+fontSize = 12.sp,
+fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+color = if (selected) colors.accent else Color(0xFFE5E7EB)
 )
 }
 }
+}
+}
+}
+}
+Spacer(Modifier.height(14.dp))
+Row(
+modifier = Modifier.fillMaxWidth(),
+horizontalArrangement = Arrangement.spacedBy(10.dp)
+) {
+Button(
+onClick = onDismiss,
+modifier = Modifier
+.weight(1f)
+.height(48.dp),
+shape = RoundedCornerShape(99.dp),
+colors = ButtonDefaults.buttonColors(
+containerColor = Color(0xFF2B2D35),
+contentColor = Color(0xFFF3F4F6)
+)
+) {
+Text(strings.close, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
 }
 Button(
 onClick = {
+if (spec != null && picked.isNotEmpty()) {
 onApplyManual(picked, spec.buildCommand(picked))
+}
 onDismiss()
 },
-modifier = Modifier.fillMaxWidth(),
-shape = RoundedCornerShape(12.dp),
+  modifier = Modifier
+.weight(1f)
+.height(48.dp),
+shape = RoundedCornerShape(99.dp),
 colors = ButtonDefaults.buttonColors(
-containerColor = colors.accent,
-contentColor = Color(0xFF041018)
+containerColor = Color(0xFF2B2D35),
+contentColor = Color(0xFFF3F4F6)
 )
 ) {
-Text(strings.apply, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+Text(strings.apply, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
 }
 }
-OutlinedButton(
-onClick = onDismiss,
-modifier = Modifier.fillMaxWidth(),
-shape = RoundedCornerShape(12.dp),
-border = BorderStroke(1.dp, colors.cardBorder)
-) {
-Text(strings.close, color = colors.text, fontSize = 12.5.sp)
 }
 }
 }
@@ -312,23 +392,22 @@ Text(strings.close, color = colors.text, fontSize = 12.5.sp)
 }
 @Composable
 private fun InfoSection(label: String, body: String, labelColor: Color, bodyColor: Color) {
-Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-Text(label, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = labelColor)
-Text(body, fontSize = 11.sp, color = bodyColor, lineHeight = 15.sp)
+Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+Text(label, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = labelColor)
+Text(body, fontSize = 13.sp, color = bodyColor, lineHeight = 19.sp)
 }
 }
 @Composable
 private fun EffectChip(text: String) {
 Text(
 text = text,
-fontSize = 10.sp,
+fontSize = 11.5.sp,
 fontWeight = FontWeight.SemiBold,
 color = Color(0xFF34D399),
 modifier = Modifier
 .clip(RoundedCornerShape(99.dp))
-.background(Color(0x2910B981))
-.border(1.dp, Color(0x5934D399), RoundedCornerShape(99.dp))
-.padding(horizontal = 8.dp, vertical = 2.dp)
+.background(Color(0x2610B981))
+.border(1.dp, Color(0x6634D399), RoundedCornerShape(99.dp))
+.padding(horizontal = 12.dp, vertical = 5.dp)
 )
-Spacer(Modifier.width(0.dp))
 }
