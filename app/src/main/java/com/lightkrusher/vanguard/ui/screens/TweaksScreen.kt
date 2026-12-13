@@ -32,6 +32,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.i18n.UiStrings
+import com.lightkrusher.vanguard.i18n.localizedCategory
+import com.lightkrusher.vanguard.i18n.localizedDesc
+import com.lightkrusher.vanguard.i18n.localizedTitle
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.model.moduleTagFor
 import com.lightkrusher.vanguard.ui.components.AccentPanelCard
@@ -53,7 +56,7 @@ fun TweaksScreen(
         val map = LinkedHashMap<String, String>()
         catalog.forEach {
             if (!map.containsKey(it.category)) {
-                map[it.category] = if (langCode == "en") it.categoryLabelEn else it.categoryLabelId
+                map[it.category] = it.localizedCategory(langCode)
             }
         }
         map.toList()
@@ -63,8 +66,8 @@ fun TweaksScreen(
         val q = query.trim().lowercase()
         catalog.filter { item ->
             val catOk = selectedCategory == "ALL" || item.category == selectedCategory
-            val title = if (langCode == "en") item.titleEn else item.titleId
-            val desc = if (langCode == "en") item.descEn else item.descId
+            val title = item.localizedTitle(langCode)
+            val desc = item.localizedDesc(langCode)
             catOk && (q.isEmpty() || title.lowercase().contains(q) || desc.lowercase().contains(q))
         }
     }
@@ -104,8 +107,8 @@ fun TweaksScreen(
         }
 
         filtered.forEach { item ->
-            val title = if (langCode == "en") item.titleEn else item.titleId
-            val desc = if (langCode == "en") item.descEn else item.descId
+            val title = item.localizedTitle(langCode)
+            val desc = item.localizedDesc(langCode)
             AccentPanelCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -114,7 +117,7 @@ fun TweaksScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = moduleTagFor(title),
+                            text = moduleTagFor(item.titleId),
                             fontSize = 8.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF041018),
