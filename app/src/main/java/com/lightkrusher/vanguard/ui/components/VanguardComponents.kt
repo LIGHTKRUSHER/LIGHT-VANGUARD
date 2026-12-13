@@ -28,6 +28,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,7 +54,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.lightkrusher.vanguard.i18n.UiStrings
+import com.lightkrusher.vanguard.model.DEFAULT_GAME_PACKAGE
 import com.lightkrusher.vanguard.model.MotionMode
+import com.lightkrusher.vanguard.model.compatNoteFor
 import com.lightkrusher.vanguard.model.manualSpecFor
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 
@@ -169,8 +173,20 @@ fun LearnMoreDialog(
 ) {
     val colors = LocalVanguardColors.current
     val spec = remember(title) { manualSpecFor(title) }
+    val savedParts = remember(initialManualValue) {
+        initialManualValue?.split("|", limit = 2).orEmpty()
+    }
     var picked by remember(title, initialManualValue) {
-        mutableStateOf(initialManualValue ?: spec?.options?.firstOrNull().orEmpty())
+        mutableStateOf(
+            savedParts.firstOrNull()?.takeIf { it.isNotEmpty() }
+                ?: spec?.options?.firstOrNull().orEmpty()
+        )
+    }
+    var targetPkg by remember(title, initialManualValue) {
+        mutableStateOf(
+            savedParts.getOrNull(1)?.takeIf { it.isNotEmpty() }
+                ?: DEFAULT_GAME_PACKAGE
+        )
     }
 
     Dialog(
@@ -231,21 +247,20 @@ fun LearnMoreDialog(
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (isOn) Color(0xFF34D399) else Color(0xFF9CA3AF),
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(99.dp))
-                                        .background(
-                                            if (isOn) Color(0x2E10B981) else Color(0x2E9CA3AF)
-                                        )
-                                        .padding(horizontal = 10.dp, vertical = 3.dp)
-                                )
-                            }
-                        }
-
-                        Text(
-                            text = desc,
-                            color = Color(0xFFE5E7EB),
-                            fontSize = 13.5.sp,
-                          fontWeight = FontWeight.SemiBold,
+modifier = Modifier
+.clip(RoundedCornerShape(99.dp))
+.background(
+if (isOn) Color(0x2E10B981) else Color(0x2E9CA3AF)
+)
+.padding(horizontal = 10.dp, vertical = 3.dp)
+)
+}
+}
+Text(
+text = desc,
+color = Color(0xFFE5E7EB),
+fontSize = 13.5.sp,
+fontWeight = FontWeight.SemiBold,
 lineHeight = 19.sp
 )
 InfoSection(strings.hChange, desc, Color(0xFF9CA3AF), Color(0xFFE5E7EB))
@@ -277,7 +292,7 @@ verticalAlignment = Alignment.Top
 ) {
 Text("💡", fontSize = 15.sp)
 Text(
-text = strings.noteTxt,
+text = compatNoteFor(title, strings.noteTxt),
 fontSize = 12.5.sp,
 color = Color(0xFFFDE68A),
 lineHeight = 18.sp
@@ -303,6 +318,34 @@ fontSize = 13.sp,
 fontWeight = FontWeight.SemiBold,
 color = colors.accent
 )
+}
+if (spec != null && spec.needsPackage) {
+Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+Text(
+text = "Paket game target",
+fontSize = 12.sp,
+color = Color(0xFF9CA3AF),
+fontWeight = FontWeight.SemiBold
+)
+OutlinedTextField(
+value = targetPkg,
+onValueChange = { targetPkg = it },
+singleLine = true,
+placeholder = {
+Text(DEFAULT_GAME_PACKAGE, fontSize = 12.sp, color = Color(0xFF6B7280))
+},
+    shape = RoundedCornerShape(12.dp),
+colors = OutlinedTextFieldDefaults.colors(
+focusedBorderColor = colors.accent,
+unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
+focusedContainerColor = Color(0xFF23252D),
+unfocusedContainerColor = Color(0xFF23252D),
+focusedTextColor = Color(0xFFF3F4F6),
+unfocusedTextColor = Color(0xFFF3F4F6)
+),
+modifier = Modifier.fillMaxWidth()
+)
+}
 }
 if (spec != null && spec.options.isNotEmpty()) {
 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -332,7 +375,8 @@ RoundedCornerShape(12.dp)
 )
 .clickable {
 picked = opt
-onApplyManual(opt, spec.buildCommand(opt))
+val persisted = if (spec.needsPackage) "$opt|$targetPkg" else opt
+onApplyManual(persisted, spec.buildCommand(opt, targetPkg))
 }
 .padding(horizontal = 12.dp, vertical = 8.dp)
 ) {
@@ -369,11 +413,12 @@ Text(strings.close, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
 Button(
 onClick = {
 if (spec != null && picked.isNotEmpty()) {
-onApplyManual(picked, spec.buildCommand(picked))
+val persisted = if (spec.needsPackage) "$picked|$targetPkg" else picked
+onApplyManual(persisted, spec.buildCommand(picked, targetPkg))
 }
 onDismiss()
 },
-  modifier = Modifier
+modifier = Modifier
 .weight(1f)
 .height(48.dp),
 shape = RoundedCornerShape(99.dp),
