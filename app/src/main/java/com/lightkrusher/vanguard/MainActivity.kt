@@ -407,6 +407,7 @@ mutableStateOf(prefs.getBoolean("vg_fav_$normKey", false))
 }
 val currentItem = catalog.firstOrNull { it.id == item.id } ?: item
 LearnMoreDialog(
+tweakId = item.id,
 title = title,
 desc = desc,
 isOn = currentItem.active,
