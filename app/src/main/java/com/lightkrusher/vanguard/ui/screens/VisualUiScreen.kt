@@ -308,7 +308,7 @@ modifier = Modifier
 selectedMonetHex = hex
 prefs.edit().putString("vg_ui_monet_hex", hex).apply()
 val cleanHex = hex.removePrefix("#")
-val jsonPayload = "{"android.theme.customization.system_palette":"$cleanHex","android.theme.customization.accent_color":"$cleanHex"}"
+val jsonPayload = """{"android.theme.customization.system_palette":"$cleanHex","android.theme.customization.accent_color":"$cleanHex"}"""
 backend.runShellCommand("settings put secure theme_customization_overlay_packages '$jsonPayload'")
 onNotify("Monet Accent ($name) diterapkan!")
 }
