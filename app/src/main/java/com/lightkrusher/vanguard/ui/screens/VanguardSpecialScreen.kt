@@ -2,6 +2,8 @@ package com.lightkrusher.vanguard.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,11 +20,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -55,7 +55,7 @@ import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import java.util.Locale
 
 private data class HiddenSettingEntry(
-    val namespace: String, // "system", "secure", "global"
+    val namespace: String,
     val key: String,
     val title: String,
     val hintValues: String
@@ -95,21 +95,16 @@ fun VanguardSpecialScreen(
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    // 1. Mode Banco (Banking Safety Guard)
     var bancoModeActive by remember { mutableStateOf(prefs.getBoolean("vg_banco_mode", false)) }
     var bancoAuditStatus by remember { mutableStateOf("") }
 
-    // 2. Battery Health Analyzer
     var batteryHealthPct by remember { mutableStateOf("--") }
-    var batteryChargeCounter by remember { mutableStateOf("--") }
     var batteryTempVolt by remember { mutableStateOf("--") }
 
-    // 3. Hidden Settings Catalog
     var settingSearch by remember { mutableStateOf("") }
     var selectedSetting by remember { mutableStateOf(HIDDEN_SETTINGS_CATALOG.first()) }
     var settingValueInput by remember { mutableStateOf("") }
 
-    // 4. Boot-Persist Guard & Shell Terminal
     var bootPersistEnabled by remember {
         mutableStateOf(prefs.getBoolean("vg_boot_persist_enabled", true))
     }
@@ -118,33 +113,27 @@ fun VanguardSpecialScreen(
     var pendingShellConfirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
 
     fun refreshBatteryTelemetry() {
-        val dump = runCatching { backend.runShellCommand("dumpsys battery") }.getOrDefault("")
-        val level = Regex("level:\\s*(\\d+)").find(dump)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
-        val counterUah = Regex("Charge counter:\\s*(\\d+)").find(dump)?.groupValues?.getOrNull(1)?.toLongOrNull() ?: 0L
-        val tempTenth = Regex("temperature:\\s*(\\d+)").find(dump)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
-        val voltMv = Regex("voltage:\\s*(\\d+)").find(dump)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
+        val bmIntent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val level = bmIntent?.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) ?: 0
+        val tempTenth = bmIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
+        val voltMv = bmIntent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) ?: 0
+        val bm = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+        val counterUah = bm?.getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER) ?: 0L
 
         if (level > 0 && counterUah > 0L) {
             val currentMah = counterUah / 1000.0
             val estimatedFullMah = (currentMah / (level / 100.0)).toInt()
-            // Estimasi kesehatan relatif terhadap 5000 mAh jika kapasitas desain tidak diekspos kernel
             val designGuess = if (estimatedFullMah > 5200) 6000 else if (estimatedFullMah > 4200) 5000 else 4500
             val health = ((estimatedFullMah.toFloat() / designGuess) * 100f).coerceIn(50f, 100f)
             batteryHealthPct = String.format(Locale.US, "~%.0f%% (%d mAh)", health, estimatedFullMah)
-            batteryChargeCounter = "${currentMah.toInt()} mAh ($level%)"
         } else {
             batteryHealthPct = if (isId) "Terbaca ($level%)" else "Detected ($level%)"
-            batteryChargeCounter = "$level%"
         }
         batteryTempVolt = String.format(Locale.US, "%.1f°C • %.2fV", tempTenth / 10f, voltMv / 1000f)
     }
 
     LaunchedEffect(Unit) {
         refreshBatteryTelemetry()
-        val currentVal = runCatching {
-            backend.runShellCommand("settings get ${selectedSetting.namespace} ${selectedSetting.key}")
-        }.getOrDefault("").trim()
-        settingValueInput = if (currentVal == "null") "" else currentVal
     }
 
     Column(
@@ -154,19 +143,16 @@ fun VanguardSpecialScreen(
         TabSafetyBanner(
             title = if (isId) "VANGUARD SPECIAL • Mode Banco, Baterai & Labs" else "VANGUARD SPECIAL • Banco Mode, Battery & Labs",
             guideText = if (isId) {
-                "Aktifkan Mode Banco sebelum membuka aplikasi M-Banking agar semua overlay layar dimatikan sementara. " +
-                    "Boot-Persist Guard akan otomatis membatalkan penerapan ulang jika HP mengalami restart mendadak."
+                "Aktifkan Mode Banco sebelum membuka aplikasi M-Banking agar semua overlay layar dimatikan sementara. Boot-Persist Guard otomatis membatalkan penerapan ulang jika HP restart mendadak."
             } else {
-                "Enable Banco Mode before opening banking apps to temporarily suspend all screen overlays. " +
-                    "Boot-Persist Guard automatically cancels re-apply if an unexpected reboot occurs."
+                "Enable Banco Mode before opening banking apps to temporarily suspend all screen overlays. Boot-Persist Guard auto-cancels re-apply if an unexpected reboot occurs."
             }
         )
 
-        // 1. MODE BANCO (BANKING & M-BANKING SAFETY GUARD)
         SpecialCard(
             icon = Icons.Rounded.Lock,
             title = "Mode Banco (Banking & E-Wallet Safety)",
-            subtitle = if (isId) "Matikan semua overlay sementara & audit keamanan sebelum M-Banking" else "Temporarily disable all overlays & audit environment for banking apps"
+            subtitle = if (isId) "Matikan semua overlay sementara sebelum M-Banking" else "Temporarily disable all overlays for banking apps"
         ) {
             Row(
                 modifier = Modifier
@@ -183,31 +169,27 @@ fun VanguardSpecialScreen(
                         bancoModeActive = next
                         prefs.edit().putBoolean("vg_banco_mode", next).apply()
                         if (next) {
-                            // Matikan semua overlay sementara agar M-Banking tidak mendeteksi overlay
                             prefs.edit()
                                 .putBoolean("vg_ov_crosshair", false)
                                 .putBoolean("vg_ov_hud", false)
                                 .putBoolean("vg_ov_blackscreen", false)
                                 .putBoolean("vg_ui_dynamic_pill", false)
-.putBoolean("vg_ui_ios_cc", false)
-.putBoolean("vg_ui_assistive", false)
-.putBoolean("vg_ui_standby", false)
-.putBoolean("vg_ui_edge_light", false)
-.apply()
-context.sendBroadcast(
-Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName)
-)
-val devOpt = backend.runShellCommand("settings get global development_settings_enabled").trim()
-bancoAuditStatus = if (devOpt == "1") {
-if (isId) "Overlay DIMATIKAN • Catatan: Developer Options masih aktif"
-else "Overlays DISABLED • Note: Developer Options still ON"
-} else {
-if (isId) "AMAN • Semua overlay dimatikan & siap M-Banking"
-else "SAFE • All overlays disabled & ready for banking"
-}
-onNotify("Mode Banco AKTIF!")
-} else {
-bancoAuditStatus = ""
+                                .putBoolean("vg_ui_ios_cc", false)
+                                .putBoolean("vg_ui_assistive", false)
+                                .putBoolean("vg_ui_standby", false)
+                                .putBoolean("vg_ui_edge_light", false)
+                                .apply()
+                            context.sendBroadcast(
+                                Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName)
+                            )
+                            bancoAuditStatus = if (isId) {
+                                "AMAN • Semua overlay dimatikan & siap M-Banking"
+                            } else {
+                                "SAFE • All overlays disabled & ready for banking"
+                            }
+                            onNotify("Mode Banco AKTIF!")
+                        } else {
+                            bancoAuditStatus = ""
 onNotify("Mode Banco dimatikan.")
 }
 }
@@ -257,11 +239,10 @@ fontWeight = FontWeight.SemiBold
 }
 }
 }
-// 2. BATTERY HEALTH & CHARGE CYCLE ANALYZER
 SpecialCard(
 icon = Icons.Rounded.Refresh,
 title = "Battery Health & Telemetry Analyzer",
-subtitle = if (isId) "Estimasi kapasitas aktual baterai, voltase & suhu kernel" else "Real-time battery capacity estimate, voltage & thermal telemetry"
+subtitle = if (isId) "Estimasi kapasitas aktual baterai, voltase & suhu" else "Real-time battery capacity estimate, voltage & thermal telemetry"
 ) {
 Row(
 modifier = Modifier.fillMaxWidth(),
@@ -283,7 +264,7 @@ onClick = {
 refreshBatteryTelemetry()
 onNotify(if (isId) "Telemetri baterai diperbarui." else "Battery telemetry refreshed.")
 },
-modifier = Modifier.fillMaxWidth(),
+    modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(10.dp),
 colors = ButtonDefaults.buttonColors(
 containerColor = colors.accent.copy(alpha = 0.16f),
@@ -297,11 +278,10 @@ fontWeight = FontWeight.Bold
 )
 }
 }
-// 3. HIDDEN ANDROID SETTINGS DATABASE EXPLORER
 SpecialCard(
 icon = Icons.Rounded.Search,
 title = "Hidden Android Settings Explorer",
-subtitle = if (isId) "Baca & ubah parameter tersembunyi system / secure / global" else "Inspect & edit hidden system / secure / global keys"
+subtitle = if (isId) "Tulis parameter tersembunyi system / secure / global" else "Edit hidden system / secure / global keys"
 ) {
 OutlinedTextField(
 value = settingSearch,
@@ -342,10 +322,7 @@ modifier = Modifier
 .border(1.dp, if (picked) colors.accent else Color.Transparent, RoundedCornerShape(9.dp))
 .clickable {
 selectedSetting = item
-val cur = runCatching {
-backend.runShellCommand("settings get ${item.namespace} ${item.key}")
-}.getOrDefault("").trim()
-settingValueInput = if (cur == "null") "" else cur
+settingValueInput = ""
 }
 .padding(horizontal = 10.dp, vertical = 7.dp),
 horizontalArrangement = Arrangement.SpaceBetween,
@@ -358,7 +335,8 @@ Text("${item.namespace} • ${item.key}", color = colors.muted, fontSize = 9.5.s
 Text(item.hintValues, color = colors.accent, fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
 }
 }
-}Row(
+}
+Row(
 modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp),
 verticalAlignment = Alignment.CenterVertically
@@ -396,7 +374,6 @@ Text("Write", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
 }
 }
 }
-// 4. BOOT-PERSIST GUARD & INTERACTIVE SHELL LABS
 SpecialCard(
 icon = Icons.Rounded.Build,
 title = "Boot-Persist Guard & Shell Terminal",
@@ -499,8 +476,7 @@ fontFamily = FontFamily.Monospace
 }
 }
 }
-}
-pendingShellConfirm?.let { (cmd, action) ->
+}pendingShellConfirm?.let { (cmd, action) ->
 HighRiskConfirmDialog(
 featureName = "Shell: $cmd",
 warningDetail = if (isId) {
