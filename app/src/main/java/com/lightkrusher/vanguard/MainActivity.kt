@@ -61,6 +61,15 @@ import com.lightkrusher.vanguard.ui.screens.HomeScreen
 import com.lightkrusher.vanguard.ui.screens.LogsScreen
 import com.lightkrusher.vanguard.ui.screens.SystemScreen
 import com.lightkrusher.vanguard.ui.screens.TweaksScreen
+import com.lightkrusher.vanguard.service.VanguardOverlayController
+import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
+import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
+import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
+import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
+import com.lightkrusher.vanguard.ui.screens.VanguardHomeScreen
+import com.lightkrusher.vanguard.ui.screens.VanguardSpecialScreen
+import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
+import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
 import kotlinx.coroutines.delay
@@ -70,13 +79,18 @@ import kotlin.math.PI
 import kotlin.math.asin
 import kotlin.math.sin
 
-class MainActivity : ComponentActivity() {
+    class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val backend: VanguardBackend = ShizukuVanguardBackend(applicationContext)
+        val backend: VanguardBackend = ShizukuVanguardBackend(this)
         setContent {
             VanguardApp(backend = backend)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        VanguardOverlayController.syncAll(this)
     }
 }
 
