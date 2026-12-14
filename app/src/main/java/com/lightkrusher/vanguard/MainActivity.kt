@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -50,22 +52,20 @@ import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.ShizukuVanguardBackend
 import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.i18n.stringsFor
-import com.lightkrusher.vanguard.model.AppTab
 import com.lightkrusher.vanguard.model.GlowTheme
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
+import com.lightkrusher.vanguard.service.VanguardOverlayController
+import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
 import com.lightkrusher.vanguard.ui.components.LearnMoreDialog
 import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
-import com.lightkrusher.vanguard.ui.screens.HomeScreen
-import com.lightkrusher.vanguard.ui.screens.LogsScreen
-import com.lightkrusher.vanguard.ui.screens.SystemScreen
-import com.lightkrusher.vanguard.ui.screens.TweaksScreen
-import com.lightkrusher.vanguard.service.VanguardOverlayController
-import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
 import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
+import com.lightkrusher.vanguard.ui.screens.LogsScreen
 import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
 import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
+import com.lightkrusher.vanguard.ui.screens.SystemScreen
+import com.lightkrusher.vanguard.ui.screens.TweaksScreen
 import com.lightkrusher.vanguard.ui.screens.VanguardHomeScreen
 import com.lightkrusher.vanguard.ui.screens.VanguardSpecialScreen
 import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
@@ -79,7 +79,7 @@ import kotlin.math.PI
 import kotlin.math.asin
 import kotlin.math.sin
 
-    class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val backend: VanguardBackend = ShizukuVanguardBackend(this)
@@ -101,7 +101,8 @@ fun VanguardApp(backend: VanguardBackend) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    var langCode by remember { mutableStateOf(prefs.getString("vg_lang", "id") ?: "id") }
+    // Default "auto" mengikuti bahasa sistem HP, atau pakai bahasa yang dipilih user
+    var langCode by remember { mutableStateOf(prefs.getString("vg_lang", "auto") ?: "auto") }
     var theme by remember {
         val saved = prefs.getString("vg_theme", "cyan")
         mutableStateOf(GlowTheme.entries.firstOrNull { it.id == saved } ?: GlowTheme.CYAN)
@@ -110,7 +111,7 @@ fun VanguardApp(backend: VanguardBackend) {
         val saved = prefs.getString("vg_motion", "full")
         mutableStateOf(if (saved == "reduced") MotionMode.REDUCED else MotionMode.FULL)
     }
-    var activeTab by remember { mutableStateOf(AppTab.HOME) }
+    var activeTabIndex by remember { mutableIntStateOf(0) }
     var activeProfile by remember { mutableStateOf("Balanced") }
     var catalog by remember { mutableStateOf(backend.getCatalog()) }
     var telemetry by remember { mutableStateOf(backend.getTelemetry()) }
@@ -122,7 +123,15 @@ fun VanguardApp(backend: VanguardBackend) {
     var sessionSeconds by remember { mutableIntStateOf(0) }
     var dialogTarget by remember { mutableStateOf<Triple<TweakItem, String, String>?>(null) }
 
-    val strings = remember(langCode) { stringsFor(langCode) }
+    val effectiveLegacyLang = remember(langCode) {
+        if (langCode == "auto") {
+            val sys = java.util.Locale.getDefault().language
+            if (sys in listOf("id", "en", "ja", "zh", "es")) sys else "en"
+        } else {
+            langCode
+        }
+    }
+    val strings = remember(effectiveLegacyLang) { stringsFor(effectiveLegacyLang) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -131,9 +140,9 @@ fun VanguardApp(backend: VanguardBackend) {
         }
     }
 
-    LaunchedEffect(activeTab) {
-        if (activeTab == AppTab.LOGS) logs = backend.getLogs()
-        while (activeTab == AppTab.HOME) {
+    LaunchedEffect(activeTabIndex) {
+        if (activeTabIndex == 9) logs = backend.getLogs()
+        while (activeTabIndex == 0) {
             telemetry = backend.getTelemetry()
             delay(2500L)
         }
@@ -218,28 +227,27 @@ fun VanguardApp(backend: VanguardBackend) {
                         Spacer(Modifier.width(10.dp))
                         Column {
                             Text("LIGHT Vanguard", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text)
-                            Text(strings.subtitle, fontSize = 10.5.sp, color = colors.muted)
-                        }
-                    }
-
-                    val (dotColor, pillText) = when (telemetry.accessState) {
-                        "SHIZUKU_READY" -> colors.ok to "Shizuku Ready"
-                        "PERMISSION_REQUIRED" -> colors.warn to "Grant Access"
-                        else -> colors.danger to "Offline"
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(99.dp),
-                        color = Color(0xD90B1122),
-                        border = BorderStroke(1.dp, colors.cardBorder),
-                        modifier = Modifier.clickable {
-                            backend.requestShizukuPermission()
-                            telemetry = backend.getTelemetry()
-                        }
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                          horizontalArrangement = Arrangement.spacedBy(6.dp)
+Text(strings.subtitle, fontSize = 10.5.sp, color = colors.muted)
+}
+}
+val (dotColor, pillText) = when (telemetry.accessState) {
+"SHIZUKU_READY" -> colors.ok to "Shizuku Ready"
+"PERMISSION_REQUIRED" -> colors.warn to "Grant Access"
+else -> colors.danger to "Offline"
+}
+Surface(
+shape = RoundedCornerShape(99.dp),
+color = Color(0xD90B1122),
+border = BorderStroke(1.dp, colors.cardBorder),
+modifier = Modifier.clickable {
+backend.requestShizukuPermission()
+telemetry = backend.getTelemetry()
+}
+) {
+Row(
+modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+verticalAlignment = Alignment.CenterVertically,
+horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
 Box(
 modifier = Modifier
@@ -255,28 +263,53 @@ Column(
 modifier = Modifier
 .weight(1f)
 .verticalScroll(rememberScrollState())
-.padding(start = 11.dp, end = 11.dp, top = 10.dp, bottom = 84.dp)
+.padding(start = 11.dp, end = 11.dp, top = 10.dp, bottom = 88.dp)
 ) {
-when (activeTab) {
-AppTab.HOME -> HomeScreen(
+when (activeTabIndex) {
+0 -> VanguardHomeScreen(
 langCode = langCode,
-strings = strings,
-activeProfile = activeProfile,
-activeCount = catalog.count { it.active },
-totalCount = catalog.size,
-telemetry = telemetry,
-musicPlaying = musicPlaying,
-sessionSeconds = sessionSeconds,
-onSelectPreset = { preset ->
-activeProfile = preset
-val ids = backend.applyPreset(preset)
-catalog = catalog.map { it.copy(active = it.id in ids) }
-toastText = "Preset $preset: ${ids.size}/${catalog.size}"
+backend = backend,
+shizukuReady = telemetry.accessState == "SHIZUKU_READY",
+onNavigateTab = { target ->
+if (target in 0..10) activeTabIndex = target
 },
-onToggleMusic = { musicPlaying = !musicPlaying }
+onNotify = { toastText = it }
 )
-AppTab.TWEAKS -> TweaksScreen(
+1 -> GameEngineScreen(
 langCode = langCode,
+backend = backend,
+installedApps = installedApps,
+onNotify = { toastText = it }
+)
+2 -> SensiEngineScreen(
+langCode = langCode,
+backend = backend,
+onNotify = { toastText = it }
+)
+3 -> VisualUiScreen(
+langCode = langCode,
+backend = backend,
+onNotify = { toastText = it }
+)
+4 -> XposedShellScreen(
+langCode = langCode,
+backend = backend,
+installedApps = installedApps,
+onNotify = { toastText = it }
+)
+5 -> SystemNetScreen(
+langCode = langCode,
+backend = backend,
+installedApps = installedApps,
+onNotify = { toastText = it }
+)
+6 -> VanguardSpecialScreen(
+langCode = langCode,
+backend = backend,
+onNotify = { toastText = it }
+)
+7 -> TweaksScreen(
+langCode = effectiveLegacyLang,
 strings = strings,
 catalog = catalog,
 onToggleTweak = { item, checked ->
@@ -290,9 +323,9 @@ onOpenLearnMore = { item, title, desc ->
 dialogTarget = Triple(item, title, desc)
 }
 )
-AppTab.SYSTEM -> SystemScreen(
+8 -> SystemScreen(
 strings = strings,
-langCode = langCode,
+langCode = effectiveLegacyLang,
 theme = theme,
 motionMode = motionMode,
 presetJson = presetJson,
@@ -321,7 +354,7 @@ toastText = "Import OK (${ids.size} tweak)"
 .onFailure { toastText = it.message ?: "Import gagal" }
 }
 },
-    onSelectLang = {
+onSelectLang = {
 langCode = it
 prefs.edit().putString("vg_lang", it).apply()
 },
@@ -335,8 +368,8 @@ prefs.edit().putString("vg_motion", it.id).apply()
 },
 onRescanApps = { installedApps = backend.getInstalledApps() }
 )
-AppTab.LOGS -> LogsScreen(
-langCode = langCode,
+9 -> LogsScreen(
+langCode = effectiveLegacyLang,
 strings = strings,
 logs = logs,
 onClearLogs = {
@@ -344,7 +377,10 @@ backend.clearLogs()
 logs = backend.getLogs()
 }
 )
-AppTab.ABOUT -> AboutScreen()
+10 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+AboutScreen()
+AboutCommunityCard(langCode = langCode)
+}
 }
 }
 }
@@ -368,11 +404,17 @@ modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 }
 }
 val tabs = listOf(
-AppTab.HOME to strings.navHome,
-AppTab.TWEAKS to strings.navTweaks,
-AppTab.SYSTEM to strings.navSystem,
-AppTab.LOGS to strings.navLogs,
-AppTab.ABOUT to strings.navAbout
+0 to strings.navHome,
+1 to "Game",
+2 to "Sensi",
+3 to "Visual UI",
+4 to "Xposed",
+5 to "Sys/Net",
+6 to "Special",
+7 to strings.navTweaks,
+8 to strings.navSystem,
+9 to strings.navLogs,
+10 to strings.navAbout
 )
 Surface(
 shape = RoundedCornerShape(18.dp),
@@ -385,26 +427,27 @@ modifier = Modifier
 .padding(horizontal = 10.dp, vertical = 8.dp)
 ) {
 Row(
-modifier = Modifier.padding(6.dp),
-horizontalArrangement = Arrangement.spacedBy(4.dp)
-) {
-tabs.forEach { (tab, label) ->
-val selected = tab == activeTab
-Column(
 modifier = Modifier
-.weight(1f)
+.horizontalScroll(rememberScrollState())
+.padding(6.dp),
+horizontalArrangement = Arrangement.spacedBy(6.dp)
+) {
+tabs.forEach { (idx, label) ->
+val selected = idx == activeTabIndex
+Box(
+modifier = Modifier
 .clip(RoundedCornerShape(13.dp))
 .background(
-if (selected) colors.accent.copy(alpha = 0.12f) else Color.Transparent
+if (selected) colors.accent.copy(alpha = 0.16f) else Color.Transparent
 )
-.clickable { activeTab = tab }
-.padding(vertical = 8.dp),
-horizontalAlignment = Alignment.CenterHorizontally
+.clickable { activeTabIndex = idx }
+.padding(horizontal = 12.dp, vertical = 8.dp),
+contentAlignment = Alignment.Center
 ) {
 Text(
 text = label,
-fontSize = 10.5.sp,
-fontWeight = FontWeight.SemiBold,
+fontSize = 11.sp,
+fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
 color = if (selected) colors.accent else colors.muted,
 maxLines = 1
 )
@@ -427,7 +470,7 @@ desc = desc,
 isOn = currentItem.active,
 isFavorite = isFav,
 initialManualValue = prefs.getString("vg_val_$normKey", null),
-langCode = langCode,
+langCode = effectiveLegacyLang,
 strings = strings,
 onToggleFavorite = {
 isFav = !isFav
