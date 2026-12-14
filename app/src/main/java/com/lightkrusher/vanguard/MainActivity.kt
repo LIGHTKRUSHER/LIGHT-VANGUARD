@@ -225,7 +225,7 @@ fun VanguardApp(backend: VanguardBackend) {
                         Row(
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                          horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
 Box(
 modifier = Modifier
@@ -245,6 +245,7 @@ modifier = Modifier
 ) {
 when (activeTab) {
 AppTab.HOME -> HomeScreen(
+langCode = langCode,
 strings = strings,
 activeProfile = activeProfile,
 activeCount = catalog.count { it.active },
@@ -289,7 +290,7 @@ activeProfile = "Default"
 catalog = catalog.map { it.copy(active = false) }
 toastText = "Restore selesai ($count)"
 },
-    onExportPreset = {
+onExportPreset = {
 presetJson = backend.exportPresetJson(activeProfile)
 toastText = "Preset JSON siap disalin."
 },
@@ -306,7 +307,7 @@ toastText = "Import OK (${ids.size} tweak)"
 .onFailure { toastText = it.message ?: "Import gagal" }
 }
 },
-onSelectLang = {
+    onSelectLang = {
 langCode = it
 prefs.edit().putString("vg_lang", it).apply()
 },
@@ -403,12 +404,14 @@ title.lowercase().replace(Regex("[^a-z0-9]+"), "")
 var isFav by remember(normKey) {
 mutableStateOf(prefs.getBoolean("vg_fav_$normKey", false))
 }
+val currentItem = catalog.firstOrNull { it.id == item.id } ?: item
 LearnMoreDialog(
 title = title,
 desc = desc,
-isOn = item.active,
+isOn = currentItem.active,
 isFavorite = isFav,
 initialManualValue = prefs.getString("vg_val_$normKey", null),
+langCode = langCode,
 strings = strings,
 onToggleFavorite = {
 isFav = !isFav
@@ -417,6 +420,9 @@ prefs.edit().putBoolean("vg_fav_$normKey", isFav).apply()
 onApplyManual = { value, command ->
 prefs.edit().putString("vg_val_$normKey", value).apply()
 if (command.isNotEmpty()) backend.runShellCommand(command)
+catalog = catalog.map {
+if (it.id == item.id) it.copy(active = true) else it
+}
 toastText = "${strings.applied}$value"
 },
 onDismiss = { dialogTarget = null }
