@@ -322,6 +322,7 @@ prefs.edit().putString("vg_motion", it.id).apply()
 onRescanApps = { installedApps = backend.getInstalledApps() }
 )
 AppTab.LOGS -> LogsScreen(
+langCode = langCode,
 strings = strings,
 logs = logs,
 onClearLogs = {
