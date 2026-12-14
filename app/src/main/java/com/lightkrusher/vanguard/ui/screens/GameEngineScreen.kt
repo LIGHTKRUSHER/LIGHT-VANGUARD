@@ -297,8 +297,6 @@ Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(text = if (isId) "PILIH" else "SELECT", color = colors.accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
         }
     }
-}
-
 // 2. GAME DOWNSCALE (0.50x - 1.00x) & GAME MODE INTERVENTION
 EngineSectionCard(
 icon = Icons.Rounded.Settings,
