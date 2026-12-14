@@ -9,13 +9,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -55,10 +52,6 @@ import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import kotlinx.coroutines.delay
 
-/**
- * Daftar paket inti Android yang dilarang keras dihapus atau dibekukan oleh Smart Debloater
- * untuk mencegah bootloop atau SystemUI crash.
- */
 object VanguardSafetyWhitelist {
     val PROTECTED_PACKAGES: Set<String> = setOf(
         "android",
@@ -96,11 +89,6 @@ object VanguardSafetyWhitelist {
             pkg.contains("launcher")
     }
 
-    /**
-     * Eksekusi Emergency Reset All: mengembalikan seluruh parameter sistem
-     * (Resolusi, DPI, Animasi, Refresh Rate, Private DNS, Heads-Up, Sensor, Battery, Thermal)
-     * ke default pabrik dalam satu kali jalan.
-     */
     fun executeEmergencyResetAll(backend: VanguardBackend): Int {
         val resetCommands = listOf(
             "wm size reset",
@@ -131,9 +119,6 @@ object VanguardSafetyWhitelist {
     }
 }
 
-/**
- * Lapisan 1: First-Launch Disclaimer Dialog (Wajib Baca + Checkbox + Jeda 3 Detik).
- */
 @Composable
 fun FirstLaunchDisclaimerDialog(
     langCode: String = "id",
@@ -167,13 +152,13 @@ fun FirstLaunchDisclaimerDialog(
             "Incorrect values on DPI, Debloater, SurfaceFlinger, or custom shell scripts may cause UI glitches or bootloop.\n\n" +
             "• Never freeze or uninstall core Android/SystemUI packages.\n" +
             "• Always use the built-in Backup/Restore and Emergency Reset if anything feels unstable.\n" +
-            "• All modifications are performed at your own risk (Use at your own risk)."
+            "• All modifications are performed at your own risk."
     } else {
         "LIGHT Vanguard menjalankan perintah tingkat sistem melalui Shizuku (UID 2000) atau Root (UID 0). " +
             "Kesalahan pengaturan pada DPI, Debloater, SurfaceFlinger, atau skrip shell kustom dapat menyebabkan gangguan layar atau bootloop.\n\n" +
             "• Jangan pernah membekukan/menghapus paket inti Android atau SystemUI.\n" +
             "• Gunakan fitur Backup/Restore dan tombol Emergency Reset All jika terjadi kendala.\n" +
-            "• Segala risiko penggunaan ditanggung oleh pengguna (Use at your own risk)."
+            "• Segala risiko penggunaan ditanggung oleh pengguna."
     }
     val checkLabel = if (isEn) {
         "I have read the guide and accept full responsibility."
@@ -233,20 +218,20 @@ fun FirstLaunchDisclaimerDialog(
                             )
                         }
                         Column {
-Text(
-text = titleText,
-color = colors.text,
-fontSize = 16.sp,
-fontWeight = FontWeight.Bold
-)
-Text(
-text = "LIGHT Vanguard • Anti-Bootloop Guard",
-color = colors.warn,
-fontSize = 11.sp,
-fontWeight = FontWeight.SemiBold
-)
-}
-}
+                            Text(
+                                text = titleText,
+                                color = colors.text,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "LIGHT Vanguard • Anti-Bootloop Guard",
+                                color = colors.warn,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
 Text(
 text = bodyText,
 color = Color(0xFFD1D5DB),
@@ -306,9 +291,6 @@ fontWeight = FontWeight.Bold
 }
 }
 }
-/**
-• Lapisan 2: Usage Guide & Safety Banner di bagian atas setiap tab.
-*/
 @Composable
 fun TabSafetyBanner(
 title: String,
@@ -327,7 +309,8 @@ border = BorderStroke(1.dp, tint.copy(alpha = 0.35f))
 Row(
 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
 horizontalArrangement = Arrangement.spacedBy(10.dp),
-verticalAlignment = Alignment.Top) {
+verticalAlignment = Alignment.Top
+) {
 Icon(
 imageVector = if (isWarning) Icons.Rounded.Warning else Icons.Rounded.Info,
 contentDescription = null,
@@ -353,9 +336,6 @@ lineHeight = 15.5.sp
 }
 }
 }
-/**
-• Lapisan 3: High-Risk Confirmation Dialog (Konfirmasi Ganda Zona Bahaya).
-*/
 @Composable
 fun HighRiskConfirmDialog(
 featureName: String,
@@ -385,7 +365,8 @@ modifier = Modifier
 .size(40.dp)
 .clip(CircleShape)
 .background(colors.danger.copy(alpha = 0.18f)),
-contentAlignment = Alignment.Center) {
+contentAlignment = Alignment.Center
+) {
 Icon(
 imageVector = Icons.Rounded.Warning,
 contentDescription = null,
@@ -407,12 +388,14 @@ fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold
 )
 }
-}Text(
+}
+Text(
 text = warningDetail,
 color = Color(0xFFE5E7EB),
 fontSize = 12.sp,
 lineHeight = 17.5.sp
-)Row(
+)
+Row(
 modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(10.dp)
 ) {
@@ -458,9 +441,6 @@ fontWeight = FontWeight.Bold
 }
 }
 }
-/**
-• Lapisan 4A: Auto-Revert Timer 15 Detik setelah mengubah DPI / Resolusi layar.
-*/
 @Composable
 fun AutoRevertResolutionDialog(
 appliedSummary: String,
@@ -470,13 +450,15 @@ onRevertNow: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
 val isEn = langCode == "en"
-var secondsLeft by remember { mutableIntStateOf(15) }LaunchedEffect(Unit) {
+var secondsLeft by remember { mutableIntStateOf(15) }
+LaunchedEffect(Unit) {
 while (secondsLeft > 0) {
 delay(1000L)
 secondsLeft -= 1
 }
 onRevertNow()
-}Dialog(
+}
+Dialog(
 onDismissRequest = {},
 properties = DialogProperties(
 dismissOnBackPress = false,
@@ -504,13 +486,15 @@ text = if (isEn) "Confirm Display Configuration" else "Konfirmasi Tampilan Layar
 color = colors.text,
 fontSize = 15.sp,
 fontWeight = FontWeight.Bold,
-textAlign = TextAlign.Center)
+textAlign = TextAlign.Center
+)
 Text(
 text = appliedSummary,
 color = colors.accent,
 fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold,
-textAlign = TextAlign.Center)
+textAlign = TextAlign.Center
+)
 Text(
 text = if (isEn) {
 "Screen will automatically revert to factory default in ${secondsLeft}s if not confirmed."
@@ -521,7 +505,8 @@ color = Color(0xFFD1D5DB),
 fontSize = 12.sp,
 textAlign = TextAlign.Center,
 lineHeight = 17.sp
-)LinearProgressIndicator(
+)
+LinearProgressIndicator(
 progress = { secondsLeft / 15f },
 modifier = Modifier
 .fillMaxWidth()
@@ -529,119 +514,47 @@ modifier = Modifier
 .clip(RoundedCornerShape(99.dp)),
 color = colors.accent,
 trackColor = Color.White.copy(alpha = 0.12f)
-)Row(
+)
+Row(
 modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(10.dp)
 ) {
-  • Button(
+Button(
 onClick = onRevertNow,
 modifier = Modifier
 .weight(1f)
 .height(42.dp),
 shape = RoundedCornerShape(12.dp),
-@Composable
-fun HighRiskConfirmDialog(
-    featureName: String,
-    warningDetail: String,
-    langCode: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
+colors = ButtonDefaults.buttonColors(
+containerColor = Color(0xFF262A36),
+contentColor = colors.text
+)
 ) {
-    val colors = LocalVanguardColors.current
-    val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
-    val isId = effLang == "id"
-    var secondsLeft by remember { mutableIntStateOf(3) }
-
-    LaunchedEffect(Unit) {
-        while (secondsLeft > 0) {
-            kotlinx.coroutines.delay(1000L)
-            secondsLeft -= 1
-        }
-    }
-
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF0B1120),
-            border = BorderStroke(1.dp, colors.danger.copy(alpha = 0.6f))
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Warning,
-                        contentDescription = null,
-                        tint = colors.danger,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Text(
-                        text = if (isId) "Konfirmasi Risiko Tinggi" else "High-Risk Confirmation",
-                        color = colors.text,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                Text(
-                    text = featureName,
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        onClick = onRevertNow,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(42.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF262A36),
-                            contentColor = colors.text
-                        )
-                    ) {
-                        Text(
-                            text = if (isEn) "Revert Now" else "Kembalikan",
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-
-                    Button(
-                        onClick = {
-                            onKeepChanges()
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(42.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.accent,
-                            contentColor = Color(0xFF040812)
-                        )
-                    ) {
-                        Text(
-                            text = if (isEn) "Keep" else "Simpan",
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-        }
-    }
+Text(
+text = if (isEn) "Revert Now" else "Kembalikan",
+fontSize = 12.5.sp,
+fontWeight = FontWeight.SemiBold
+)
 }
-
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-        }
-    }
+Button(
+onClick = onKeepChanges,
+modifier = Modifier
+.weight(1f)
+.height(42.dp),
+shape = RoundedCornerShape(12.dp),
+colors = ButtonDefaults.buttonColors(
+containerColor = colors.accent,
+contentColor = Color(0xFF040812)
+)
+) {
+Text(
+text = if (isEn) "Keep" else "Simpan",
+fontSize = 12.5.sp,
+fontWeight = FontWeight.Bold
+)
+}
+}
+}
+}
+}
 }
