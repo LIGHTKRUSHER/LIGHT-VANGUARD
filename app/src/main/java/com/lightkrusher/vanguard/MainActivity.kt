@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -66,8 +65,8 @@ import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
 import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
 import com.lightkrusher.vanguard.ui.screens.SystemScreen
 import com.lightkrusher.vanguard.ui.screens.TweaksScreen
-import com.lightkrusher.vanguard.ui.screens.VanguardHomeScreen
 import com.lightkrusher.vanguard.ui.screens.VanguardSpecialScreen
+import com.lightkrusher.vanguard.ui.screens.VanguardUniverseHome
 import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
@@ -101,7 +100,6 @@ fun VanguardApp(backend: VanguardBackend) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    // Default "auto" mengikuti bahasa sistem HP, atau pakai bahasa yang dipilih user
     var langCode by remember { mutableStateOf(prefs.getString("vg_lang", "auto") ?: "auto") }
     var theme by remember {
         val saved = prefs.getString("vg_theme", "cyan")
@@ -167,7 +165,7 @@ fun VanguardApp(backend: VanguardBackend) {
                     .setAudioAttributes(
                         AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .setContentType(AudioContentType.CONTENT_TYPE_MUSIC)
                             .build()
                     )
                     .setAudioFormat(
@@ -227,10 +225,11 @@ fun VanguardApp(backend: VanguardBackend) {
                         Spacer(Modifier.width(10.dp))
                         Column {
                             Text("LIGHT Vanguard", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.text)
-Text(strings.subtitle, fontSize = 10.5.sp, color = colors.muted)
-}
-}
-val (dotColor, pillText) = when (telemetry.accessState) {
+                            Text(strings.subtitle, fontSize = 10.5.sp, color = colors.muted)
+                        }
+                    }
+
+                    val (dotColor, pillText) = when (telemetry.accessState) {
 "SHIZUKU_READY" -> colors.ok to "Shizuku Ready"
 "PERMISSION_REQUIRED" -> colors.warn to "Grant Access"
 else -> colors.danger to "Offline"
@@ -267,18 +266,17 @@ modifier = Modifier
 ) {
 when (activeTabIndex) {
 0 -> VanguardUniverseHome(
-    langCode = langCode,
-    backend = backend,
-    shizukuReady = telemetry.accessState == "SHIZUKU_READY",
-    onNavigateTab = { target ->
-        if (target in 0..10) activeTabIndex = target
-    },
-    onNotify = { toastText = it }
+langCode = langCode,
+backend = backend,
+shizukuReady = telemetry.accessState == "SHIZUKU_READY",
+onNavigateTab = { target ->
+if (target in 0..10) activeTabIndex = target
+},
+onNotify = { toastText = it }
 )
 1 -> GameEngineScreen(
 langCode = langCode,
 backend = backend,
-installedApps = installedApps,
 onNotify = { toastText = it }
 )
 2 -> SensiEngineScreen(
@@ -292,14 +290,13 @@ backend = backend,
 onNotify = { toastText = it }
 )
 4 -> XposedShellScreen(
-    langCode = langCode,
-    backend = backend,
-    onNotify = { toastText = it }
+langCode = langCode,
+backend = backend,
+onNotify = { toastText = it }
 )
 5 -> SystemNetScreen(
 langCode = langCode,
 backend = backend,
-installedApps = installedApps,
 onNotify = { toastText = it }
 )
 6 -> VanguardSpecialScreen(
