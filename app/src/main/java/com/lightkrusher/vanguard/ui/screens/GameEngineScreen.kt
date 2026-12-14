@@ -59,7 +59,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
-import com.lightkrusher.vanguard.model.AppInfo
 import com.lightkrusher.vanguard.model.DEFAULT_GAME_PACKAGE
 import com.lightkrusher.vanguard.ui.components.HighRiskConfirmDialog
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
@@ -83,7 +82,6 @@ fun resolveEffectiveLang(langCode: String): String {
 fun GameEngineScreen(
     langCode: String,
     backend: VanguardBackend,
-    installedApps: List<AppInfo>,
     onNotify: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -94,7 +92,16 @@ fun GameEngineScreen(
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
-
+    val userAppsList = remember(context) {
+    runCatching {
+        val pm = context.packageManager
+        pm.getInstalledApplications(0)
+            .filter { (it.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0 }
+            .map { (pm.getApplicationLabel(it)?.toString() ?: it.packageName) to it.packageName }
+            .sortedBy { it.first.lowercase() }
+    }.getOrDefault(emptyList())
+}
+    
     var targetPkg by remember {
         mutableStateOf(prefs.getString("vg_target_game_pkg", DEFAULT_GAME_PACKAGE) ?: DEFAULT_GAME_PACKAGE)
     }
@@ -227,7 +234,7 @@ fun GameEngineScreen(
                         text = if (showAppPicker) {
                           if (isId) "Tutup Daftar Game" else "Close App List"
 } else {
-if (isId) "Pilih dari Aplikasi (${installedApps.size})" else "Pick Installed App (${installedApps.size})"
+if (isId) "Pilih dari Aplikasi (${userAppsList.size})" else "Pick Installed App (${userAppsList.size})"
 },
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
@@ -257,59 +264,41 @@ unfocusedTextColor = colors.text
 ),
 modifier = Modifier.fillMaxWidth()
 )
-val filtered = remember(installedApps, appFilter) {
-val q = appFilter.trim().lowercase()
-installedApps.filter {
-q.isEmpty() || it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q)
-}.take(8)
+val filtered = remember(userAppsList, appFilter) {
+    val q = appFilter.trim().lowercase()
+    userAppsList.filter { (label, pkg) ->
+        q.isEmpty() || label.lowercase().contains(q) || pkg.lowercase().contains(q)
+    }.take(8)
 }
+
 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-filtered.forEach { app ->
-Row(
-modifier = Modifier
-.fillMaxWidth()
-.clip(RoundedCornerShape(10.dp))
-.background(Color.White.copy(alpha = 0.04f))
-.clickable {
-targetPkg = app.packageName
-prefs.edit().putString("vg_target_game_pkg", app.packageName).apply()
-downscaleRatio = prefs.getFloat("vg_game_scale_${app.packageName}", 1.0f)
-gameMode = prefs.getString("vg_game_mode_${app.packageName}", "performance") ?: "performance"
-showAppPicker = false
-onNotify("Target: ${app.label}")
+    filtered.forEach { (label, pkg) ->
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color.White.copy(alpha = 0.04f))
+                .clickable {
+                    targetPkg = pkg
+                    prefs.edit().putString("vg_target_game_pkg", pkg).apply()
+                    downscaleRatio = prefs.getFloat("vg_game_scale_$pkg", 1.0f)
+                    gameMode = prefs.getString("vg_game_mode_$pkg", "performance") ?: "performance"
+                    showAppPicker = false
+                    onNotify("Target: $label")
+                }
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = label, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = pkg, color = colors.muted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text(text = if (isId) "PILIH" else "SELECT", color = colors.accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+        }
+    }
 }
-.padding(horizontal = 10.dp, vertical = 8.dp),
-horizontalArrangement = Arrangement.SpaceBetween,
-verticalAlignment = Alignment.CenterVertically
-) {
-Column(modifier = Modifier.weight(1f)) {
-Text(
-text = app.label,
-color = colors.text,
-fontSize = 12.sp,
-fontWeight = FontWeight.SemiBold,
-maxLines = 1,
-overflow = TextOverflow.Ellipsis
-)
-Text(
-text = app.packageName,
-color = colors.muted,
-fontSize = 10.sp,
-maxLines = 1,
-overflow = TextOverflow.Ellipsis
-)
-}
-Text(
-text = if (isId) "PILIH" else "SELECT",
-color = colors.accent,
-fontSize = 10.5.sp,
-fontWeight = FontWeight.Bold
-)
-}
-}
-}
-}
-}
+
 // 2. GAME DOWNSCALE (0.50x - 1.00x) & GAME MODE INTERVENTION
 EngineSectionCard(
 icon = Icons.Rounded.Settings,
@@ -431,11 +420,8 @@ val scaleCmd = if (downscaleRatio >= 0.99f) {
 backend.runShellCommand(scaleCmd)
 backend.runShellCommand("cmd game mode $gameMode $pkg")
 // Read Confirmation Audit (Gaya VOID)
-val verifyOut = runCatching {
 backend.runShellCommand("dumpsys game | grep -A 3 $pkg")
-}.getOrDefault("")
-val verified = verifyOut.contains(gameMode, ignoreCase = true) || verifyOut.isNotBlank()
-auditBadge = (if (verified) "VERIFIED ACTIVE • $gameMode ($scaleStr)" else "SENT TO SHELL • $gameMode") to verified
+auditBadge = ("SENT TO SHELL • $gameMode ($scaleStr)") to true
 onNotify("Game Engine applied -> $pkg ($scaleStr / $gameMode)")
 },
 modifier = Modifier.fillMaxWidth(),
@@ -520,8 +506,8 @@ Button(
 onClick = {
 val pkg = targetPkg.trim()
 if (pkg.isEmpty()) return@Button
-val out = backend.runShellCommand("cmd package compile -m $dexoptMode -f $pkg")
-onNotify(if (out.contains("Success", true)) "DexOpt $dexoptMode: Success!" else "DexOpt $dexoptMode dijalankan.")
+backend.runShellCommand("cmd package compile -m $dexoptMode -f $pkg")
+onNotify("DexOpt $dexoptMode dijalankan.")
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
