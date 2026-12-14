@@ -31,7 +31,6 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -70,9 +69,7 @@ import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.i18n.UiStrings
 import com.lightkrusher.vanguard.model.MotionMode
-import com.lightkrusher.vanguard.model.TelemetrySnapshot
 import com.lightkrusher.vanguard.model.TweakItem
-import com.lightkrusher.vanguard.ui.components.EmergencyResetButton
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import java.util.Locale
@@ -149,16 +146,10 @@ private fun readBatteryTempC(context: Context): Float {
 @Composable
 fun VanguardUniverseHome(
     langCode: String,
-    strings: UiStrings,
     backend: VanguardBackend,
-    activeProfile: String,
-    catalog: List<TweakItem>,
-    telemetry: TelemetrySnapshot,
-    motionMode: MotionMode,
-    onSelectPreset: (String) -> Unit,
-    onOpenDetailTab: () -> Unit,
-    onOpenTweakItem: (TweakItem) -> Unit,
-    onEmergencyReset: () -> Unit
+    shizukuReady: Boolean,
+    onNavigateTab: (Int) -> Unit,
+    onNotify: (String) -> Unit
 ) {
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
@@ -170,21 +161,26 @@ fun VanguardUniverseHome(
     var searchQuery by remember { mutableStateOf("") }
     var filterTag by remember { mutableStateOf("All") }
     var batteryTemp by remember { mutableFloatStateOf(readBatteryTempC(context)) }
-    var detectedUid by remember { mutableIntStateOf(-1) }
+    var activeProfile by remember { mutableStateOf("Balanced") }
+    var catalog by remember { mutableStateOf(backend.getCatalog()) }
+    val motionMode = MotionMode.FULL
 
-    LaunchedEffect(telemetry.accessState) {
+    LaunchedEffect(shizukuReady) {
         batteryTemp = readBatteryTempC(context)
-        if (telemetry.accessState == "SHIZUKU_READY") {
-            val out = runCatching { backend.runShellCommand("id -u") }.getOrDefault("").trim()
-            detectedUid = out.toIntOrNull() ?: 2000
-        } else {
-            detectedUid = -1
-        }
     }
 
-    val isShizukuReady = telemetry.accessState == "SHIZUKU_READY"
+    val isShizukuReady = shizukuReady
+    val detectedUid = if (shizukuReady) 2000 else -1
     val activeCount = remember(catalog) { catalog.count { it.active } }
 
+    fun onOpenDetailTab() = onNavigateTab(7)
+    fun onOpenTweakItem(item: TweakItem) = onNavigateTab(7)
+    fun onSelectPreset(preset: String) {
+        val ids = backend.applyPreset(preset)
+        activeProfile = preset
+        catalog = catalog.map { it.copy(active = it.id in ids) }
+        onNotify("Preset $preset aktif")
+    }
     // Daftar tweak yang di-pin sebagai Favorit
     val favoriteItems = remember(catalog) {
         catalog.filter { item ->
@@ -430,7 +426,7 @@ horizontalArrangement = Arrangement.SpaceBetween,
 verticalAlignment = Alignment.CenterVertically
 ) {
 Row(
-verticalAlignment = Alignment.CenterVertically,
+verticalAlignment = Alignment.CenteVertically,
 horizontalArrangement = Arrangement.spacedBy(12.dp),
 modifier = Modifier.weight(1f)
 ) {
@@ -443,7 +439,7 @@ modifier = Modifier
 contentAlignment = Alignment.Center
 ) {
 Icon(
-imageVector = Icons.Rounded.PhoneAndroid,
+imageVector = Icons.Rounded.Star,
 contentDescription = null,
 tint = colors.accent,
 modifier = Modifier.size(22.dp)
@@ -814,10 +810,6 @@ modifier = Modifier.size(20.dp)
 }
 }
 // Tombol Darurat Anti-Bootloop + Panduan Singkat
-EmergencyResetButton(
-langCode = langCode,
-onEmergencyReset = onEmergencyReset
-)
 TabSafetyBanner(
 title = "LIGHT Vanguard v1.0 • Developed by LIGHT KRUSHER",
 guideText = if (langCode == "en") {
