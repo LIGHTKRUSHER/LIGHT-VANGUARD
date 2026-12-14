@@ -266,14 +266,14 @@ modifier = Modifier
 .padding(start = 11.dp, end = 11.dp, top = 10.dp, bottom = 88.dp)
 ) {
 when (activeTabIndex) {
-0 -> VanguardHomeScreen(
-langCode = langCode,
-backend = backend,
-shizukuReady = telemetry.accessState == "SHIZUKU_READY",
-onNavigateTab = { target ->
-if (target in 0..10) activeTabIndex = target
-},
-onNotify = { toastText = it }
+0 -> VanguardUniverseHome(
+    langCode = langCode,
+    backend = backend,
+    shizukuReady = telemetry.accessState == "SHIZUKU_READY",
+    onNavigateTab = { target ->
+        if (target in 0..10) activeTabIndex = target
+    },
+    onNotify = { toastText = it }
 )
 1 -> GameEngineScreen(
 langCode = langCode,
@@ -292,10 +292,9 @@ backend = backend,
 onNotify = { toastText = it }
 )
 4 -> XposedShellScreen(
-langCode = langCode,
-backend = backend,
-installedApps = installedApps,
-onNotify = { toastText = it }
+    langCode = langCode,
+    backend = backend,
+    onNotify = { toastText = it }
 )
 5 -> SystemNetScreen(
 langCode = langCode,
