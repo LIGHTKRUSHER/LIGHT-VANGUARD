@@ -166,6 +166,7 @@ fun LearnMoreDialog(
     isOn: Boolean,
     isFavorite: Boolean,
     initialManualValue: String?,
+    langCode: String,
     strings: UiStrings,
     onToggleFavorite: () -> Unit,
     onApplyManual: (value: String, command: String) -> Unit,
@@ -187,6 +188,17 @@ fun LearnMoreDialog(
             savedParts.getOrNull(1)?.takeIf { it.isNotEmpty() }
                 ?: DEFAULT_GAME_PACKAGE
         )
+    }
+    val targetPkgLabel = remember(langCode) {
+        when (langCode) {
+            "en" -> "Target game package"
+            "ja" -> "対象ゲームパッケージ"
+            "zh" -> "目标游戏包名"
+            "es" -> "Paquete de juego objetivo"
+            "pt" -> "Pacote de jogo alvo"
+            "ru" -> "Целевой пакет игры"
+            else -> "Paket game target"
+        }
     }
 
     Dialog(
@@ -243,10 +255,10 @@ fun LearnMoreDialog(
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = if (isOn) "ON" else "OFF",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isOn) Color(0xFF34D399) else Color(0xFF9CA3AF),
+text = if (isOn) "ON" else "OFF",
+fontSize = 11.sp,
+fontWeight = FontWeight.Bold,
+color = if (isOn) Color(0xFF34D399) else Color(0xFF9CA3AF),
 modifier = Modifier
 .clip(RoundedCornerShape(99.dp))
 .background(
@@ -292,7 +304,7 @@ verticalAlignment = Alignment.Top
 ) {
 Text("💡", fontSize = 15.sp)
 Text(
-text = compatNoteFor(title, strings.noteTxt),
+text = compatNoteFor(title, strings.noteTxt, langCode),
 fontSize = 12.5.sp,
 color = Color(0xFFFDE68A),
 lineHeight = 18.sp
@@ -322,7 +334,7 @@ color = colors.accent
 if (spec != null && spec.needsPackage) {
 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
 Text(
-text = "Paket game target",
+text = targetPkgLabel,
 fontSize = 12.sp,
 color = Color(0xFF9CA3AF),
 fontWeight = FontWeight.SemiBold
@@ -334,7 +346,7 @@ singleLine = true,
 placeholder = {
 Text(DEFAULT_GAME_PACKAGE, fontSize = 12.sp, color = Color(0xFF6B7280))
 },
-    shape = RoundedCornerShape(12.dp),
+shape = RoundedCornerShape(12.dp),
 colors = OutlinedTextFieldDefaults.colors(
 focusedBorderColor = colors.accent,
 unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
