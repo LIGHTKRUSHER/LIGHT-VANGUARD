@@ -14,9 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -37,7 +35,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -75,14 +72,15 @@ fun VisualUiScreen(
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    // Deteksi Root (UID 0) untuk fitur Font & Emoji Switcher
-    var isRootUid0 by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        val uidOut = runCatching { backend.runShellCommand("id -u") }.getOrDefault("").trim()
-        isRootUid0 = uidOut == "0"
+    var isRootUid0 by remember {
+        mutableStateOf(
+            runCatching {
+                val p = Runtime.getRuntime().exec(arrayOf("su", "-c", "id -u"))
+                p.inputStream.bufferedReader().readText().trim() == "0"
+            }.getOrDefault(false)
+        )
     }
 
-    // 1. iOS-Style Overlays
     var dynamicPillOn by remember { mutableStateOf(prefs.getBoolean("vg_ui_dynamic_pill", false)) }
     var pillWidthScale by remember { mutableFloatStateOf(prefs.getFloat("vg_ui_pill_width", 1.0f)) }
     var pillOffsetY by remember { mutableIntStateOf(prefs.getInt("vg_ui_pill_y", 10)) }
@@ -92,13 +90,11 @@ fun VisualUiScreen(
     var standByClockOn by remember { mutableStateOf(prefs.getBoolean("vg_ui_standby", false)) }
     var edgeLightingOn by remember { mutableStateOf(prefs.getBoolean("vg_ui_edge_light", false)) }
 
-    // 2. Monet & Pitch Black AMOLED
     var pitchBlackAmoled by remember { mutableStateOf(prefs.getBoolean("vg_ui_amoled_black", false)) }
     var selectedMonetHex by remember {
         mutableStateOf(prefs.getString("vg_ui_monet_hex", "#38BDF8") ?: "#38BDF8")
     }
 
-    // 3. Status Bar & Immersive Controller
     var hideBatteryIcon by remember { mutableStateOf(prefs.getBoolean("vg_sb_hide_battery", false)) }
     var hideWifiIcon by remember { mutableStateOf(prefs.getBoolean("vg_sb_hide_wifi", false)) }
     var hideAlarmIcon by remember { mutableStateOf(prefs.getBoolean("vg_sb_hide_alarm", false)) }
@@ -150,15 +146,12 @@ fun VisualUiScreen(
         TabSafetyBanner(
             title = if (isId) "iOS & VISUAL UI • Kustomisasi Antarmuka" else "iOS & VISUAL UI • Interface Customization",
             guideText = if (isId) {
-                "Dynamic Pill, Control Center iOS, AssistiveTouch, dan Edge Lighting berjalan aman via Overlay tanpa memodifikasi SystemUI. " +
-                    "Penggantian Font/Emoji hanya aktif pada perangkat Root (UID 0)."
+                "Dynamic Pill, Control Center iOS, AssistiveTouch, dan Edge Lighting berjalan aman via Overlay tanpa memodifikasi SystemUI."
             } else {
-                "Dynamic Pill, iOS Control Center, AssistiveTouch, and Edge Lighting run safely via Overlays without altering SystemUI. " +
-                    "Font/Emoji replacement requires Root (UID 0)."
+                "Dynamic Pill, iOS Control Center, AssistiveTouch, and Edge Lighting run safely via Overlays without altering SystemUI."
             }
         )
 
-        // 1. DYNAMIC PILL (LIVE ACTIVITIES)
         VisualSectionCard(
             icon = Icons.Rounded.Notifications,
             title = "Dynamic Pill (Live Activities)",
@@ -219,21 +212,20 @@ fun VisualUiScreen(
                         fontSize = 11.sp
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-SmallPillBtn("-2dp") {
-pillOffsetY = (pillOffsetY - 2).coerceAtLeast(0)
+                        SmallPillBtn("-2dp") {
+                            pillOffsetY = (pillOffsetY - 2).coerceAtLeast(0)
+                            prefs.edit().putInt("vg_ui_pill_y", pillOffsetY).apply()
+                            broadcastOverlaySync()
+                        }
+                        SmallPillBtn("+2dp") {
+                            pillOffsetY = (pillOffsetY + 2).coerceAtMost(60)
 prefs.edit().putInt("vg_ui_pill_y", pillOffsetY).apply()
 broadcastOverlaySync()
 }
-SmallPillBtn("+2dp") {
-pillOffsetY = (pillOffsetY + 2).coerceAtMost(60)
-prefs.edit().putInt("vg_ui_pill_y", pillOffsetY).apply()
-broadcastOverlaySync()
 }
 }
 }
 }
-}
-// 2. iOS CONTROL CENTER, ASSISTIVETOUCH, STANDBY & EDGE LIGHTING
 VisualSectionCard(
 icon = Icons.Rounded.Star,
 title = if (isId) "iOS Control Center, AssistiveTouch & StandBy" else "iOS Control Center, AssistiveTouch & StandBy",
@@ -288,7 +280,6 @@ onNotify(if (on) "Edge Lighting aktif!" else "Edge Lighting dimatikan.")
 }
 )
 }
-// 3. MONET ENGINE & AMOLED PITCH BLACK INJECTOR
 VisualSectionCard(
 icon = Icons.Rounded.Star,
 title = "Monet Engine & AMOLED Pitch Black",
@@ -317,11 +308,8 @@ modifier = Modifier
 selectedMonetHex = hex
 prefs.edit().putString("vg_ui_monet_hex", hex).apply()
 val cleanHex = hex.removePrefix("#")
-backend.runShellCommand(
-"settings put secure theme_customization_overlay_packages " +
-"'{"android.theme.customization.system_palette":"$cleanHex"," +
-""android.theme.customization.accent_color":"$cleanHex"}'"
-)
+val jsonPayload = "{"android.theme.customization.system_palette":"$cleanHex","android.theme.customization.accent_color":"$cleanHex"}"
+backend.runShellCommand("settings put secure theme_customization_overlay_packages '$jsonPayload'")
 onNotify("Monet Accent ($name) diterapkan!")
 }
 .padding(horizontal = 11.dp, vertical = 6.dp),
@@ -360,7 +348,6 @@ onNotify(if (on) "AMOLED Pitch Black aktif!" else "Window blur dikembalikan.")
 }
 )
 }
-// 4. STATUS BAR & IMMERSIVE FULLSCREEN CONTROLLER
 VisualSectionCard(
 icon = Icons.Rounded.Settings,
 title = if (isId) "Status Bar & Immersive Fullscreen" else "Status Bar & Immersive Fullscreen",
@@ -441,7 +428,6 @@ fontWeight = FontWeight.Bold
 }
 }
 }
-// 5. CUSTOM FONT & EMOJI SWITCHER (KHUSUS ROOT UID 0)
 VisualSectionCard(
 icon = if (isRootUid0) Icons.Rounded.Build else Icons.Rounded.Warning,
 title = "Custom Font & iOS Emoji Switcher (Root UID 0)",
