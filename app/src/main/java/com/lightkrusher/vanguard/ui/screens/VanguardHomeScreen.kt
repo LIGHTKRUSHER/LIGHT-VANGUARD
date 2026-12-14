@@ -248,7 +248,7 @@ fontWeight = FontWeight.ExtraBold,
 letterSpacing = 0.8.sp
 )
 Text(
-text = if (langCode == "en") "Game & performance" else "Game & performa",
+text = if (langCode != "id") "Game & performance" else "Game & performa",
 color = colors.muted,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Medium
@@ -369,7 +369,7 @@ modifier = Modifier.padding(12.dp),
 verticalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 Text(
-text = if (langCode == "en") "Quick Search Results" else "Hasil Pencarian Cepat",
+text = if (langCode != "id") "Quick Search Results" else "Hasil Pencarian Cepat",
 color = colors.accent,
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
@@ -481,7 +481,7 @@ value = spec.gpuName,
 modifier = Modifier.weight(1f)
 )
 MiniSpecTile(
-label = if (langCode == "en") "Display" else "Layar",
+label = if (langCode != "id") "Display" else "Layar",
 value = "${spec.refreshHz} Hz",
 modifier = Modifier.weight(1f)
 )
@@ -507,18 +507,18 @@ modifier = Modifier.weight(1f)
 val connTitle = when {
 isShizukuReady && detectedUid == 0 -> "Shizuku Root (UID 0)"
 isShizukuReady -> "Shizuku Shell (UID 2000)"
-else -> if (langCode == "en") "Tap to authorize" else "Ketuk untuk izinkan"
+else -> if (langCode != "id") "Tap to authorize" else "Ketuk untuk izinkan"
 }
 val connSub = if (isShizukuReady) {
 if (detectedUid == 0) "Kernel & Shell full privileges active"
 else "ADB Shell privileges active (Non-Root)"
 } else {
-if (langCode == "en") "Tap to connect Shizuku service" else "Ketuk untuk menghubungkan Shizuku"
+if (langCode != "id") "Tap to connect Shizuku service" else "Ketuk untuk menghubungkan Shizuku"
 }
 val (connBadge, connColor) = when {
 isShizukuReady && detectedUid == 0 -> "UID 0" to colors.ok
 isShizukuReady -> "UID 2000" to colors.accent
-else -> (if (langCode == "en") "Waiting" else "Menunggu") to colors.warn
+else -> (if (langCode != "id") "Waiting" else "Menunggu") to colors.warn
 }
 TelemetryStatusRow(
 icon = Icons.Rounded.Settings,
@@ -543,9 +543,9 @@ icon = Icons.Rounded.Notifications,
 category = "Temperature",
 title = String.format(Locale.US, "%.1f °C • battery", batteryTemp),
 subtitle = if (isThrottling) {
-if (langCode == "en") "Thermal limit active / warm" else "Android mulai membatasi suhu"
+if (langCode != "id") "Thermal limit active / warm" else "Android mulai membatasi suhu"
 } else {
-if (langCode == "en") "Optimal thermal headroom" else "Suhu aman & stabil"
+if (langCode != "id") "Optimal thermal headroom" else "Suhu aman & stabil"
 },
 badgeText = if (isThrottling) "Throttling" else "Optimal",
 badgeColor = if (isThrottling) colors.danger else colors.ok
@@ -580,7 +580,7 @@ tint = colors.warn,
 modifier = Modifier.size(18.dp)
 )
 Text(
-text = if (langCode == "en") {
+text = if (langCode != "id") {
 "Shizuku is running, but LIGHT Vanguard is not authorized yet."
 } else {
 "Shizuku menyala, tetapi LIGHT Vanguard belum diizinkan."
@@ -594,7 +594,7 @@ shape = RoundedCornerShape(99.dp),
 color = colors.warn.copy(alpha = 0.22f)
 ) {
 Text(
-text = if (langCode == "en") "Grant" else "Izinkan",
+text = if (langCode != "id") "Grant" else "Izinkan",
 color = colors.warn,
 fontSize = 11.sp,
 fontWeight = FontWeight.Bold,
@@ -658,7 +658,7 @@ border = BorderStroke(1.dp, colors.cardBorder),
 modifier = Modifier.fillMaxWidth()
 ) {
 Text(
-text = if (langCode == "en") {
+text = if (langCode != "id") {
 "Custom: you modified individual tweaks. Tap a profile card above to switch back."
 } else {
 "Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali."
@@ -671,7 +671,7 @@ modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp)
 }
 // 6. BAGIAN FAVORIT
 Text(
-text = if (langCode == "en") "Favorites" else "Favorit",
+text = if (langCode != "id") "Favorites" else "Favorit",
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold
@@ -695,7 +695,7 @@ tint = colors.muted,
 modifier = Modifier.size(16.dp)
 )
 Text(
-text = if (langCode == "en") {
+text = if (langCode != "id") {
 "Open any tweak detail and tap ☆ to pin it here."
 } else {
 "Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan."
@@ -812,7 +812,7 @@ modifier = Modifier.size(20.dp)
 // Tombol Darurat Anti-Bootloop + Panduan Singkat
 TabSafetyBanner(
 title = "LIGHT Vanguard v1.0 • Developed by LIGHT KRUSHER",
-guideText = if (langCode == "en") {
+guideText = if (langCode != "id") {
 "All tweaks run with automatic snapshot backup. Use Emergency Reset All anytime to restore factory defaults."
 } else {
 "Semua tweak dilindungi cadangan snapshot otomatis. Gunakan Emergency Reset All kapan saja untuk kembali ke setelan pabrik."

@@ -1,5 +1,6 @@
 package com.lightkrusher.vanguard.ui.screens
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -51,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import com.lightkrusher.vanguard.ui.components.HighRiskConfirmDialog
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
@@ -112,16 +114,21 @@ fun VisualUiScreen(
 
     fun ensureOverlayPermission(): Boolean {
         if (Settings.canDrawOverlays(context)) return true
-        runCatching {
-            backend.runShellCommand("appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
-        }
-        if (Settings.canDrawOverlays(context)) return true
-        runCatching {
-            val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:${context.packageName}")
-            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:${context.packageName}")
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
             context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            onNotify(
+                if (isId) {
+                    "Buka Setelan > Akses khusus > Tampilkan di atas aplikasi, lalu izinkan LIGHT Vanguard."
+                } else {
+                    "Open Settings > Special app access > Display over other apps and allow LIGHT Vanguard."
+                }
+            )
+            return false
         }
         onNotify(if (isId) "Izinkan Overlay ('Display over other apps') dulu." else "Please grant Draw Over Other Apps permission first.")
         return false

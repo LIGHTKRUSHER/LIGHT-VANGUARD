@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.BatteryManager
 import com.lightkrusher.vanguard.model.TelemetryState
 import com.lightkrusher.vanguard.model.TweakItem
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import org.json.JSONArray
 import org.json.JSONObject
 import rikka.shizuku.Shizuku
@@ -24,7 +25,10 @@ class ShizukuVanguardBackend(private val context: Context) : VanguardBackend {
     private val logs = mutableListOf<String>()
     private val timeFmt = SimpleDateFormat("HH:mm:ss", Locale.US)
 
-    private fun lang(): String = uiPrefs.getString("vg_lang", "id") ?: "id"
+    private fun lang(): String = resolveEffectiveLang(
+        uiPrefs.getString("vg_lang", "auto") ?: "auto",
+        context.resources.configuration.locales[0]?.language ?: Locale.getDefault().language
+    )
 
     private fun tr(key: String, a: String = "", b: String = ""): String = when (lang()) {
         "en" -> when (key) {
