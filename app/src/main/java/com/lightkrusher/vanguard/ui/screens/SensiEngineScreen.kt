@@ -168,7 +168,7 @@ fun SensiEngineScreen(
         // Read Confirmation Audit
         val readBack = runCatching {
             backend.runShellCommand("settings get system pointer_speed")
-        }.getOrDefault("").trim()
+        }.getOrDefault("")
         verifiedMsg = if (readBack == pointerSpeed.toString()) {
             "VERIFIED • Pointer: $readBack | Tap: ${tapDurationMs}ms | Slop: ${touchSlopPx}px"
         } else {
@@ -636,7 +636,7 @@ private fun SensiSliderBlock(
 label: String,
 valueText: String,
 value: Float,
-range: ClosedFloatingPointRange,
+range: ClosedFloatingPointRange<Float>,
 onValueChange: (Float) -> Unit,
 onStepMinus: () -> Unit,
 onStepPlus: () -> Unit
