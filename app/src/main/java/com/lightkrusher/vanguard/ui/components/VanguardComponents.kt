@@ -164,6 +164,7 @@ fun LearnMoreDialog(
     title: String,
     desc: String,
     isOn: Boolean,
+    tweakId: String,
     isFavorite: Boolean,
     initialManualValue: String?,
     langCode: String,
@@ -173,7 +174,9 @@ fun LearnMoreDialog(
     onDismiss: () -> Unit
 ) {
     val colors = LocalVanguardColors.current
-    val spec = remember(title, langCode) { manualSpecFor(title, langCode) }
+        val spec = remember(tweakId, title, langCode) {
+        manualSpecFor(tweakId, langCode) ?: manualSpecFor(title, langCode)
+    }
     val savedParts = remember(initialManualValue) {
         initialManualValue?.split("|", limit = 2).orEmpty()
     }
