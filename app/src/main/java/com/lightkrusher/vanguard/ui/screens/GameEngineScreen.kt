@@ -795,16 +795,16 @@ text = desc,
 color = colors.muted,
 fontSize = 10.5.sp,
 lineHeight = 14.sp
-)
-}
-}
-Switch(
-checked = checked,
-onCheckedChange = onCheckedChange,
-colors = SwitchDefaults.colors(
-checkedThumbColor = Color(0xFF040812),
-checkedTrackColor = colors.accent
-)
+        )
+    }
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        colors = SwitchDefaults.colors(
+            checkedThumbColor = Color(0xFF040812),
+            checkedTrackColor = colors.accent
+        )
+    )
 }
 }
 @Composable
