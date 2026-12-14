@@ -3,7 +3,6 @@ package com.lightkrusher.vanguard.ui.screens
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +28,6 @@ import com.lightkrusher.vanguard.i18n.UiStrings
 import com.lightkrusher.vanguard.model.TelemetryState
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.ui.components.AccentPanelCard
-import com.lightkrusher.vanguard.ui.components.PipMeterRow
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 
 @Composable
@@ -204,11 +202,41 @@ fun HomeScreen(
                     "3. For per-game tweaks (Downscale / Game Mode), enter the target package name, apply, then restart the game.",
                     "4. All-in-One ready: preset profiles & multi-layer tweaks work together — check Logs to verify ROM support and use Restore in System to revert."
                 )
-                else -> listOf(
-                    "1. Pastikan status pojok kanan atas sudah Shizuku Ready sebelum mengaktifkan fitur.",
-                    "2. Ketuk Learn More di kartu fitur untuk memilih nilai manual sendiri (misal animasi 0.0x, Hz, atau paket game); tombol Terapkan otomatis menyalakan toggle kartu.",
-                    "3. Khusus tweak per-game (Downscale / Mode Game), isi nama paket game lalu restart game agar perubahan terbaca.",
-                  "4. Siap untuk profil All-in-One: gabungkan preset & tweak sesuai kebutuhan, pantau hasil di tab Logs, dan tekan Restore di tab System untuk mengembalikan bawaan."
+                "ja" -> listOf(
+                    "1. 機能を有効化する前に、右上の表示が Shizuku Ready（緑）になっていることを確認してください。",
+                    "2. 各カードの Learn More を開くと手動値（アニメ 0.0x、Hz、対象ゲームなど）を選べ、適用するとカードのスイッチも自動で ON になります。",
+                    "3. ゲーム別機能（解像度ダウン・ゲームモード）は対象パッケージ名を入力して適用後、ゲームを再起動してください。",
+                    "4. オールインワン構成対応：プリセットと各調整を併用でき、Logs で対応状況を確認、System の Restore で元の設定へ戻せます。"
+                )
+                "zh" -> listOf(
+                    "1. 启用任何功能前，请先确认右上角显示为 Shizuku Ready（绿灯）。",
+"2. 点击卡片上的 Learn More 可自定义数值（如动画 0.0x、刷新率或目标游戏包名），点击应用后卡片开关会自动开启。",
+"3. 针对单包游戏功能（分辨率缩放 / 游戏模式），填写目标包名并应用后，请重启游戏生效。",
+"4. 支持一体化组合：预设与多层优化可同时配合使用，可在 Logs 查看执行结果，并在 System 中一键还原默认。"
+)
+"es" -> listOf(
+"1. Asegúrate de que Shizuku esté activo (indicador verde arriba a la derecha) antes de activar ajustes.",
+"2. Toca Learn More en cualquier tarjeta para elegir valores manuales (animación 0.0x, Hz o paquete del juego); al aplicar, el interruptor pasa a ON automáticamente.",
+"3. En los ajustes por juego (Downscale / Modo de juego), escribe el paquete objetivo, aplica y reinicia el juego.",
+"4. Listo para Todo en Uno: combina perfiles y ajustes por capas, revisa el estado en Logs y usa Restaurar en System para volver atrás."
+)
+"pt" -> listOf(
+"1. Garanta que o Shizuku esteja ativo (selo verde no topo direito) antes de ligar qualquer ajuste.",
+"2. Toque em Learn More em qualquer cartão para escolher valores manuais (animação 0.0x, Hz ou pacote do jogo); ao aplicar, a chave liga automaticamente.",
+"3. Nos ajustes por jogo (Downscale / Modo de jogo), informe o pacote alvo, aplique e reinicie o jogo.",
+"4. Pronto para Tudo-em-Um: combine perfis e ajustes em camadas, acompanhe nos Logs e use Restaurar em System para reverter."
+)
+"ru" -> listOf(
+"1. Перед включением твиков убедитесь, что справа сверху горит зелёный статус Shizuku Ready.",
+"2. Нажмите Learn More на карточке, чтобы выбрать ручное значение (анимация 0.0x, Гц или пакет игры); кнопка Применить сама переведёт тумблер в ON.",
+"3. Для игровых твиков (снижение разрешения / игровой режим) укажите пакет игры, примените и перезапустите игру.",
+"4. Готово для All-in-One: профили и твики работают совместно, результат виден в Logs, а сброс доступен через Restore во вкладке System."
+)
+else -> listOf(
+"1. Pastikan status pojok kanan atas sudah Shizuku Ready sebelum mengaktifkan fitur.",
+"2. Ketuk Learn More di kartu fitur untuk memilih nilai manual sendiri (misal animasi 0.0x, Hz, atau paket game); tombol Terapkan otomatis menyalakan toggle kartu.",
+"3. Khusus tweak per-game (Downscale / Mode Game), isi nama paket game lalu restart game agar perubahan terbaca.",
+"4. Siap untuk profil All-in-One: gabungkan preset & tweak sesuai kebutuhan, pantau hasil di tab Logs, dan tekan Restore di tab System untuk mengembalikan bawaan."
 )
 }
 Row(
