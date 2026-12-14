@@ -17,11 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Warning
@@ -37,7 +35,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,7 +51,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
-import com.lightkrusher.vanguard.model.AppInfo
 import com.lightkrusher.vanguard.ui.components.AutoRevertResolutionDialog
 import com.lightkrusher.vanguard.ui.components.HighRiskConfirmDialog
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
@@ -67,7 +63,6 @@ import kotlin.math.roundToInt
 fun SystemNetScreen(
     langCode: String,
     backend: VanguardBackend,
-    installedApps: List<AppInfo>,
     onNotify: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -79,10 +74,20 @@ fun SystemNetScreen(
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    var isRootUid0 by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        val uidOut = runCatching { backend.runShellCommand("id -u") }.getOrDefault("").trim()
-        isRootUid0 = uidOut == "0"
+    val isRootUid0 = remember {
+        runCatching {
+            Runtime.getRuntime().exec(arrayOf("su", "-c", "id -u")).inputStream.bufferedReader().readText().trim() == "0"
+        }.getOrDefault(false)
+    }
+
+    val userAppsList = remember(context) {
+        runCatching {
+            val pm = context.packageManager
+            pm.getInstalledApplications(0)
+                .filter { (it.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0 }
+                .map { (pm.getApplicationLabel(it)?.toString() ?: it.packageName) to it.packageName }
+                .sortedBy { it.first.lowercase() }
+        }.getOrDefault(emptyList())
     }
 
     // 1. Custom Resolution & DPI
@@ -128,7 +133,7 @@ fun SystemNetScreen(
 
         // 1. CUSTOM RESOLUTION & DPI CHANGER (AUTO-REVERT 15 DETIK)
         SysSectionCard(
-            icon = Icons.Rounded.PhoneAndroid,
+            icon = Icons.Rounded.Settings,
             title = if (isId) "Custom Resolution & DPI (15s Auto-Revert)" else "Custom Resolution & DPI (15s Auto-Revert)",
             subtitle = if (isId) "Ubah skala layar & kepadatan piksel dengan perlindungan mundur otomatis" else "Change screen size & density with automatic 15s rollback"
         ) {
@@ -210,20 +215,21 @@ fun SystemNetScreen(
                             .padding(vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                      Text(label, color = colors.text, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
-}
-}
-}
-Row(
-modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
-Button(
-onClick = {
-val w = customWidth.toIntOrNull() ?: 0
-val h = customHeight.toIntOrNull() ?: 0
-val d = customDpi.toIntOrNull() ?: 0
-if (w !in 480..2560 || h !in 800..4096 || d !in 160..720) {
+                        Text(label, color = colors.text, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        val w = customWidth.toIntOrNull() ?: 0
+                        val h = customHeight.toIntOrNull() ?: 0
+                        val d = customDpi.toIntOrNull() ?: 0
+                        if (w !in 480..2560 || h !in 800..4096 || d !in 160..720) {
 onNotify(if (isId) "Nilai Resolusi/DPI di luar batas aman!" else "Resolution/DPI values out of safe range!")
 return@Button
 }
@@ -293,17 +299,17 @@ unfocusedTextColor = colors.text
 ),
 modifier = Modifier.fillMaxWidth()
 )
-val matchedApps = remember(installedApps, appQuery) {
+val matchedApps = remember(userAppsList, appQuery) {
 val q = appQuery.trim().lowercase()
-if (q.isEmpty()) installedApps.take(4)
-else installedApps.filter {
-it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q)
+if (q.isEmpty()) userAppsList.take(4)
+else userAppsList.filter { (label, pkg) ->
+label.lowercase().contains(q) || pkg.lowercase().contains(q)
 }.take(5)
 }
 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-matchedApps.forEach { app ->
-val protected = VanguardSafetyWhitelist.isProtectedPackage(app.packageName)
-val isSelected = selectedPkg == app.packageName
+matchedApps.forEach { (label, pkg) ->
+val protected = VanguardSafetyWhitelist.isProtectedPackage(pkg)
+val isSelected = selectedPkg == pkg
 Row(
 modifier = Modifier
 .fillMaxWidth()
@@ -317,14 +323,14 @@ else Color.White.copy(alpha = 0.03f)
 if (isSelected) colors.accent else Color.Transparent,
 RoundedCornerShape(10.dp)
 )
-.clickable { selectedPkg = app.packageName }
+.clickable { selectedPkg = pkg }
 .padding(horizontal = 10.dp, vertical = 7.dp),
 horizontalArrangement = Arrangement.SpaceBetween,
 verticalAlignment = Alignment.CenterVertically
 ) {
 Column(modifier = Modifier.weight(1f)) {
 Text(
-text = app.label,
+text = label,
 color = colors.text,
 fontSize = 11.5.sp,
 fontWeight = FontWeight.SemiBold,
@@ -332,7 +338,7 @@ maxLines = 1,
 overflow = TextOverflow.Ellipsis
 )
 Text(
-text = app.packageName,
+text = pkg,
 color = colors.muted,
 fontSize = 9.5.sp,
 maxLines = 1,
@@ -527,10 +533,8 @@ fontWeight = FontWeight.Bold
 }
 Button(
 onClick = {
-val out = backend.runShellCommand("am start -n com.android.phone/.settings.RadioInfo")
-if (out.contains("Error", true)) {
+backend.runShellCommand("am start -n com.android.phone/.settings.RadioInfo")
 backend.runShellCommand("am start -n com.android.settings/.RadioInfo")
-}
 onNotify(if (isId) "Membuka menu tersembunyi 5G/LTE RadioInfo..." else "Opening hidden 5G/LTE RadioInfo...")
 },
 modifier = Modifier.fillMaxWidth(),
