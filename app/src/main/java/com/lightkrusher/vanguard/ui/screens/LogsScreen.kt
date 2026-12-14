@@ -29,11 +29,21 @@ import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 
 @Composable
 fun LogsScreen(
+    langCode: String = "id",
     strings: UiStrings,
     logs: List<String>,
     onClearLogs: () -> Unit
 ) {
     val colors = LocalVanguardColors.current
+    val emptyLogText = when (langCode) {
+        "en" -> "[INFO] No execution logs yet."
+        "ja" -> "[INFO] 実行ログはまだありません。"
+        "zh" -> "[INFO] 暂无执行日志。"
+        "es" -> "[INFO] Aún no hay registros de ejecución."
+        "pt" -> "[INFO] Ainda não há logs de execução."
+        "ru" -> "[INFO] Логов выполнения пока нет."
+        else -> "[INFO] Belum ada log eksekusi."
+    }
     AccentPanelCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -54,7 +64,7 @@ fun LogsScreen(
         }
         Spacer(Modifier.height(10.dp))
         Text(
-            text = if (logs.isEmpty()) "[INFO] Belum ada log eksekusi." else logs.joinToString("\n"),
+            text = if (logs.isEmpty()) emptyLogText else logs.joinToString("\n"),
             fontSize = 11.5.sp,
             fontFamily = FontFamily.Monospace,
             color = Color(0xFFB8D0F2),
