@@ -145,7 +145,7 @@ fun FirstLaunchDisclaimerDialog(
         }
     }
 
-    val isEn = langCode == "en"
+    val isEn = langCode != "id"
     val titleText = if (isEn) "System Modification Notice" else "Peringatan Penggunaan & Keamanan"
     val bodyText = if (isEn) {
         "LIGHT Vanguard executes system-level commands via Shizuku (UID 2000) or Root (UID 0). " +
@@ -345,7 +345,7 @@ onConfirm: () -> Unit,
 onDismiss: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
-val isEn = langCode == "en"
+val isEn = langCode != "id"
 Dialog(onDismissRequest = onDismiss) {
 Surface(
 shape = RoundedCornerShape(22.dp),
@@ -449,7 +449,7 @@ onKeepChanges: () -> Unit,
 onRevertNow: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
-val isEn = langCode == "en"
+val isEn = langCode != "id"
 var secondsLeft by remember { mutableIntStateOf(15) }
 LaunchedEffect(Unit) {
 while (secondsLeft > 0) {

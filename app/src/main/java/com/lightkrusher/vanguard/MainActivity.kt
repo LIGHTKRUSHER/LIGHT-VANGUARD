@@ -44,12 +44,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.ShizukuVanguardBackend
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import com.lightkrusher.vanguard.i18n.stringsFor
 import com.lightkrusher.vanguard.model.GlowTheme
 import com.lightkrusher.vanguard.model.MotionMode
@@ -96,6 +98,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun VanguardApp(backend: VanguardBackend) {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
@@ -121,13 +124,9 @@ fun VanguardApp(backend: VanguardBackend) {
     var sessionSeconds by remember { mutableIntStateOf(0) }
     var dialogTarget by remember { mutableStateOf<Triple<TweakItem, String, String>?>(null) }
 
-    val effectiveLegacyLang = remember(langCode) {
-        if (langCode == "auto") {
-            val sys = java.util.Locale.getDefault().language
-            if (sys in listOf("id", "en", "ja", "zh", "es")) sys else "en"
-        } else {
-            langCode
-        }
+    val systemLanguage = configuration.locales[0]?.language ?: java.util.Locale.getDefault().language
+    val effectiveLegacyLang = remember(langCode, systemLanguage) {
+        resolveEffectiveLang(langCode, systemLanguage)
     }
     val strings = remember(effectiveLegacyLang) { stringsFor(effectiveLegacyLang) }
 
@@ -266,7 +265,7 @@ modifier = Modifier
 ) {
 when (activeTabIndex) {
 0 -> VanguardUniverseHome(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 shizukuReady = telemetry.accessState == "SHIZUKU_READY",
 onNavigateTab = { target ->
@@ -275,32 +274,32 @@ if (target in 0..10) activeTabIndex = target
 onNotify = { toastText = it }
 )
 1 -> GameEngineScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
 2 -> SensiEngineScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
 3 -> VisualUiScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
 4 -> XposedShellScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
 5 -> SystemNetScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
 6 -> VanguardSpecialScreen(
-langCode = langCode,
+langCode = effectiveLegacyLang,
 backend = backend,
 onNotify = { toastText = it }
 )
@@ -321,7 +320,7 @@ dialogTarget = Triple(item, title, desc)
 )
 8 -> SystemScreen(
 strings = strings,
-langCode = effectiveLegacyLang,
+langCode = langCode,
 theme = theme,
 motionMode = motionMode,
 presetJson = presetJson,
@@ -375,7 +374,7 @@ logs = backend.getLogs()
 )
 10 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
 AboutScreen()
-AboutCommunityCard(langCode = langCode)
+AboutCommunityCard(langCode = effectiveLegacyLang)
 }
 }
 }

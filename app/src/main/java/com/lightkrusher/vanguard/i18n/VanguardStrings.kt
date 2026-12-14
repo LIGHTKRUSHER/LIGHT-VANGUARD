@@ -1,5 +1,7 @@
 package com.lightkrusher.vanguard.i18n
 
+import java.util.Locale
+
 data class UiStrings(
     val subtitle: String,
     val activeProfile: String,
@@ -67,6 +69,7 @@ data class UiStrings(
 )
 
 val SUPPORTED_LANGS = listOf(
+    "auto" to "System default (Auto)",
     "id" to "Indonesia",
     "en" to "English",
     "ja" to "日本語",
@@ -75,6 +78,26 @@ val SUPPORTED_LANGS = listOf(
     "pt" to "Português",
     "ru" to "Русский"
 )
+
+fun resolveEffectiveLang(
+    preference: String,
+    systemLanguage: String = Locale.getDefault().language
+): String {
+    fun normalizeLanguage(language: String): String {
+        val code = Locale.forLanguageTag(language).language.lowercase(Locale.ROOT)
+        return if (code == "in") "id" else code
+    }
+
+    val normalizedPreference = normalizeLanguage(preference)
+    if (preference != "auto") {
+        return SUPPORTED_LANGS.firstOrNull { it.first == normalizedPreference }?.first ?: "en"
+    }
+
+    val normalizedSystemLanguage = normalizeLanguage(systemLanguage)
+    return SUPPORTED_LANGS.firstOrNull {
+        it.first != "auto" && it.first == normalizedSystemLanguage
+    }?.first ?: "en"
+}
 
 fun stringsFor(code: String): UiStrings = when (code) {
     "en" -> UiStrings(
