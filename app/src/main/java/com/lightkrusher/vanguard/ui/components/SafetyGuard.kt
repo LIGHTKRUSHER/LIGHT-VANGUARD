@@ -365,7 +365,8 @@ onConfirm: () -> Unit,
 onDismiss: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
-val isEn = langCode == "en"Dialog(onDismissRequest = onDismiss) {
+val isEn = langCode == "en"
+Dialog(onDismissRequest = onDismiss) {
 Surface(
 shape = RoundedCornerShape(22.dp),
 color = Color(0xFF161118),
@@ -588,53 +589,53 @@ fun HighRiskConfirmDialog(
 
                 Text(
                     text = featureName,
-                    color = colors.accent,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = warningDetail,
-                    color = colors.muted,
-                    fontSize = 11.5.sp,
-                    lineHeight = 16.sp
-                )
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Button(
-                        onClick = onDismiss,
-                        modifier = Modifier.weight(1f),
+                        onClick = onRevertNow,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White.copy(alpha = 0.08f),
+                            containerColor = Color(0xFF262A36),
                             contentColor = colors.text
                         )
                     ) {
-                        Text(if (isId) "Batal" else "Cancel", fontSize = 12.sp)
+                        Text(
+                            text = if (isEn) "Revert Now" else "Kembalikan",
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
 
                     Button(
                         onClick = {
-                            onConfirm()
-                            onDismiss()
+                            onKeepChanges()
                         },
-                        enabled = secondsLeft == 0,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(42.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.danger,
-                            contentColor = Color.White
+                            containerColor = colors.accent,
+                            contentColor = Color(0xFF040812)
                         )
                     ) {
                         Text(
-                            text = if (secondsLeft > 0) {
-                                "${if (isId) "Tunggu" else "Wait"} (${secondsLeft}s)"
-                            } else {
-                                if (isId) "Lanjutkan" else "Proceed"
-                            },
+                            text = if (isEn) "Keep" else "Simpan",
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
