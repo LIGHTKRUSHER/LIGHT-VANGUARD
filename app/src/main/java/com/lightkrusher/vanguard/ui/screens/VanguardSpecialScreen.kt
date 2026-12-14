@@ -189,7 +189,7 @@ fun VanguardSpecialScreen(
                             }
                             onNotify("Mode Banco AKTIF!")
                         } else {
-                            bancoAuditStatus = ""
+                        bancoAuditStatus = ""
 onNotify("Mode Banco dimatikan.")
 }
 }
@@ -264,7 +264,7 @@ onClick = {
 refreshBatteryTelemetry()
 onNotify(if (isId) "Telemetri baterai diperbarui." else "Battery telemetry refreshed.")
 },
-    modifier = Modifier.fillMaxWidth(),
+modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(10.dp),
 colors = ButtonDefaults.buttonColors(
 containerColor = colors.accent.copy(alpha = 0.16f),
@@ -475,7 +475,9 @@ fontFamily = FontFamily.Monospace
 )
 }
 }
-}pendingShellConfirm?.let { (cmd, action) ->
+}
+}
+pendingShellConfirm?.let { (cmd, action) ->
 HighRiskConfirmDialog(
 featureName = "Shell: $cmd",
 warningDetail = if (isId) {
@@ -487,7 +489,6 @@ langCode = effLang,
 onConfirm = action,
 onDismiss = { pendingShellConfirm = null }
 )
-}
 }
 @Composable
 private fun SpecialCard(
@@ -511,52 +512,53 @@ Row(
 verticalAlignment = Alignment.CenterVertically,
 horizontalArrangement = Arrangement.spacedBy(10.dp)
 ) {
-Box(
-modifier = Modifier
-.size(34.dp)
-.clip(CircleShape)
-.background(colors.accent.copy(alpha = 0.14f)),
-contentAlignment = Alignment.Center
-) {
-Icon(
-imageVector = icon,
-contentDescription = null,
-tint = colors.accent,
-modifier = Modifier.size(18.dp)
-)
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(colors.accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = colors.accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Column {
+                    Text(
+                        text = title,
+                        color = colors.text,
+                        fontSize = 13.5.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = subtitle,
+                        color = colors.muted,
+                        fontSize = 11.sp
+                    )
+                }
+            }
+            content()
+        }
+    }
 }
-Column {
-Text(
-text = title,
-color = colors.text,
-fontSize = 13.5.sp,
-fontWeight = FontWeight.Bold
-)
-Text(
-text = subtitle,
-color = colors.muted,
-fontSize = 11.sp
-)
-}
-}
-content()
-}
-}
-}
+
 @Composable
 private fun StatBox(
-label: String,
-value: String,
-modifier: Modifier = Modifier
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier
 ) {
-val colors = LocalVanguardColors.current
-Column(
-modifier = modifier
-.clip(RoundedCornerShape(10.dp))
-.background(Color.White.copy(alpha = 0.04f))
-.padding(horizontal = 10.dp, vertical = 8.dp)
-) {
-Text(text = label, color = colors.muted, fontSize = 10.sp)
-Text(text = value, color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-}
+    val colors = LocalVanguardColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color.White.copy(alpha = 0.04f))
+            .padding(horizontal = 10.dp, vertical = 8.dp)
+    ) {
+        Text(text = label, color = colors.muted, fontSize = 10.sp)
+        Text(text = value, color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    }
 }
