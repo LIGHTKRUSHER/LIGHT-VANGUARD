@@ -475,7 +475,6 @@ fontFamily = FontFamily.Monospace
 )
 }
 }
-}
 }pendingShellConfirm?.let { (cmd, action) ->
 HighRiskConfirmDialog(
 featureName = "Shell: $cmd",
