@@ -50,7 +50,7 @@ fun HomeScreen(
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AccentPanelCard(modifier = Modifier.weight(1f)) {
-                Text(strings.batTemp, fontSize = 9.sp, color = colors.muted)
+                Text(strings.batteryTemp, fontSize = 9.sp, color = colors.muted)
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = String.format("%.1f °C", telemetry.batteryTempC),
@@ -62,7 +62,7 @@ fun HomeScreen(
                 Text("${telemetry.batteryLevel}%", fontSize = 8.5.sp, color = colors.muted)
             }
             AccentPanelCard(modifier = Modifier.weight(1f)) {
-                Text(strings.ramUse, fontSize = 9.sp, color = colors.muted)
+                Text(strings.ramUsage, fontSize = 9.sp, color = colors.muted)
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = "${telemetry.ramPercent}%",
@@ -77,7 +77,7 @@ fun HomeScreen(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AccentPanelCard(modifier = Modifier.weight(1f)) {
-                Text(strings.cpuLoad, fontSize = 9.sp, color = colors.muted)
+                Text("CPU Load", fontSize = 9.sp, color = colors.muted)
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = if (telemetry.cpuLoadPercent >= 0) "${telemetry.cpuLoadPercent}%" else "N/A",
@@ -86,10 +86,10 @@ fun HomeScreen(
                     color = colors.text
                 )
                 Spacer(Modifier.height(3.dp))
-                Text(strings.kernelLimit, fontSize = 8.5.sp, color = colors.muted)
+                Text(strings.sensorNote, fontSize = 8.5.sp, color = colors.muted)
             }
             AccentPanelCard(modifier = Modifier.weight(1f)) {
-                Text(strings.gpuLoad, fontSize = 9.sp, color = colors.muted)
+                Text("GPU Load", fontSize = 9.sp, color = colors.muted)
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = if (telemetry.gpuLoadPercent >= 0) "${telemetry.gpuLoadPercent}%" else "N/A",
@@ -98,7 +98,7 @@ fun HomeScreen(
                     color = colors.text
                 )
                 Spacer(Modifier.height(3.dp))
-                Text(strings.kernelLimit, fontSize = 8.5.sp, color = colors.muted)
+                Text(strings.sensorNote, fontSize = 8.5.sp, color = colors.muted)
             }
         }
 
@@ -112,22 +112,20 @@ fun HomeScreen(
                 Text("V1+V2+V3", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = colors.accent)
             }
             Spacer(Modifier.height(8.dp))
-            DnaRow(strings.sysLabel, "Android ${Build.VERSION.RELEASE}")
-            DnaRow(strings.scrLabel, "${cfg.screenWidthDp}×${cfg.screenHeightDp} dp")
-            DnaRow(strings.cpuRamLabel, "$cores cores · ~$gb GB")
+            DnaRow(strings.sysLbl, "Android ${Build.VERSION.RELEASE}")
+            DnaRow(strings.scrLbl, "${cfg.screenWidthDp}×${cfg.screenHeightDp} dp")
+            DnaRow("CPU / RAM", "$cores cores · ~$gb GB")
         }
 
         AccentPanelCard {
-            Text(strings.modulesTitle, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.text)
+            Text(strings.modTitle, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.text)
             Spacer(Modifier.height(8.dp))
-            val mods = listOf(
-                "LIGHT CPU" to strings.modCpu,
-                "LIGHT TOUCH" to strings.modTouch,
-                "LIGHT GPU" to strings.modGpu,
-                "LIGHT RAM" to strings.modRam,
-                "LIGHT SYS" to strings.modSys
+            val modRows = listOf(
+                listOf("LIGHT CPU" to strings.mCpu, "LIGHT TOUCH" to strings.mTouch),
+                listOf("LIGHT GPU" to strings.mGpu, "LIGHT RAM" to strings.mRam),
+                listOf("LIGHT SYS" to strings.mSys)
             )
-            mods.chunked(2).forEach { pair ->
+            modRows.forEach { pair ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -158,12 +156,12 @@ fun HomeScreen(
         }
 
         AccentPanelCard {
-            Text(strings.musicTitle, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.text)
+            Text(strings.deckTitle, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = colors.text)
             Spacer(Modifier.height(4.dp))
             val mm = (sessionSeconds / 60).toString().padStart(2, '0')
             val ss = (sessionSeconds % 60).toString().padStart(2, '0')
             Text(
-                text = "${if (musicPlaying) strings.musicActive else strings.musicIdle} · ${strings.sessionLabel} $mm:$ss",
+                text = "${if (musicPlaying) strings.trackOn else strings.trackIdle} · ${strings.sess} $mm:$ss",
                 fontSize = 9.sp,
                 color = colors.muted
             )
@@ -178,7 +176,7 @@ fun HomeScreen(
                 )
             ) {
                 Text(
-                    text = if (musicPlaying) strings.musicStop else strings.musicStart,
+                    text = if (musicPlaying) strings.stop else strings.play,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -210,9 +208,9 @@ fun HomeScreen(
                 )
                 "zh" -> listOf(
                     "1. 启用任何功能前，请先确认右上角显示为 Shizuku Ready（绿灯）。",
-"2. 点击卡片上的 Learn More 可自定义数值（如动画 0.0x、刷新率或目标游戏包名），点击应用后卡片开关会自动开启。",
-"3. 针对单包游戏功能（分辨率缩放 / 游戏模式），填写目标包名并应用后，请重启游戏生效。",
-"4. 支持一体化组合：预设与多层优化可同时配合使用，可在 Logs 查看执行结果，并在 System 中一键还原默认。"
+                    "2. 点击卡片上的 Learn More 可自定义数值（如动画 0.0x、刷新率或目标游戏包名），点击应用后卡片开关会自动开启。",
+                    "3. 针对单包游戏功能（分辨率缩放 / 游戏模式），填写目标包名并应用后，请重启游戏生效。",
+                    "4. 支持一体化组合：预设与多层优化可同时配合使用，可在 Logs 查看执行结果，并在 System 中一键还原默认。"
 )
 "es" -> listOf(
 "1. Asegúrate de que Shizuku esté activo (indicador verde arriba a la derecha) antes de activar ajustes.",
