@@ -707,7 +707,6 @@ onConfirm = action,
 onDismiss = { pendingHighRiskAction = null }
 )
 }
-}
 @Composable
 private fun EngineSectionCard(
 icon: ImageVector,
@@ -820,5 +819,6 @@ color = colors.accent,
 fontSize = 10.sp,
 fontWeight = FontWeight.Bold
 )
+}
 }
 }
