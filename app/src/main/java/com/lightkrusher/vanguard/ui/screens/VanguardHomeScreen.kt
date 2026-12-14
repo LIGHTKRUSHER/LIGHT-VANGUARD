@@ -426,7 +426,7 @@ horizontalArrangement = Arrangement.SpaceBetween,
 verticalAlignment = Alignment.CenterVertically
 ) {
 Row(
-verticalAlignment = Alignment.CenteVertically,
+verticalAlignment = Alignment.CenterVertically,
 horizontalArrangement = Arrangement.spacedBy(12.dp),
 modifier = Modifier.weight(1f)
 ) {
