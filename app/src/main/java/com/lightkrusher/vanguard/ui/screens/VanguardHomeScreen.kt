@@ -147,7 +147,7 @@ private fun readBatteryTempC(context: Context): Float {
 }
 
 @Composable
-fun VanguardHomeScreen(
+fun VanguardUniverseHome(
     langCode: String,
     strings: UiStrings,
     backend: VanguardBackend,
