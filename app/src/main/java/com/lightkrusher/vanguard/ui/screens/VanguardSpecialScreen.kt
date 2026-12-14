@@ -464,8 +464,8 @@ onNotify(if (isId) "DIBLOKIR: Perintah destruktif dilarang!" else "BLOCKED: Dest
 return@Button
 }
 pendingShellConfirm = cmd to {
-val out = backend.runShellCommand(cmd)
-shellCmdOutput = out.ifBlank { "(exit 0 • no output)" }
+backend.runShellCommand(cmd)
+shellCmdOutput = "Executed: $cmd"
 }
 },
 modifier = Modifier.fillMaxWidth(),
