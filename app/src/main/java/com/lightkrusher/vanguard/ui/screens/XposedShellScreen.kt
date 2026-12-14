@@ -1,6 +1,7 @@
 package com.lightkrusher.vanguard.ui.screens
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,9 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -23,7 +22,6 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -69,24 +67,26 @@ fun XposedShellScreen(
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
 
-    var targetPkg by remember {
-        mutableStateOf(prefs.getString("vg_xposed_target_pkg", "") ?: "")
+    val userAppsList = remember(context) {
+        runCatching {
+            val pm = context.packageManager
+            pm.getInstalledApplications(0)
+                .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
+                .map { appInfo ->
+                    val name = pm.getApplicationLabel(appInfo)?.toString() ?: appInfo.packageName
+                    name to appInfo.packageName
+                }
+                .sortedBy { it.first.lowercase() }
+        }.getOrDefault(emptyList())
     }
+
+    var targetPkg by remember { mutableStateOf(prefs.getString("vg_xposed_target_pkg", "") ?: "") }
     var showAppList by remember { mutableStateOf(false) }
     var searchApp by remember { mutableStateOf("") }
-
-    // Bypass APK Installer Path
-    var apkPath by remember {
-        mutableStateOf("/sdcard/Download/app.apk")
-    }
-
-    // Per-App Locale
+    var apkPath by remember { mutableStateOf("/sdcard/Download/app.apk") }
     var selectedAppLocale by remember { mutableStateOf("en-US") }
-
-    // Mock GPS Coordinates
     var mockLat by remember { mutableStateOf("-6.2088") }
     var mockLon by remember { mutableStateOf("106.8456") }
-
     var lastActionResult by remember { mutableStateOf<String?>(null) }
 
     fun requirePkg(): String? {
@@ -105,17 +105,14 @@ fun XposedShellScreen(
         TabSafetyBanner(
             title = if (isId) "XPOSED-STYLE SHELL • Tanpa Root (UID 2000)" else "XPOSED-STYLE SHELL • No-Root (UID 2000)",
             guideText = if (isId) {
-                "Menjalankan fitur ala modul Xposed menggunakan hak akses resmi ADB/Shizuku tanpa memodifikasi sistem atau Zygisk. " +
-                    "Hindari memakai Mock GPS pada game kompetitif online."
+                "Menjalankan fitur ala modul Xposed menggunakan hak akses resmi ADB/Shizuku tanpa memodifikasi sistem atau Zygisk."
             } else {
-                "Executes Xposed-style capabilities using official ADB/Shizuku privileges without Zygisk hooks. " +
-                    "Avoid using Mock GPS on online competitive games."
+                "Executes Xposed-style capabilities using official ADB/Shizuku privileges without Zygisk hooks."
             }
         )
 
-        // 1. TARGET APPLICATION SELECTOR
         XposedCard(
-            icon = Icons.Rounded.PhoneAndroid,
+            icon = Icons.Rounded.Settings,
             title = if (isId) "Aplikasi Target" else "Target Application",
             subtitle = if (isId) "Pilih paket aplikasi yang akan dimodifikasi" else "Select the target package name to modify"
         ) {
@@ -126,9 +123,7 @@ fun XposedShellScreen(
                     prefs.edit().putString("vg_xposed_target_pkg", it).apply()
                 },
                 singleLine = true,
-                placeholder = {
-                    Text("com.example.app", fontSize = 11.5.sp, color = colors.muted)
-                },
+                placeholder = { Text("com.example.app", fontSize = 11.5.sp, color = colors.muted) },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = colors.accent,
@@ -154,7 +149,7 @@ fun XposedShellScreen(
                     text = if (showAppList) {
                         if (isId) "Tutup Daftar Aplikasi" else "Close App List"
                     } else {
-                        if (isId) "Pilih dari Aplikasi Terinstal (${installedApps.size})" else "Pick Installed App (${installedApps.size})"
+                        if (isId) "Pilih dari Aplikasi Terinstal (${userAppsList.size})" else "Pick Installed App (${userAppsList.size})"
                     },
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold
@@ -166,13 +161,7 @@ fun XposedShellScreen(
                     value = searchApp,
                     onValueChange = { searchApp = it },
                     singleLine = true,
-                    placeholder = {
-                        Text(
-                            text = if (isId) "Cari nama aplikasi..." else "Search app name...",
-                            fontSize = 11.5.sp,
-                            color = colors.muted
-                        )
-                    },
+                    placeholder = { Text(if (isId) "Cari nama aplikasi..." else "Search app name...", fontSize = 11.5.sp, color = colors.muted) },
                     shape = RoundedCornerShape(10.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = colors.accent,
@@ -185,68 +174,47 @@ fun XposedShellScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                val filtered = remember(installedApps, searchApp) {
+                val filtered = remember(userAppsList, searchApp) {
                     val q = searchApp.trim().lowercase()
-                    installedApps.filter {
-                        q.isEmpty() || it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q)
+                    userAppsList.filter { (label, pkg) ->
+                        q.isEmpty() || label.lowercase().contains(q) || pkg.lowercase().contains(q)
                     }.take(8)
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    filtered.forEach { app ->
+                    filtered.forEach { (label, pkg) ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(Color.White.copy(alpha = 0.04f))
                                 .clickable {
-                                    targetPkg = app.packageName
-                                    prefs.edit().putString("vg_xposed_target_pkg", app.packageName).apply()
+                                    targetPkg = pkg
+                                    prefs.edit().putString("vg_xposed_target_pkg", pkg).apply()
                                     showAppList = false
-                                    onNotify("Target: ${app.label}")
+                                    onNotify("Target: $label")
                                 }
                                 .padding(horizontal = 10.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = app.label,
-                                    color = colors.text,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = app.packageName,
-                                    color = colors.muted,
-                                    fontSize = 10.sp,
-                                  maxLines = 1,
-overflow = TextOverflow.Ellipsis
-)
-}
-Text(
-text = if (isId) "PILIH" else "PICK",
-color = colors.accent,
-fontSize = 10.5.sp,
-fontWeight = FontWeight.Bold
-)
-}
-}
-}
-}
-}
-// 2. RESTRICTED SETTINGS UNLOCKER & AUTO-GRANT PERMISSIONS
-XposedCard(
-icon = Icons.Rounded.Lock,
-title = "Restricted Settings Unlocker & Auto-Grant",
-subtitle = if (isId) "Buka blokir izin Android 13–16 & berikan izin AppOps otomatis" else "Unlock Android 13–16 restricted settings & auto-grant AppOps"
+                                Text(text = label, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(text = pkg, color = colors.muted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            Text(text = if (isId) "PILIH" else "PICK", color = colors.accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+
+        XposedCard(
+            icon = Icons.Rounded.Lock,
+            title = "Restricted Settings Unlocker & Auto-Grant",
+            subtitle = if (isId) "Buka blokir izin Android 13–16 & berikan izin AppOps otomatis" else "Unlock Android 13–16 restricted settings & auto-grant AppOps"
 ) {
-Row(
-modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
+Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 Button(
 onClick = {
 val pkg = requirePkg() ?: return@Button
@@ -258,55 +226,36 @@ onNotify(lastActionResult!!)
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = colors.accent,
-contentColor = Color(0xFF040812)
-)
+colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = Color(0xFF040812))
 ) {
-Text(
-text = if (isId) "Buka Restricted" else "Unlock Restricted",
-fontSize = 11.5.sp,
-fontWeight = FontWeight.Bold
-)
+Text(if (isId) "Buka Restricted" else "Unlock Restricted", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
 }
 Button(
 onClick = {
 val pkg = requirePkg() ?: return@Button
-val cmds = listOf(
+listOf(
 "appops set $pkg SYSTEM_ALERT_WINDOW allow",
 "appops set $pkg RUN_ANY_IN_BACKGROUND allow",
 "appops set $pkg MANAGE_EXTERNAL_STORAGE allow",
 "pm grant $pkg android.permission.POST_NOTIFICATIONS"
-)
-cmds.forEach { runCatching { backend.runShellCommand(it) } }
+).forEach { runCatching { backend.runShellCommand(it) } }
 lastActionResult = "Auto-Grant Permissions OK -> $pkg"
 onNotify(lastActionResult!!)
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = Color.White.copy(alpha = 0.08f),
-contentColor = colors.text
-)
+colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f), contentColor = colors.text)
 ) {
-Text(
-text = "Auto-Grant All",
-fontSize = 11.5.sp,
-fontWeight = FontWeight.SemiBold
-)
+Text("Auto-Grant All", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
 }
 }
 }
-// 3. PER-APP LANGUAGE, APP UPDATE LOCKER & ANTI-FLAG SECURE
 XposedCard(
 icon = Icons.Rounded.Settings,
 title = if (isId) "Per-App Locale, Anti-Flag Secure & Cloner" else "Per-App Locale, Anti-Flag Secure & Cloner",
 subtitle = if (isId) "Bahasa per aplikasi, izin rekam layar & ruang kloning" else "Per-app language, screen-record bypass & native clone profile"
 ) {
-FlowRow(
-horizontalArrangement = Arrangement.spacedBy(6.dp),
-verticalArrangement = Arrangement.spacedBy(6.dp)
-) {
+FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
 listOf("id-ID" to "ID", "en-US" to "EN", "ja-JP" to "JA", "zh-CN" to "ZH", "es-ES" to "ES").forEach { (loc, label) ->
 val picked = selectedAppLocale == loc
 Box(
@@ -323,71 +272,42 @@ onNotify(lastActionResult!!)
 }
 .padding(horizontal = 12.dp, vertical = 6.dp)
 ) {
-Text(
-text = "Lang: $label",
-color = if (picked) colors.accent else colors.text,
-fontSize = 11.sp,
-fontWeight = FontWeight.Bold
-)
+Text("Lang: $label", color = if (picked) colors.accent else colors.text, fontSize = 11.sp, fontWeight = FontWeight.Bold)
 }
 }
 }
-Row(
-modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
+Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 Button(
 onClick = {
 val pkg = requirePkg() ?: return@Button
 backend.runShellCommand("appops set $pkg PROJECT_MEDIA allow")
 backend.runShellCommand("appops set $pkg TAKE_SCREENSHOT allow")
-lastActionResult = "Screen Record / Screenshot AppOps allowed -> $pkg"
+lastActionResult = "Screen Record AppOps allowed -> $pkg"
 onNotify(lastActionResult!!)
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = colors.accent.copy(alpha = 0.16f),
-contentColor = colors.accent
-)
+colors = ButtonDefaults.buttonColors(containerColor = colors.accent.copy(alpha = 0.16f), contentColor = colors.accent)
 ) {
-Text(
-text = "Allow Screen Record",
-fontSize = 11.sp,
-fontWeight = FontWeight.Bold
-)
+Text("Allow Screen Record", fontSize = 11.sp, fontWeight = FontWeight.Bold)
 }
 Button(
 onClick = {
 val pkg = requirePkg() ?: return@Button
-val userOut = backend.runShellCommand("pm list users")
-val existingCloneId = Regex("UserInfo\{(\d+):VanguardClone")
-.find(userOut)?.groupValues?.getOrNull(1)
-val cloneId = existingCloneId ?: run {
-val created = backend.runShellCommand("pm create-user --profileOf 0 --managed VanguardClone")
-Regex("id=(\d+)").find(created)?.groupValues?.getOrNull(1) ?: "10"
-}
-backend.runShellCommand("am start-user $cloneId")
-val installOut = backend.runShellCommand("pm install-existing --user $cloneId $pkg")
-lastActionResult = "Clone User #$cloneId -> $pkg ($installOut)"
-onNotify("App Cloner selesai pada User #$cloneId!")
+backend.runShellCommand("pm create-user --profileOf 0 --managed VanguardClone")
+backend.runShellCommand("am start-user 10")
+backend.runShellCommand("pm install-existing --user 10 $pkg")
+lastActionResult = "App Cloner command executed -> $pkg"
+onNotify("App Cloner selesai!")
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = Color.White.copy(alpha = 0.08f),
-contentColor = colors.text
-)
+colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f), contentColor = colors.text)
 ) {
-Text(
-text = if (isId) "Kloning Aplikasi" else "Clone App",
-fontSize = 11.sp,
-fontWeight = FontWeight.SemiBold
-)
+Text(if (isId) "Kloning Aplikasi" else "Clone App", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
 }
 }
 }
-// 4. BYPASS APK INSTALLER & DOWNGRADE
 XposedCard(
 icon = Icons.Rounded.Build,
 title = "Bypass APK Installer & Downgrade",
@@ -413,34 +333,23 @@ Button(
 onClick = {
 val path = apkPath.trim()
 if (path.isEmpty()) return@Button
-val out = backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block "$path"")
-lastActionResult = out.ifBlank { "Perintah instalasi APK dikirim." }
+backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block "$path"")
+lastActionResult = "Perintah instalasi APK dikirim: $path"
 onNotify(lastActionResult!!)
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = colors.accent,
-contentColor = Color(0xFF040812)
-)
+colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = Color(0xFF040812))
 ) {
-Text(
-text = if (isId) "Instal / Downgrade APK Sekarang" else "Install / Downgrade APK Now",
-fontSize = 12.sp,
-fontWeight = FontWeight.Bold
-)
+Text(if (isId) "Instal / Downgrade APK Sekarang" else "Install / Downgrade APK Now", fontSize = 12.sp, fontWeight = FontWeight.Bold)
 }
 }
-// 5. FAKE GPS / MOCK LOCATION PROVIDER
 XposedCard(
 icon = Icons.Rounded.Info,
 title = "Mock GPS & Location Spoofer",
-subtitle = if (isId) "Otorisasi Mock Location via AppOps tanpa opsi developer rumit" else "Authorize Mock Location via AppOps & set preset coordinates"
+subtitle = if (isId) "Otorisasi Mock Location via AppOps" else "Authorize Mock Location via AppOps & set coordinates"
 ) {
-Row(
-modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(8.dp)
-) {
+Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 OutlinedTextField(
 value = mockLat,
 onValueChange = { mockLat = it },
@@ -474,10 +383,7 @@ unfocusedTextColor = colors.text
 modifier = Modifier.weight(1f)
 )
 }
-Row(
-modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(6.dp)
-) {
+Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
 listOf(
 Triple("Jakarta", "-6.2088", "106.8456"),
 Triple("Tokyo", "35.6762", "139.6503"),
@@ -503,25 +409,15 @@ Button(
 onClick = {
 val pkg = targetPkg.trim().ifEmpty { context.packageName }
 backend.runShellCommand("appops set $pkg android:mock_location allow")
-prefs.edit()
-.putString("vg_mock_lat", mockLat)
-.putString("vg_mock_lon", mockLon)
-.apply()
+prefs.edit().putString("vg_mock_lat", mockLat).putString("vg_mock_lon", mockLon).apply()
 lastActionResult = "Mock Location authorized for $pkg ($mockLat, $mockLon)"
 onNotify(lastActionResult!!)
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = Color(0xFF1E293B),
-contentColor = colors.accent
-)
+colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B), contentColor = colors.accent)
 ) {
-Text(
-text = if (isId) "Aktifkan Izin Mock Location" else "Authorize Mock Location",
-fontSize = 12.sp,
-fontWeight = FontWeight.Bold
-)
+Text(if (isId) "Aktifkan Izin Mock Location" else "Authorize Mock Location", fontSize = 12.sp, fontWeight = FontWeight.Bold)
 }
 }
 lastActionResult?.let { res ->
@@ -535,18 +431,8 @@ modifier = Modifier
 verticalAlignment = Alignment.CenterVertically,
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
-Icon(
-imageVector = Icons.Rounded.CheckCircle,
-contentDescription = null,
-tint = colors.ok,
-modifier = Modifier.size(16.dp)
-)
-Text(
-text = res,
-color = colors.ok,
-fontSize = 11.sp,
-fontWeight = FontWeight.SemiBold
-)
+Icon(imageVector = Icons.Rounded.CheckCircle, contentDescription = null, tint = colors.ok, modifier = Modifier.size(16.dp))
+Text(text = res, color = colors.ok, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
 }
 }
 }
@@ -565,40 +451,17 @@ color = colors.card,
 border = BorderStroke(1.dp, colors.cardBorder),
 modifier = Modifier.fillMaxWidth()
 ) {
-Column(
-modifier = Modifier.padding(14.dp),
-verticalArrangement = Arrangement.spacedBy(10.dp)
-) {
-Row(
-verticalAlignment = Alignment.CenterVertically,
-horizontalArrangement = Arrangement.spacedBy(10.dp)
-) {
+Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
 Box(
-modifier = Modifier
-.size(34.dp)
-.clip(CircleShape)
-.background(colors.accent.copy(alpha = 0.14f)),
+modifier = Modifier.size(34.dp).clip(CircleShape).background(colors.accent.copy(alpha = 0.14f)),
 contentAlignment = Alignment.Center
 ) {
-Icon(
-imageVector = icon,
-contentDescription = null,
-tint = colors.accent,
-modifier = Modifier.size(18.dp)
-)
+Icon(imageVector = icon, contentDescription = null, tint = colors.accent, modifier = Modifier.size(18.dp))
 }
 Column {
-Text(
-text = title,
-color = colors.text,
-fontSize = 13.5.sp,
-fontWeight = FontWeight.Bold
-)
-Text(
-text = subtitle,
-color = colors.muted,
-fontSize = 11.sp
-)
+Text(text = title, color = colors.text, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+Text(text = subtitle, color = colors.muted, fontSize = 11.sp)
 }
 }
 content()
