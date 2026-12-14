@@ -488,7 +488,6 @@ warningDetail = if (isId) {
 langCode = effLang,
 onConfirm = action,
 onDismiss = { pendingShellConfirm = null }
-)
 }
 @Composable
 private fun SpecialCard(
