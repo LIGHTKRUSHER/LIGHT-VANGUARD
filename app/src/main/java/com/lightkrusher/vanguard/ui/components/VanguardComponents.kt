@@ -173,7 +173,7 @@ fun LearnMoreDialog(
     onDismiss: () -> Unit
 ) {
     val colors = LocalVanguardColors.current
-    val spec = remember(title) { manualSpecFor(title) }
+    val spec = remember(title, langCode) { manualSpecFor(title, langCode) }
     val savedParts = remember(initialManualValue) {
         initialManualValue?.split("|", limit = 2).orEmpty()
     }
