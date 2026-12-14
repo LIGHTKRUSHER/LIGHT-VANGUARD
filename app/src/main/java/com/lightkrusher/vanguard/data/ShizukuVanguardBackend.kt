@@ -261,7 +261,7 @@ return JSONObject()
 .put("activeTweaks", arr)
 .toString(2)
 }
-override fun importPresetJson(rawJson: String): Result<Set> = runCatching {
+override fun importPresetJson(rawJson: String): Result<Set<String>> = runCatching {
 val obj = JSONObject(rawJson)
 val arr = obj.getJSONArray("activeTweaks")
 val wanted = buildSet {
