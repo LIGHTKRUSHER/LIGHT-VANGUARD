@@ -326,47 +326,86 @@ mainHandler.removeCallbacks(hudTicker)
 mainHandler.post(hudTicker)
 }
 }
-private fun showBlackScreen(
-ctx: Context,
-windowManager: WindowManager,
-prefs: android.content.SharedPreferences
-) {
-if (blackScreenView != null) return
-var lastTap = 0L
-val tv = TextView(ctx).apply {
-setBackgroundColor(Color.BLACK)
-setTextColor(Color.parseColor("#44FFFFFF"))
-text = "AMOLED AFK SAVER ACTIVE\nKetuk 2x layar untuk membuka"
-gravity = Gravity.CENTER
-textSize = 12f
-setOnClickListener {
-val now = SystemClock.elapsedRealtime()
-if (now - lastTap < 450L) {
-prefs.edit().putBoolean("vg_ov_blackscreen", false).apply()
-removeViewSafe(this)
-blackScreenView = null
-}
-lastTap = now
-}
-}
-val params = WindowManager.LayoutParams(
-WindowManager.LayoutParams.WRAP_CONTENT,
-WindowManager.LayoutParams.WRAP_CONTENT,
-overlayWindowType(),
-WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-PixelFormat.TRANSLUCENT
-).apply {
-gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-y = (offsetY * ctx.resources.displayMetrics.density).toInt()
-}
-runCatching {
-windowManager.addView(tv, params)
-dynamicPillView = tv
-mainHandler.removeCallbacks(pillTicker)
-mainHandler.post(pillTicker)
-}
-}
+    private fun showBlackScreen(
+        ctx: Context,
+        windowManager: WindowManager,
+        prefs: android.content.SharedPreferences
+    ) {
+        if (blackScreenView != null) return
+        var lastTap = 0L
+        val tv = TextView(ctx).apply {
+            setBackgroundColor(Color.BLACK)
+            setTextColor(Color.parseColor("#44FFFFFF"))
+            text = "AMOLED AFK SAVER ACTIVE\nKetuk 2x layar untuk membuka"
+            gravity = Gravity.CENTER
+            textSize = 12f
+            setOnClickListener {
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastTap < 450L) {
+                    prefs.edit().putBoolean("vg_ov_blackscreen", false).apply()
+                    removeViewSafe(this)
+                    blackScreenView = null
+                }
+                lastTap = now
+            }
+        }
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            overlayWindowType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.OPAQUE
+        )
+        runCatching {
+            windowManager.addView(tv, params)
+            blackScreenView = tv
+        }
+    }
+
+    private fun showOrUpdateDynamicPill(
+        ctx: Context,
+        windowManager: WindowManager,
+        prefs: android.content.SharedPreferences
+    ) {
+        val widthScale = prefs.getFloat("vg_ui_pill_width", 1.0f)
+        val offsetY = prefs.getInt("vg_ui_pill_y", 10)
+        removeViewSafe(dynamicPillView)
+        val tv = TextView(ctx).apply {
+            setTextColor(Color.WHITE)
+            textSize = 11.5f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            val padH = (28 * widthScale).toInt()
+            setPadding(padH, 12, padH, 12)
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#F0060A14"))
+                cornerRadius = 99f
+                setStroke(2, Color.parseColor("#8838BDF8"))
+            }
+            setOnClickListener {
+                toggleIosControlCenterPanel(ctx, windowManager)
+            }
+        }
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            overlayWindowType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            y = (offsetY * ctx.resources.displayMetrics.density).toInt()
+        }
+        runCatching {
+            windowManager.addView(tv, params)
+            dynamicPillView = tv
+            mainHandler.removeCallbacks(pillTicker)
+            mainHandler.post(pillTicker)
+        }
+    }
+    
 private fun showIosControlCenterTrigger(ctx: Context, windowManager: WindowManager) {
 if (iosCcTriggerView != null) return
 val handle = View(ctx).apply {
