@@ -538,89 +538,109 @@ modifier = Modifier
 .weight(1f)
 .height(42.dp),
 shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = colors.danger.copy(alpha = 0.2f),
-contentColor = colors.danger
-)
-) {
-Text(
-text = if (isEn) "Revert Now" else "Kembalikan",
-fontSize = 12.sp,
-fontWeight = FontWeight.Bold
-)
-}
-Button(
-onClick = onKeepChanges,
-modifier = Modifier
-.weight(1f)
-.height(42.dp),
-shape = RoundedCornerShape(12.dp),
-colors = ButtonDefaults.buttonColors(
-containerColor = colors.accent,
-contentColor = Color(0xFF040812)
-)
-) {
-Text(
-text = if (isEn) "Save (${secondsLeft}s)" else "Simpan (${secondsLeft}d)",
-fontSize = 12.sp,
-fontWeight = FontWeight.Bold
-)
-}
-}
-}
-}
-}
-}
-/**
-• Lapisan 4B: Tombol Merah "EMERGENCY RESET ALL" untuk memulihkan semua setelan ke default pabrik.
-*/
 @Composable
-fun EmergencyResetButton(
-langCode: String = "id",
-onEmergencyReset: () -> Unit,
-modifier: Modifier = Modifier
+fun HighRiskConfirmDialog(
+    featureName: String,
+    warningDetail: String,
+    langCode: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
 ) {
-val colors = LocalVanguardColors.current
-val isEn = langCode == "en"
-var showConfirm by remember { mutableStateOf(false) }Surface(
-modifier = modifier
-.fillMaxWidth()
-.clip(RoundedCornerShape(14.dp))
-.clickable { showConfirm = true },
-shape = RoundedCornerShape(14.dp),
-color = colors.danger.copy(alpha = 0.14f),
-border = BorderStroke(1.dp, colors.danger.copy(alpha = 0.55f))
-) {
-Row(
-modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
-verticalAlignment = Alignment.CenterVertically,
-horizontalArrangement = Arrangement.Center) {
-Icon(
-imageVector = Icons.Rounded.Refresh,
-contentDescription = null,
-tint = colors.danger,
-modifier = Modifier.size(18.dp)
-)
-Spacer(Modifier.width(8.dp))
-Text(
-text = "EMERGENCY RESET ALL",
-color = colors.danger,
-fontSize = 12.5.sp,
-fontWeight = FontWeight.ExtraBold,
-letterSpacing = 0.6.sp
-)
-}
-}if (showConfirm) {
-HighRiskConfirmDialog(
-featureName = "EMERGENCY RESET ALL",
-warningDetail = if (isEn) {
-"This will immediately reset DPI, resolution, animation scales, refresh rate, Private DNS, sensor locks, battery spoofing, and all active tweaks back to factory defaults."
-} else {
-"Tindakan ini akan langsung mengembalikan DPI, resolusi, skala animasi, refresh rate, Private DNS, sensor, baterai, dan seluruh tweak aktif ke setelan awal pabrik."
-},
-langCode = langCode,
-onConfirm = onEmergencyReset,
-onDismiss = { showConfirm = false }
-)
-}
+    val colors = LocalVanguardColors.current
+    val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
+    val isId = effLang == "id"
+    var secondsLeft by remember { mutableIntStateOf(3) }
+
+    LaunchedEffect(Unit) {
+        while (secondsLeft > 0) {
+            kotlinx.coroutines.delay(1000L)
+            secondsLeft -= 1
+        }
+    }
+
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = Color(0xFF0B1120),
+            border = BorderStroke(1.dp, colors.danger.copy(alpha = 0.6f))
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Warning,
+                        contentDescription = null,
+                        tint = colors.danger,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Text(
+                        text = if (isId) "Konfirmasi Risiko Tinggi" else "High-Risk Confirmation",
+                        color = colors.text,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Text(
+                    text = featureName,
+                    color = colors.accent,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    text = warningDetail,
+                    color = colors.muted,
+                    fontSize = 11.5.sp,
+                    lineHeight = 16.sp
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White.copy(alpha = 0.08f),
+                            contentColor = colors.text
+                        )
+                    ) {
+                        Text(if (isId) "Batal" else "Cancel", fontSize = 12.sp)
+                    }
+
+                    Button(
+                        onClick = {
+                            onConfirm()
+                            onDismiss()
+                        },
+                        enabled = secondsLeft == 0,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colors.danger,
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text(
+                            text = if (secondsLeft > 0) {
+                                "${if (isId) "Tunggu" else "Wait"} (${secondsLeft}s)"
+                            } else {
+                                if (isId) "Lanjutkan" else "Proceed"
+                            },
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
