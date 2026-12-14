@@ -46,7 +46,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
-import com.lightkrusher.vanguard.model.AppInfo
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 
@@ -55,7 +54,6 @@ import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 fun XposedShellScreen(
     langCode: String,
     backend: VanguardBackend,
-    installedApps: List<AppInfo>,
     onNotify: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -212,7 +210,7 @@ fun XposedShellScreen(
         XposedCard(
             icon = Icons.Rounded.Lock,
             title = "Restricted Settings Unlocker & Auto-Grant",
-            subtitle = if (isId) "Buka blokir izin Android 13–16 & berikan izin AppOps otomatis" else "Unlock Android 13–16 restricted settings & auto-grant AppOps"
+subtitle = if (isId) "Buka blokir izin Android 13–16 & berikan izin AppOps otomatis" else "Unlock Android 13–16 restricted settings & auto-grant AppOps"
 ) {
 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 Button(
@@ -333,7 +331,7 @@ Button(
 onClick = {
 val path = apkPath.trim()
 if (path.isEmpty()) return@Button
-backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block "$path"")
+backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block '$path'")
 lastActionResult = "Perintah instalasi APK dikirim: $path"
 onNotify(lastActionResult!!)
 },
