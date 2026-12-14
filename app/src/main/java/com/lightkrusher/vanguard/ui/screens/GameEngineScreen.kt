@@ -710,6 +710,7 @@ onDismiss = { pendingHighRiskAction = null }
 )
 }
 }
+}
 @Composable
 private fun EngineSectionCard(
 icon: ImageVector,
