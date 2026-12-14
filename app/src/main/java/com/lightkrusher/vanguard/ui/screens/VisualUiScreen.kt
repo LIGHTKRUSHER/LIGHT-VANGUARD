@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Warning
@@ -236,7 +235,7 @@ broadcastOverlaySync()
 }
 // 2. iOS CONTROL CENTER, ASSISTIVETOUCH, STANDBY & EDGE LIGHTING
 VisualSectionCard(
-icon = Icons.Rounded.PhoneAndroid,
+icon = Icons.Rounded.Star,
 title = if (isId) "iOS Control Center, AssistiveTouch & StandBy" else "iOS Control Center, AssistiveTouch & StandBy",
 subtitle = if (isId) "Panel cepat transparan, bola pintas, jam meja & lampu tepi" else "Translucent quick panel, floating ball, desk clock & edge glow"
 ) {
