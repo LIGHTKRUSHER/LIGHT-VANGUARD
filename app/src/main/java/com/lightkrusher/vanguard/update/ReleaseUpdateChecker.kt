@@ -5,12 +5,15 @@ import android.util.Log
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
+import java.net.URISyntaxException
 
 internal data class ReleaseUpdate(
     val version: String,
     val pageUrl: String,
     val apkUrl: String,
+    val mediaFireUrl: String?,
     val notesBody: String,
     val updateAvailable: Boolean
 )
@@ -20,7 +23,8 @@ internal data class UpdateDialogCopy(
     val whatsNewTitle: String,
     val available: String,
     val whatsNew: String,
-    val download: String,
+    val downloadGithub: String,
+    val downloadMediaFire: String,
     val later: String,
     val close: String,
     val fallbackNotes: String,
@@ -33,7 +37,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Yang baru di LIGHT Vanguard",
         "LIGHT Vanguard versi %s sudah tersedia.",
         "Catatan pembaruan versi %s:",
-        "Unduh APK",
+        "Unduh dari GitHub",
+        "Unduh dari MediaFire",
         "Nanti",
         "Tutup",
         "Belum ada catatan pembaruan.",
@@ -44,7 +49,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Mga bago sa LIGHT Vanguard",
         "Available na ang LIGHT Vanguard version %s.",
         "Mga tala para sa bersyong %s:",
-        "I-download ang APK",
+        "I-download sa GitHub",
+        "I-download sa MediaFire",
         "Mamaya na",
         "Isara",
         "Wala pang tala ng mga pagbabago.",
@@ -55,7 +61,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Có gì mới trong LIGHT Vanguard",
         "LIGHT Vanguard phiên bản %s đã có sẵn.",
         "Ghi chú cập nhật phiên bản %s:",
-        "Tải APK",
+        "Tải từ GitHub",
+        "Tải từ MediaFire",
         "Để sau",
         "Đóng",
         "Chưa có ghi chú cập nhật.",
@@ -66,7 +73,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "LIGHT Vanguard の新機能",
         "LIGHT Vanguard バージョン %s が利用可能です。",
         "バージョン %s の更新内容:",
-        "APK をダウンロード",
+        "GitHub からダウンロード",
+        "MediaFire からダウンロード",
         "後で",
         "閉じる",
         "更新内容はありません。",
@@ -77,7 +85,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "LIGHT Vanguard 更新内容",
         "LIGHT Vanguard %s 现已推出。",
         "版本 %s 的更新说明：",
-        "下载 APK",
+        "从 GitHub 下载",
+        "从 MediaFire 下载",
         "稍后",
         "关闭",
         "暂无更新说明。",
@@ -88,7 +97,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Novedades de LIGHT Vanguard",
         "LIGHT Vanguard versión %s ya está disponible.",
         "Novedades de la versión %s:",
-        "Descargar APK",
+        "Descargar desde GitHub",
+        "Descargar desde MediaFire",
         "Más tarde",
         "Cerrar",
         "Aún no hay notas de actualización.",
@@ -99,7 +109,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Novidades do LIGHT Vanguard",
         "LIGHT Vanguard versão %s já está disponível.",
         "Novidades da versão %s:",
-        "Baixar APK",
+        "Baixar pelo GitHub",
+        "Baixar pelo MediaFire",
         "Depois",
         "Fechar",
         "Ainda não há notas da atualização.",
@@ -110,7 +121,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Что нового в LIGHT Vanguard",
         "Доступна версия LIGHT Vanguard %s.",
         "Изменения в версии %s:",
-        "Скачать APK",
+        "Скачать с GitHub",
+        "Скачать с MediaFire",
         "Позже",
         "Закрыть",
         "Примечания к обновлению пока отсутствуют.",
@@ -121,7 +133,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "What's new in LIGHT Vanguard",
         "LIGHT Vanguard version %s is available.",
         "Release notes for version %s:",
-        "Download APK",
+        "Download from GitHub",
+        "Download from MediaFire",
         "Later",
         "Close",
         "No release notes are available yet.",
@@ -136,6 +149,28 @@ internal fun releaseNotesFor(body: String, language: String, fallback: String): 
         setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
     ).find(body)?.groupValues?.get(1)?.trim()
     return section?.takeIf { it.isNotEmpty() } ?: fallback
+}
+
+internal fun mediaFireUrlFor(body: String): String? {
+    val match = Regex(
+        """<!--\s*update-download:mediafire\s*-->(.*?)<!--\s*/update-download:mediafire\s*-->""",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+    ).find(body) ?: return null
+    val uri = try {
+        URI(match.groupValues[1].trim())
+    } catch (_: URISyntaxException) {
+        return null
+    }
+    if (
+        uri.scheme != "https" ||
+        uri.host !in setOf("mediafire.com", "www.mediafire.com") ||
+        uri.rawUserInfo != null ||
+        uri.port != -1 ||
+        !uri.path.orEmpty().startsWith("/file/")
+    ) {
+        return null
+    }
+    return uri.toString()
 }
 
 internal fun isNewerVersion(current: String, candidate: String): Boolean {
@@ -198,6 +233,7 @@ internal fun checkLatestRelease(
             version = tag.removePrefix("v"),
             pageUrl = pageUrl,
             apkUrl = apkUrl,
+            mediaFireUrl = mediaFireUrlFor(release.optString("body")),
             notesBody = release.optString("body"),
             updateAvailable = updateAvailable
         )

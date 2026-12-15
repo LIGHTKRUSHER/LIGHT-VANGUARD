@@ -477,21 +477,51 @@ availableUpdate?.let { release ->
         },
         confirmButton = {
             if (release.updateAvailable) {
-                Button(
-                    onClick = {
-                        try {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)))
-                            availableUpdate = null
-                        } catch (_: ActivityNotFoundException) {
-                            toastText = copy.openFailed
+                val openDownload = { url: String ->
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        availableUpdate = null
+                    } catch (_: ActivityNotFoundException) {
+                        toastText = copy.openFailed
+                    }
+                }
+                val mediaFireUrl = release.mediaFireUrl
+                if (mediaFireUrl == null) {
+                    Button(
+                        onClick = { openDownload(release.apkUrl) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colors.accent,
+                            contentColor = Color(0xFF041018)
+                        )
+                    ) {
+                        Text(copy.downloadGithub)
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = { openDownload(release.apkUrl) },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.accent,
+                                contentColor = Color(0xFF041018)
+                            )
+                        ) {
+                            Text(copy.downloadGithub)
                         }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.accent,
-                        contentColor = Color(0xFF041018)
-                    )
-                ) {
-                    Text(copy.download)
+                        Button(
+                            onClick = { openDownload(mediaFireUrl) },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.accent,
+                                contentColor = Color(0xFF041018)
+                            )
+                        ) {
+                            Text(copy.downloadMediaFire)
+                        }
+                    }
                 }
             } else {
                 Button(
