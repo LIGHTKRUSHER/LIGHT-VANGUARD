@@ -520,6 +520,7 @@ onKeepChanges: () -> Unit,
 onRevertNow: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
+var secondsLeft by remember { mutableIntStateOf(15) }
 val titleText = when (langCode) {
     "ja" -> "画面設定の確認"
     "zh" -> "确认显示设置"
