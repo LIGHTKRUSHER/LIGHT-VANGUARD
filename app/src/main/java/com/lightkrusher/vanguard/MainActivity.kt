@@ -58,6 +58,7 @@ import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.service.VanguardOverlayController
 import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
+import com.lightkrusher.vanguard.ui.components.CompatibilityNoticeCard
 import com.lightkrusher.vanguard.ui.components.LearnMoreDialog
 import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
@@ -382,6 +383,7 @@ logs = backend.getLogs()
 10 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
 AboutScreen()
 AboutCommunityCard(langCode = effectiveLegacyLang)
+CompatibilityNoticeCard(langCode = effectiveLegacyLang)
 }
 }
 }

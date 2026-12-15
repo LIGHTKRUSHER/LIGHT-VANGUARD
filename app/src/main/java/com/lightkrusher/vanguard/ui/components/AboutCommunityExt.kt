@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -159,6 +160,106 @@ fun AboutCommunityCard(langCode: String) {
                             modifier = Modifier.size(16.dp)
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CompatibilityNoticeCard(langCode: String) {
+    val colors = LocalVanguardColors.current
+    val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
+    val title = when (effLang) {
+        "ja" -> "互換性とシステム制限に関する注意"
+        "zh" -> "兼容性与系统限制说明"
+        "es" -> "Aviso de compatibilidad y límites del sistema"
+        "pt" -> "Aviso de compatibilidade e limites do sistema"
+        "ru" -> "Совместимость и системные ограничения"
+        "en" -> "Compatibility & System Limits Notice"
+        else -> "Catatan Kompatibilitas & Batasan Sistem"
+    }
+    val notes = when (effLang) {
+        "ja" -> listOf(
+            "一部の調整・最適化コマンド（bg-dexopt-job や特定のカーネルパラメーターなど）は、非rootのShizuku（UID 2000）では、各ROM（MIUI、HyperOS、ColorOS、OneUIなど）のセキュリティポリシーにより制限されます。",
+            "Logsタブに exit=255 または (Failure) が表示されても、アプリのバグや故障ではありません。デバイスのシステムがそのコマンドをRoot（UID 0）専用として制限しています。",
+            "Game Engineタブのアプリごとの代替機能を使うか、お使いのROMでサポートされていない調整項目は無視してください。"
+        )
+        "zh" -> listOf(
+            "部分 tweak 或优化命令（例如 bg-dexopt-job 或特定内核参数）会受到各 ROM（MIUI、HyperOS、ColorOS、OneUI 等）安全策略的限制，无法通过非 Root Shizuku（UID 2000）执行。",
+            "如果 Logs 标签页出现 exit=255 或 (Failure)，这并非应用程序错误或损坏，而是设备系统将该命令限制为仅 Root（UID 0）可用。",
+            "请使用 Game Engine 标签页中的按应用替代功能，或忽略设备 ROM 不支持的 tweak。"
+        )
+        "es" -> listOf(
+            "Algunos comandos de ajuste u optimización (como bg-dexopt-job o ciertos parámetros del kernel) están restringidos por las políticas de seguridad de cada ROM (MIUI, HyperOS, ColorOS, OneUI, etc.) en el modo Shizuku sin root (UID 2000).",
+            "Si aparece exit=255 o (Failure) en la pestaña Logs, no es un error ni un fallo de la aplicación; el sistema del dispositivo ha bloqueado ese comando para permitirlo solo con acceso Root (UID 0).",
+            "Usa las alternativas por aplicación de la pestaña Game Engine o ignora los ajustes no compatibles con la ROM de tu dispositivo."
+        )
+        "pt" -> listOf(
+            "Alguns comandos de ajuste ou otimização (como bg-dexopt-job ou certos parâmetros do kernel) são restringidos pelas políticas de segurança de cada ROM (MIUI, HyperOS, ColorOS, OneUI etc.) no modo Shizuku sem root (UID 2000).",
+            "Se aparecer exit=255 ou (Failure) na aba Logs, isso não é um bug nem uma falha do aplicativo; o sistema do dispositivo bloqueou esse comando para permitir apenas acesso Root (UID 0).",
+            "Use os recursos alternativos por aplicativo na aba Game Engine ou ignore os ajustes não compatíveis com a ROM do seu dispositivo."
+        )
+        "ru" -> listOf(
+            "Некоторые команды настройки и оптимизации (например, bg-dexopt-job или отдельные параметры ядра) ограничены политиками безопасности ROM (MIUI, HyperOS, ColorOS, OneUI и др.) в режиме Shizuku без root (UID 2000).",
+            "Если на вкладке Logs отображается exit=255 или (Failure), это не ошибка приложения и не его поломка: система устройства разрешает эту команду только с Root-доступом (UID 0).",
+            "Используйте альтернативные настройки для отдельных приложений на вкладке Game Engine или пропустите твики, не поддерживаемые ROM вашего устройства."
+        )
+        "en" -> listOf(
+            "Some tweak or optimization commands (such as bg-dexopt-job or certain kernel parameters) are restricted by each ROM's security policies (MIUI, HyperOS, ColorOS, OneUI, etc.) in non-root Shizuku mode (UID 2000).",
+            "If exit=255 or (Failure) appears on the Logs tab, it is not an app bug or malfunction; your device system has locked that command to Root access only (UID 0).",
+            "Use the per-app alternatives on the Game Engine tab, or skip tweaks that your device ROM does not support."
+        )
+        else -> listOf(
+            "Beberapa perintah tweak atau optimasi (seperti bg-dexopt-job atau parameter kernel tertentu) dibatasi oleh kebijakan keamanan masing-masing ROM (MIUI, HyperOS, ColorOS, OneUI, dll.) untuk mode non-root Shizuku (UID 2000).",
+            "Jika pada tab Logs muncul kode exit=255 atau (Failure), hal tersebut bukan bug atau kerusakan aplikasi, melainkan sistem perangkat yang mengunci perintah tersebut khusus untuk akses Root (UID 0).",
+            "Gunakan fitur alternatif per-aplikasi pada tab Game Engine atau abaikan tweak yang tidak didukung oleh ROM perangkat Anda."
+        )
+    }
+
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = colors.card,
+        border = BorderStroke(1.dp, colors.cardBorder),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(colors.accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Warning,
+                        contentDescription = null,
+                        tint = colors.accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Text(
+                    text = title,
+                    color = colors.text,
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                notes.forEachIndexed { index, note ->
+                    Text(
+                        text = "${index + 1}. $note",
+                        color = colors.muted,
+                        fontSize = 11.sp
+                    )
                 }
             }
         }
