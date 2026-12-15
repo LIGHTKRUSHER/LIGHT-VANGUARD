@@ -11,14 +11,18 @@ internal data class ReleaseUpdate(
     val version: String,
     val pageUrl: String,
     val apkUrl: String,
-    val notesBody: String
+    val notesBody: String,
+    val updateAvailable: Boolean
 )
 
 internal data class UpdateDialogCopy(
-    val title: String,
+    val updateTitle: String,
+    val whatsNewTitle: String,
     val available: String,
+    val whatsNew: String,
     val download: String,
     val later: String,
+    val close: String,
     val fallbackNotes: String,
     val openFailed: String
 )
@@ -26,73 +30,100 @@ internal data class UpdateDialogCopy(
 internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (language) {
     "id" -> UpdateDialogCopy(
         "Pembaruan tersedia",
+        "Yang baru di LIGHT Vanguard",
         "LIGHT Vanguard versi %s sudah tersedia.",
+        "Catatan pembaruan versi %s:",
         "Unduh APK",
         "Nanti",
+        "Tutup",
         "Belum ada catatan pembaruan.",
         "Tidak dapat membuka tautan unduhan."
     )
     "fil" -> UpdateDialogCopy(
         "May update na",
+        "Mga bago sa LIGHT Vanguard",
         "Available na ang LIGHT Vanguard version %s.",
+        "Mga tala para sa bersyong %s:",
         "I-download ang APK",
         "Mamaya na",
+        "Isara",
         "Wala pang tala ng mga pagbabago.",
         "Hindi mabuksan ang download link."
     )
     "vi" -> UpdateDialogCopy(
         "Có bản cập nhật",
+        "Có gì mới trong LIGHT Vanguard",
         "LIGHT Vanguard phiên bản %s đã có sẵn.",
+        "Ghi chú cập nhật phiên bản %s:",
         "Tải APK",
         "Để sau",
+        "Đóng",
         "Chưa có ghi chú cập nhật.",
         "Không thể mở liên kết tải xuống."
     )
     "ja" -> UpdateDialogCopy(
         "アップデートがあります",
+        "LIGHT Vanguard の新機能",
         "LIGHT Vanguard バージョン %s が利用可能です。",
+        "バージョン %s の更新内容:",
         "APK をダウンロード",
         "後で",
+        "閉じる",
         "更新内容はありません。",
         "ダウンロードリンクを開けません。"
     )
     "zh" -> UpdateDialogCopy(
         "发现新版本",
+        "LIGHT Vanguard 更新内容",
         "LIGHT Vanguard %s 现已推出。",
+        "版本 %s 的更新说明：",
         "下载 APK",
         "稍后",
+        "关闭",
         "暂无更新说明。",
         "无法打开下载链接。"
     )
     "es" -> UpdateDialogCopy(
         "Actualización disponible",
+        "Novedades de LIGHT Vanguard",
         "LIGHT Vanguard versión %s ya está disponible.",
+        "Novedades de la versión %s:",
         "Descargar APK",
         "Más tarde",
+        "Cerrar",
         "Aún no hay notas de actualización.",
         "No se pudo abrir el enlace de descarga."
     )
     "pt" -> UpdateDialogCopy(
         "Atualização disponível",
+        "Novidades do LIGHT Vanguard",
         "LIGHT Vanguard versão %s já está disponível.",
+        "Novidades da versão %s:",
         "Baixar APK",
         "Depois",
+        "Fechar",
         "Ainda não há notas da atualização.",
         "Não foi possível abrir o link de download."
     )
     "ru" -> UpdateDialogCopy(
         "Доступно обновление",
+        "Что нового в LIGHT Vanguard",
         "Доступна версия LIGHT Vanguard %s.",
+        "Изменения в версии %s:",
         "Скачать APK",
         "Позже",
+        "Закрыть",
         "Примечания к обновлению пока отсутствуют.",
         "Не удалось открыть ссылку для скачивания."
     )
     else -> UpdateDialogCopy(
         "Update available",
+        "What's new in LIGHT Vanguard",
         "LIGHT Vanguard version %s is available.",
+        "Release notes for version %s:",
         "Download APK",
         "Later",
+        "Close",
         "No release notes are available yet.",
         "Could not open the download link."
     )
@@ -146,7 +177,8 @@ internal fun checkLatestRelease(
         val response = connection.inputStream.bufferedReader().use { it.readText() }
         val release = JSONObject(response)
         val tag = release.optString("tag_name")
-        if (!isNewerVersion(currentVersion, tag)) return null
+        val updateAvailable = isNewerVersion(currentVersion, tag)
+        if (!updateAvailable && !isSameVersion(currentVersion, tag)) return null
 
         val pageUrl = release.optString("html_url")
         if (!pageUrl.startsWith("https://github.com/LIGHTKRUSHER/LIGHT-VANGUARD/releases/")) {
@@ -166,10 +198,25 @@ internal fun checkLatestRelease(
             version = tag.removePrefix("v"),
             pageUrl = pageUrl,
             apkUrl = apkUrl,
-            notesBody = release.optString("body")
+            notesBody = release.optString("body"),
+            updateAvailable = updateAvailable
         )
     } finally {
         connection.disconnect()
+    }
+}
+
+private fun isSameVersion(first: String, second: String): Boolean {
+    fun normalizedParts(value: String): List<Int>? {
+        val parts = value.trim().removePrefix("v").substringBefore('-').split('.')
+        if (parts.isEmpty() || parts.any { it.toIntOrNull() == null }) return null
+        return parts.map { it.toInt() }
+    }
+
+    val firstParts = normalizedParts(first) ?: return false
+    val secondParts = normalizedParts(second) ?: return false
+    return (0 until maxOf(firstParts.size, secondParts.size)).all { index ->
+        firstParts.getOrElse(index) { 0 } == secondParts.getOrElse(index) { 0 }
     }
 }
 

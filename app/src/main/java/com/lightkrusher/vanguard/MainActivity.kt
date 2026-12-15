@@ -152,21 +152,24 @@ fun VanguardApp(backend: VanguardBackend) {
     val strings = remember(effectiveLegacyLang) { stringsFor(effectiveLegacyLang) }
 
     LaunchedEffect(Unit) {
-        if (shouldCheckForUpdate(context)) {
-            try {
-                val installedVersion = context.packageManager
-                    .getPackageInfo(context.packageName, 0)
-                    .versionName ?: return@LaunchedEffect
+        try {
+            val installedVersion = context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName ?: return@LaunchedEffect
+            val seenVersion = prefs.getString("vg_seen_release_notes", null)
+            if (shouldCheckForUpdate(context) || seenVersion != installedVersion) {
                 val release = withContext(Dispatchers.IO) {
                     checkLatestRelease(installedVersion)
                 }
                 saveUpdateCheckTime(context)
-                if (release != null && isNewerVersion(installedVersion, release.version)) {
+                if (release != null &&
+                    (release.updateAvailable || (seenVersion != installedVersion && !isNewerVersion(installedVersion, release.version)))
+                ) {
                     availableUpdate = release
                 }
-            } catch (error: Exception) {
-                logUpdateCheckFailure(error)
             }
+        } catch (error: Exception) {
+            logUpdateCheckFailure(error)
         }
     }
 
@@ -454,42 +457,65 @@ modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 availableUpdate?.let { release ->
     val copy = updateDialogCopy(effectiveLegacyLang)
     val notes = releaseNotesFor(release.notesBody, effectiveLegacyLang, copy.fallbackNotes)
+    val dismissReleaseNotice = {
+        if (!release.updateAvailable) {
+            prefs.edit().putString("vg_seen_release_notes", release.version).apply()
+        }
+        availableUpdate = null
+    }
     AlertDialog(
-        onDismissRequest = { availableUpdate = null },
-        title = { Text(copy.title) },
+        onDismissRequest = dismissReleaseNotice,
+        title = { Text(if (release.updateAvailable) copy.updateTitle else copy.whatsNewTitle) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(copy.available.replace("%s", release.version))
+                Text(
+                    (if (release.updateAvailable) copy.available else copy.whatsNew)
+                        .replace("%s", release.version)
+                )
                 Text(notes)
             }
         },
         confirmButton = {
-            Button(
-                onClick = {
-                    try {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)))
-                        availableUpdate = null
-                    } catch (_: ActivityNotFoundException) {
-                        toastText = copy.openFailed
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.accent,
-                    contentColor = Color(0xFF041018)
-                )
-            ) {
-                Text(copy.download)
+            if (release.updateAvailable) {
+                Button(
+                    onClick = {
+                        try {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)))
+                            availableUpdate = null
+                        } catch (_: ActivityNotFoundException) {
+                            toastText = copy.openFailed
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.accent,
+                        contentColor = Color(0xFF041018)
+                    )
+                ) {
+                    Text(copy.download)
+                }
+            } else {
+                Button(
+                    onClick = dismissReleaseNotice,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = colors.text
+                    )
+                ) {
+                    Text(copy.close)
+                }
             }
         },
         dismissButton = {
-            Button(
-                onClick = { availableUpdate = null },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = colors.text
-                )
-            ) {
-                Text(copy.later)
+            if (release.updateAvailable) {
+                Button(
+                    onClick = { availableUpdate = null },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = colors.text
+                    )
+                ) {
+                    Text(copy.later)
+                }
             }
         },
         containerColor = colors.card,
