@@ -261,7 +261,7 @@ private val XPOSED_EXTRA = mapOf(
 
 private fun xposedText(langCode: String, key: String, vararg args: Any): String {
     val template = XPOSED_COPY[langCode]?.get(key) ?: XPOSED_EXTRA[langCode]?.getValue(key)
-        ?: XPOSED_COPY.getValue("en").getValue(key)
+        ?: XPOSED_COPY.getValue("en")[key] ?: XPOSED_EXTRA.getValue("en").getValue(key)
     return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
 }
 
