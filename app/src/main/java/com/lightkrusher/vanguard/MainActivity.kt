@@ -63,6 +63,7 @@ import com.lightkrusher.vanguard.ui.components.LearnMoreDialog
 import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
 import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
+import com.lightkrusher.vanguard.ui.screens.GameLabScreen
 import com.lightkrusher.vanguard.ui.screens.LogsScreen
 import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
 import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
@@ -270,7 +271,7 @@ langCode = effectiveLegacyLang,
 backend = backend,
 shizukuReady = telemetry.accessState == "SHIZUKU_READY",
 onNavigateTab = { target ->
-if (target in 0..10) activeTabIndex = target
+if (target in 0..11) activeTabIndex = target
 },
 onNotify = { toastText = it }
 )
@@ -385,6 +386,11 @@ AboutScreen()
 AboutCommunityCard(langCode = effectiveLegacyLang)
 CompatibilityNoticeCard(langCode = effectiveLegacyLang)
 }
+11 -> GameLabScreen(
+langCode = effectiveLegacyLang,
+backend = backend,
+onNotify = { toastText = it }
+)
 }
 }
 }
@@ -418,7 +424,8 @@ val tabs = listOf(
 7 to strings.navTweaks,
 8 to strings.navSystem,
 9 to strings.navLogs,
-10 to strings.navAbout
+10 to strings.navAbout,
+11 to "Lab"
 )
 Surface(
 shape = RoundedCornerShape(18.dp),
