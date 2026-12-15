@@ -1,12 +1,18 @@
 package com.lightkrusher.vanguard
 
 import android.content.Context
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -77,6 +83,16 @@ import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
+import com.lightkrusher.vanguard.update.ReleaseUpdate
+import com.lightkrusher.vanguard.update.checkLatestRelease
+import com.lightkrusher.vanguard.update.isNewerVersion
+import com.lightkrusher.vanguard.update.logUpdateCheckFailure
+import com.lightkrusher.vanguard.update.releaseNotesFor
+import com.lightkrusher.vanguard.update.saveUpdateCheckTime
+import com.lightkrusher.vanguard.update.shouldCheckForUpdate
+import com.lightkrusher.vanguard.update.updateDialogCopy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
@@ -127,12 +143,32 @@ fun VanguardApp(backend: VanguardBackend) {
     var musicPlaying by remember { mutableStateOf(false) }
     var sessionSeconds by remember { mutableIntStateOf(0) }
     var dialogTarget by remember { mutableStateOf<Triple<TweakItem, String, String>?>(null) }
+    var availableUpdate by remember { mutableStateOf<ReleaseUpdate?>(null) }
 
     val systemLanguage = configuration.locales[0]?.language ?: java.util.Locale.getDefault().language
     val effectiveLegacyLang = remember(langCode, systemLanguage) {
         resolveEffectiveLang(langCode, systemLanguage)
     }
     val strings = remember(effectiveLegacyLang) { stringsFor(effectiveLegacyLang) }
+
+    LaunchedEffect(Unit) {
+        if (shouldCheckForUpdate(context)) {
+            try {
+                val installedVersion = context.packageManager
+                    .getPackageInfo(context.packageName, 0)
+                    .versionName ?: return@LaunchedEffect
+                val release = withContext(Dispatchers.IO) {
+                    checkLatestRelease(installedVersion)
+                }
+                saveUpdateCheckTime(context)
+                if (release != null && isNewerVersion(installedVersion, release.version)) {
+                    availableUpdate = release
+                }
+            } catch (error: Exception) {
+                logUpdateCheckFailure(error)
+            }
+        }
+    }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -414,6 +450,52 @@ fontWeight = FontWeight.SemiBold,
 modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 )
 }
+}
+availableUpdate?.let { release ->
+    val copy = updateDialogCopy(effectiveLegacyLang)
+    val notes = releaseNotesFor(release.notesBody, effectiveLegacyLang, copy.fallbackNotes)
+    AlertDialog(
+        onDismissRequest = { availableUpdate = null },
+        title = { Text(copy.title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(copy.available.replace("%s", release.version))
+                Text(notes)
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)))
+                        availableUpdate = null
+                    } catch (_: ActivityNotFoundException) {
+                        toastText = copy.openFailed
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colors.accent,
+                    contentColor = Color(0xFF041018)
+                )
+            ) {
+                Text(copy.download)
+            }
+        },
+        dismissButton = {
+            Button(
+                onClick = { availableUpdate = null },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = colors.text
+                )
+            ) {
+                Text(copy.later)
+            }
+        },
+        containerColor = colors.card,
+        titleContentColor = colors.text,
+        textContentColor = colors.muted
+    )
 }
 val tabs = listOf(
 0 to strings.navHome,

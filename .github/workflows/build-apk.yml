@@ -35,13 +35,13 @@ jobs:
         run: gradle :app:assembleDebug --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.1.apk
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.0
-          path: LIGHT-Vanguard-v1.0.0.apk
+          name: LIGHT-Vanguard-v1.0.1
+          path: LIGHT-Vanguard-v1.0.1.apk
 
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
@@ -53,12 +53,78 @@ jobs:
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.0
+          name: LIGHT-Vanguard-v1.0.1
           path: release
 
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: LIGHT Vanguard v1.0.0
-          files: release/LIGHT-Vanguard-v1.0.0.apk
+          tag_name: v1.0.1
+          name: LIGHT Vanguard v1.0.1
+          body: |
+            ## LIGHT Vanguard 1.0.1
+
+            ### English
+            <!-- update-notes:en -->
+            - Fixes crashes when opening tabs in Filipino and Vietnamese.
+            - Game Engine now reports downscale and Game Mode results separately and does not claim rejected commands succeeded.
+            - Restore now covers supported saved Game Lab settings.
+            - Updates the official community Telegram link.
+            <!-- /update-notes:en -->
+            ### Indonesia
+            <!-- update-notes:id -->
+            - Memperbaiki force close saat membuka tab dengan bahasa Filipino dan Vietnam.
+            - Game Engine kini melaporkan hasil Downscale dan Game Mode secara terpisah, tanpa menganggap perintah yang ditolak berhasil.
+            - Restore kini mencakup setelan Game Lab tersimpan yang didukung.
+            - Memperbarui tautan Telegram komunitas resmi.
+            <!-- /update-notes:id -->
+            ### Filipino
+            <!-- update-notes:fil -->
+            - Inayos ang pag-force close kapag binubuksan ang mga tab sa Filipino at Vietnamese.
+            - Hiwalay nang ipinapakita ng Game Engine ang resulta ng Downscale at Game Mode, at hindi nito sinasabing matagumpay ang tinanggihang command.
+            - Kasama na sa Restore ang mga suportadong naka-save na setting ng Game Lab.
+            - In-update ang opisyal na link ng Telegram community.
+            <!-- /update-notes:fil -->
+            ### Tiếng Việt
+            <!-- update-notes:vi -->
+            - Sửa lỗi ứng dụng bị đóng đột ngột khi mở tab bằng tiếng Filipino và tiếng Việt.
+            - Game Engine hiển thị riêng kết quả Downscale và Game Mode, không báo thành công nếu lệnh bị từ chối.
+            - Restore hiện khôi phục các cài đặt Game Lab đã lưu được hỗ trợ.
+            - Cập nhật liên kết Telegram cộng đồng chính thức.
+            <!-- /update-notes:vi -->
+            ### 日本語
+            <!-- update-notes:ja -->
+            - Filipino とベトナム語でタブを開くとアプリが強制終了する問題を修正しました。
+            - Game Engine で Downscale と Game Mode の結果を個別に表示し、拒否されたコマンドを成功として扱わないようにしました。
+            - Restore が対応する保存済み Game Lab 設定も復元するようになりました。
+            - 公式コミュニティ Telegram のリンクを更新しました。
+            <!-- /update-notes:ja -->
+            ### 中文
+            <!-- update-notes:zh -->
+            - 修复了使用菲律宾语和越南语打开标签页时应用闪退的问题。
+            - Game Engine 现在分别报告 Downscale 和 Game Mode 的结果，不再将被拒绝的命令显示为成功。
+            - Restore 现在也会恢复受支持的已保存 Game Lab 设置。
+            - 更新了官方社区 Telegram 链接。
+            <!-- /update-notes:zh -->
+            ### Español
+            <!-- update-notes:es -->
+            - Se corrigió el cierre inesperado al abrir pestañas en filipino y vietnamita.
+            - Game Engine informa por separado los resultados de Downscale y Game Mode y ya no muestra como exitosos los comandos rechazados.
+            - Restore ahora también incluye los ajustes guardados de Game Lab compatibles.
+            - Se actualizó el enlace oficial de Telegram de la comunidad.
+            <!-- /update-notes:es -->
+            ### Português
+            <!-- update-notes:pt -->
+            - Corrigido o fechamento inesperado ao abrir abas em filipino e vietnamita.
+            - O Game Engine agora informa separadamente os resultados de Downscale e Game Mode e não mostra comandos rejeitados como bem-sucedidos.
+            - O Restore agora também inclui configurações salvas compatíveis do Game Lab.
+            - O link oficial do Telegram da comunidade foi atualizado.
+            <!-- /update-notes:pt -->
+            ### Русский
+            <!-- update-notes:ru -->
+            - Исправлено аварийное закрытие вкладок на филиппинском и вьетнамском языках.
+            - Game Engine теперь отдельно показывает результаты Downscale и Game Mode и не сообщает об успехе отклонённых команд.
+            - Restore теперь также восстанавливает поддерживаемые сохранённые настройки Game Lab.
+            - Обновлена официальная ссылка Telegram сообщества.
+            <!-- /update-notes:ru -->
+          files: release/LIGHT-Vanguard-v1.0.1.apk
