@@ -64,6 +64,7 @@ import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
 import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
 import com.lightkrusher.vanguard.ui.screens.GameLabScreen
+import com.lightkrusher.vanguard.ui.screens.gameLabText
 import com.lightkrusher.vanguard.ui.screens.LogsScreen
 import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
 import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
@@ -425,7 +426,7 @@ val tabs = listOf(
 8 to strings.navSystem,
 9 to strings.navLogs,
 10 to strings.navAbout,
-11 to "Lab"
+11 to gameLabText(effectiveLegacyLang, "tab")
 )
 Surface(
 shape = RoundedCornerShape(18.dp),
