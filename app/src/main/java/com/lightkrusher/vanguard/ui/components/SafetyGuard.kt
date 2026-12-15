@@ -145,30 +145,74 @@ fun FirstLaunchDisclaimerDialog(
         }
     }
 
-    val isEn = langCode != "id"
-    val titleText = if (isEn) "System Modification Notice" else "Peringatan Penggunaan & Keamanan"
-    val bodyText = if (isEn) {
-        "LIGHT Vanguard executes system-level commands via Shizuku (UID 2000) or Root (UID 0). " +
-            "Incorrect values on DPI, Debloater, SurfaceFlinger, or custom shell scripts may cause UI glitches or bootloop.\n\n" +
+    val titleText = when (langCode) {
+        "ja" -> "システム変更に関する注意"
+        "zh" -> "系统修改须知"
+        "es" -> "Aviso sobre modificaciones del sistema"
+        "pt" -> "Aviso sobre modificações do sistema"
+        "ru" -> "Предупреждение об изменении системы"
+        "en" -> "System Modification Notice"
+        else -> "Peringatan Penggunaan & Keamanan"
+    }
+    val bodyText = when (langCode) {
+        "ja" -> "LIGHT Vanguard は Shizuku (UID 2000) または Root (UID 0) を通じてシステムコマンドを実行します。DPI、Debloater、SurfaceFlinger、カスタムシェルの設定を誤ると、画面の不具合やブートループが発生することがあります。\n\n" +
+            "• Android/SystemUI の重要なパッケージを凍結・削除しないでください。\n" +
+            "• 不安定になった場合は、内蔵のバックアップ/復元または緊急リセットを使用してください。\n" +
+            "• 変更はご自身の責任で行ってください。"
+        "zh" -> "LIGHT Vanguard 通过 Shizuku (UID 2000) 或 Root (UID 0) 执行系统命令。DPI、Debloater、SurfaceFlinger 或自定义 Shell 设置错误可能导致界面异常或无法启动。\n\n" +
+            "• 请勿冻结或卸载 Android/SystemUI 核心软件包。\n" +
+            "• 若系统不稳定，请使用内置备份/还原或紧急重置功能。\n" +
+            "• 所有修改风险由用户自行承担。"
+        "es" -> "LIGHT Vanguard ejecuta comandos del sistema mediante Shizuku (UID 2000) o Root (UID 0). Los valores incorrectos de DPI, Debloater, SurfaceFlinger o scripts de shell pueden causar fallos visuales o un bucle de arranque.\n\n" +
+            "• No congeles ni desinstales paquetes esenciales de Android/SystemUI.\n" +
+            "• Si el sistema se vuelve inestable, usa la copia de seguridad/restauración o el reinicio de emergencia.\n" +
+            "• Toda modificación queda bajo tu responsabilidad."
+        "pt" -> "O LIGHT Vanguard executa comandos do sistema pelo Shizuku (UID 2000) ou Root (UID 0). Valores incorretos de DPI, Debloater, SurfaceFlinger ou scripts shell podem causar falhas visuais ou um ciclo de reinicialização.\n\n" +
+            "• Não congele nem desinstale pacotes essenciais do Android/SystemUI.\n" +
+            "• Se o sistema ficar instável, use o backup/restauração ou a redefinição de emergência.\n" +
+            "• Todas as modificações são de responsabilidade do usuário."
+        "ru" -> "LIGHT Vanguard выполняет системные команды через Shizuku (UID 2000) или Root (UID 0). Неверные значения DPI, Debloater, SurfaceFlinger или пользовательских shell-команд могут вызвать сбои интерфейса или циклическую перезагрузку.\n\n" +
+            "• Не замораживайте и не удаляйте основные пакеты Android/SystemUI.\n" +
+            "• При нестабильной работе используйте встроенное резервное копирование/восстановление или аварийный сброс.\n" +
+            "• Все изменения выполняются на ваш риск."
+        "en" -> "LIGHT Vanguard executes system-level commands via Shizuku (UID 2000) or Root (UID 0). Incorrect values for DPI, Debloater, SurfaceFlinger, or custom shell scripts may cause UI glitches or a boot loop.\n\n" +
             "• Never freeze or uninstall core Android/SystemUI packages.\n" +
-            "• Always use the built-in Backup/Restore and Emergency Reset if anything feels unstable.\n" +
+            "• If anything becomes unstable, use the built-in Backup/Restore or Emergency Reset.\n" +
             "• All modifications are performed at your own risk."
-    } else {
-        "LIGHT Vanguard menjalankan perintah tingkat sistem melalui Shizuku (UID 2000) atau Root (UID 0). " +
-            "Kesalahan pengaturan pada DPI, Debloater, SurfaceFlinger, atau skrip shell kustom dapat menyebabkan gangguan layar atau bootloop.\n\n" +
+        else -> "LIGHT Vanguard menjalankan perintah tingkat sistem melalui Shizuku (UID 2000) atau Root (UID 0). Kesalahan pengaturan pada DPI, Debloater, SurfaceFlinger, atau skrip shell kustom dapat menyebabkan gangguan layar atau bootloop.\n\n" +
             "• Jangan pernah membekukan/menghapus paket inti Android atau SystemUI.\n" +
-            "• Gunakan fitur Backup/Restore dan tombol Emergency Reset All jika terjadi kendala.\n" +
+            "• Gunakan fitur Backup/Restore dan Emergency Reset jika sistem tidak stabil.\n" +
             "• Segala risiko penggunaan ditanggung oleh pengguna."
     }
-    val checkLabel = if (isEn) {
-        "I have read the guide and accept full responsibility."
-    } else {
-        "Saya telah membaca catatan ini dan memahami risikonya."
+    val checkLabel = when (langCode) {
+        "ja" -> "注意事項を読み、すべての責任を負うことに同意します。"
+        "zh" -> "我已阅读说明并愿意承担全部责任。"
+        "es" -> "He leído la guía y acepto toda la responsabilidad."
+        "pt" -> "Li as instruções e aceito total responsabilidade."
+        "ru" -> "Я прочитал(а) инструкцию и принимаю на себя всю ответственность."
+        "en" -> "I have read the guide and accept full responsibility."
+        else -> "Saya telah membaca catatan ini dan memahami risikonya."
     }
     val btnLabel = if (countdown > 0) {
-        if (isEn) "Please wait (${countdown}s)..." else "Tunggu sebentar (${countdown}dtk)..."
+        when (langCode) {
+            "ja" -> "お待ちください (${countdown}秒)..."
+            "zh" -> "请稍候 (${countdown}秒)..."
+            "es" -> "Espera (${countdown}s)..."
+            "pt" -> "Aguarde (${countdown}s)..."
+            "ru" -> "Подождите (${countdown} с)..."
+            "en" -> "Please wait (${countdown}s)..."
+            else -> "Tunggu sebentar (${countdown}dtk)..."
+        }
     } else {
-        if (isEn) "I Understand & Agree" else "Saya Mengerti & Setuju"
+        when (langCode) {
+            "ja" -> "理解して同意する"
+            "zh" -> "我已了解并同意"
+            "es" -> "Entiendo y acepto"
+            "pt" -> "Entendo e aceito"
+            "ru" -> "Понимаю и согласен(на)"
+            "en" -> "I Understand & Agree"
+            else -> "Saya Mengerti & Setuju"
+        }
     }
 
     Dialog(
@@ -345,7 +389,34 @@ onConfirm: () -> Unit,
 onDismiss: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
-val isEn = langCode != "id"
+var secondsLeft by remember { mutableIntStateOf(15) }
+val titleText = when (langCode) {
+    "ja" -> "高リスク操作の警告"
+    "zh" -> "高风险操作警告"
+    "es" -> "Advertencia de acción de alto riesgo"
+    "pt" -> "Aviso de ação de alto risco"
+    "ru" -> "Предупреждение: высокий риск"
+    "en" -> "High-Risk Zone Warning"
+    else -> "Peringatan Zona Bahaya"
+}
+val cancelText = when (langCode) {
+    "ja" -> "キャンセル"
+    "zh" -> "取消"
+    "es" -> "Cancelar"
+    "pt" -> "Cancelar"
+    "ru" -> "Отмена"
+    "en" -> "Cancel"
+    else -> "Batal"
+}
+val proceedText = when (langCode) {
+    "ja" -> "続行"
+    "zh" -> "继续"
+    "es" -> "Continuar"
+    "pt" -> "Continuar"
+    "ru" -> "Продолжить"
+    "en" -> "Proceed"
+    else -> "Lanjutkan"
+}
 Dialog(onDismissRequest = onDismiss) {
 Surface(
 shape = RoundedCornerShape(22.dp),
@@ -376,7 +447,7 @@ modifier = Modifier.size(22.dp)
 }
 Column {
 Text(
-text = if (isEn) "High-Risk Zone Warning" else "Peringatan Zona Bahaya",
+text = titleText,
 color = colors.danger,
 fontSize = 14.5.sp,
 fontWeight = FontWeight.Bold
@@ -411,7 +482,7 @@ contentColor = colors.text
 )
 ) {
 Text(
-text = if (isEn) "Cancel" else "Batal",
+text = cancelText,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.SemiBold
 )
@@ -431,7 +502,7 @@ contentColor = Color.White
 )
 ) {
 Text(
-text = if (isEn) "Proceed" else "Lanjutkan",
+text = proceedText,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -449,8 +520,42 @@ onKeepChanges: () -> Unit,
 onRevertNow: () -> Unit
 ) {
 val colors = LocalVanguardColors.current
-val isEn = langCode != "id"
-var secondsLeft by remember { mutableIntStateOf(15) }
+val titleText = when (langCode) {
+    "ja" -> "画面設定の確認"
+    "zh" -> "确认显示设置"
+    "es" -> "Confirmar configuración de pantalla"
+    "pt" -> "Confirmar configuração da tela"
+    "ru" -> "Подтвердите настройки экрана"
+    "en" -> "Confirm Display Configuration"
+    else -> "Konfirmasi Tampilan Layar"
+}
+val timeoutText = when (langCode) {
+    "ja" -> "確認しない場合、${secondsLeft}秒後に画面設定を自動で初期状態に戻します。"
+    "zh" -> "如果未确认，${secondsLeft}秒后将自动恢复屏幕默认设置。"
+    "es" -> "Si no confirmas, la pantalla volverá al estado original en ${secondsLeft}s."
+    "pt" -> "Sem confirmação, a tela voltará ao padrão em ${secondsLeft}s."
+    "ru" -> "Без подтверждения настройки экрана будут сброшены через ${secondsLeft} с."
+    "en" -> "Screen settings will revert to the default in ${secondsLeft}s unless confirmed."
+    else -> "Jika tidak dikonfirmasi, pengaturan layar akan kembali ke default dalam ${secondsLeft} detik."
+}
+val revertText = when (langCode) {
+    "ja" -> "今すぐ戻す"
+    "zh" -> "立即还原"
+    "es" -> "Revertir ahora"
+    "pt" -> "Reverter agora"
+    "ru" -> "Сбросить сейчас"
+    "en" -> "Revert Now"
+    else -> "Kembalikan"
+}
+val keepText = when (langCode) {
+    "ja" -> "このまま使用"
+    "zh" -> "保留设置"
+    "es" -> "Conservar"
+    "pt" -> "Manter"
+    "ru" -> "Оставить"
+    "en" -> "Keep"
+    else -> "Simpan"
+}
 LaunchedEffect(Unit) {
 while (secondsLeft > 0) {
 delay(1000L)
@@ -482,7 +587,7 @@ tint = colors.accent,
 modifier = Modifier.size(34.dp)
 )
 Text(
-text = if (isEn) "Confirm Display Configuration" else "Konfirmasi Tampilan Layar",
+text = titleText,
 color = colors.text,
 fontSize = 15.sp,
 fontWeight = FontWeight.Bold,
@@ -496,11 +601,7 @@ fontWeight = FontWeight.SemiBold,
 textAlign = TextAlign.Center
 )
 Text(
-text = if (isEn) {
-"Screen will automatically revert to factory default in ${secondsLeft}s if not confirmed."
-} else {
-"Layar akan otomatis kembali ke resolusi pabrik dalam ${secondsLeft} detik jika tidak disimpan."
-},
+text = timeoutText,
 color = Color(0xFFD1D5DB),
 fontSize = 12.sp,
 textAlign = TextAlign.Center,
@@ -531,7 +632,7 @@ contentColor = colors.text
 )
 ) {
 Text(
-text = if (isEn) "Revert Now" else "Kembalikan",
+text = revertText,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.SemiBold
 )
@@ -548,7 +649,7 @@ contentColor = Color(0xFF040812)
 )
 ) {
 Text(
-text = if (isEn) "Keep" else "Simpan",
+text = keepText,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Bold
 )

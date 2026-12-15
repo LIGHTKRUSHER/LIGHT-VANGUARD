@@ -65,7 +65,26 @@ data class UiStrings(
     val favOn: String,
     val apply: String,
     val close: String,
-    val applied: String
+    val applied: String,
+    val applyFailed: String,
+    val commandUnavailable: String,
+    val presetApplied: String,
+    val presetFailed: String,
+    val shizukuRequired: String,
+    val restoreComplete: String,
+    val restorePartial: String,
+    val navGame: String,
+    val navSensi: String,
+    val navVisualUi: String,
+    val navXposed: String,
+    val navSystemNet: String,
+    val navSpecial: String,
+    val shizukuReady: String,
+    val grantAccess: String,
+    val offline: String,
+    val autoLanguage: String,
+    val motionFull: String,
+    val motionReduced: String
 )
 
 val SUPPORTED_LANGS = listOf(
@@ -84,12 +103,12 @@ fun resolveEffectiveLang(
     systemLanguage: String = Locale.getDefault().language
 ): String {
     fun normalizeLanguage(language: String): String {
-        val code = Locale.forLanguageTag(language).language.lowercase(Locale.ROOT)
+        val code = Locale.forLanguageTag(language.trim()).language.lowercase(Locale.ROOT)
         return if (code == "in") "id" else code
     }
 
     val normalizedPreference = normalizeLanguage(preference)
-    if (preference != "auto") {
+    if (!preference.trim().equals("auto", ignoreCase = true)) {
         return SUPPORTED_LANGS.firstOrNull { it.first == normalizedPreference }?.first ?: "en"
     }
 
@@ -119,7 +138,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Select the default value or use Restore in the System tab.",
         "▲ Faster response", "▲ Steady pacing",
         "Pick a manual value below and press Apply to send it straight to Shizuku.",
-        "☆ Add to favorites", "★ Saved in favorites", "Apply", "Close", "Applied: "
+        "☆ Add to favorites", "★ Saved in favorites", "Apply", "Close", "Applied: ",
+        "Could not apply the value. Check Shizuku access and the Logs tab.",
+        "No command is available for this value.",
+        "Preset applied: ",
+        "The preset could not be fully applied. Check Shizuku access and Logs.",
+        "Grant Shizuku access before applying a preset.",
+        "Restore completed.",
+        "Restore was partial. Check Shizuku access and Logs.",
+        "Game", "Sensi", "Visual UI", "Xposed", "Sys/Net", "Special",
+        "Shizuku Ready", "Grant Access", "Offline", "System default (Auto)",
+        "Full Glow 60fps", "Reduced Motion"
     )
     "ja" -> UiStrings(
         "Shizuku パフォーマンス制御", "有効プロファイル", "バッテリー温度", "RAM 使用率",
@@ -140,7 +169,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "初期値を選んで適用するか、復元タブを実行してください。",
         "▲ 応答向上", "▲ フレーム安定",
         "下の手動値を選んで適用すると Shizuku へ直接送信されます。",
-        "☆ お気に入りに追加", "★ お気に入り済み", "適用", "閉じる", "適用完了: "
+        "☆ お気に入りに追加", "★ お気に入り済み", "適用", "閉じる", "適用完了: ",
+        "値を適用できませんでした。Shizuku の権限とログを確認してください。",
+        "この値に対応するコマンドはありません。",
+        "適用したプリセット: ",
+        "プリセットを完全に適用できませんでした。Shizuku の権限とログを確認してください。",
+        "プリセットを適用するには Shizuku の権限が必要です。",
+        "復元が完了しました。",
+        "一部のみ復元されました。Shizuku の権限とログを確認してください。",
+        "ゲーム", "感度", "画面", "Xposed", "システム/ネット", "特別",
+        "Shizuku 準備完了", "アクセスを許可", "オフライン", "システム設定に従う（自動）",
+        "フル発光 60fps", "省電力"
     )
     "zh" -> UiStrings(
         "Shizuku 性能控制", "当前配置", "电池温度", "内存占用",
@@ -161,7 +200,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "选择默认值并应用，或在系统页点击恢复默认设置。",
         "▲ 响应更快", "▲ 帧率平稳",
         "在下方选择手动数值并点击应用即可直接发送到 Shizuku。",
-        "☆ 加入收藏", "★ 已收藏", "应用", "关闭", "已应用: "
+        "☆ 加入收藏", "★ 已收藏", "应用", "关闭", "已应用: ",
+        "应用失败。请检查 Shizuku 权限和日志。",
+        "此数值没有可用命令。",
+        "已应用配置: ",
+        "配置未能完全应用。请检查 Shizuku 权限和日志。",
+        "请先授予 Shizuku 权限，再应用配置。",
+        "已完成还原。",
+        "仅完成部分还原。请检查 Shizuku 权限和日志。",
+        "游戏", "灵敏度", "视觉界面", "Xposed", "系统/网络", "特殊",
+        "Shizuku 就绪", "授予权限", "离线", "跟随系统（自动）",
+        "全效光效 60fps", "省电模式"
     )
     "es" -> UiStrings(
         "Control Shizuku", "Perfil activo", "Temp. batería", "Uso de RAM",
@@ -182,7 +231,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Elige el valor inicial o usa Restaurar en Sistema.",
         "▲ Respuesta ágil", "▲ Ritmo estable",
         "Elige un valor manual abajo y pulsa Aplicar para enviarlo a Shizuku.",
-        "☆ Añadir a favoritos", "★ En favoritos", "Aplicar", "Cerrar", "Aplicado: "
+        "☆ Añadir a favoritos", "★ En favoritos", "Aplicar", "Cerrar", "Aplicado: ",
+        "No se pudo aplicar. Comprueba el permiso de Shizuku y los registros.",
+        "No hay ningún comando disponible para este valor.",
+        "Perfil aplicado: ",
+        "No se pudo aplicar el perfil por completo. Comprueba Shizuku y los registros.",
+        "Concede acceso a Shizuku antes de aplicar un perfil.",
+        "Restauración completada.",
+        "La restauración fue parcial. Comprueba Shizuku y los registros.",
+        "Juego", "Sensibilidad", "Interfaz visual", "Xposed", "Sist./Red", "Especial",
+        "Shizuku listo", "Conceder acceso", "Sin conexión", "Idioma del sistema (automático)",
+        "Brillo completo a 60 fps", "Movimiento reducido"
     )
     "pt" -> UiStrings(
         "Controle Shizuku", "Perfil ativo", "Temp. bateria", "Uso de RAM",
@@ -203,7 +262,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Escolha o valor padrão ou use Restaurar em Sistema.",
         "▲ Resposta rápida", "▲ Ritmo estável",
         "Escolha um valor manual abaixo e toque em Aplicar para enviar ao Shizuku.",
-        "☆ Adicionar aos favoritos", "★ Nos favoritos", "Aplicar", "Fechar", "Aplicado: "
+        "☆ Adicionar aos favoritos", "★ Nos favoritos", "Aplicar", "Fechar", "Aplicado: ",
+        "Não foi possível aplicar. Verifique a permissão do Shizuku e os logs.",
+        "Não há comando disponível para este valor.",
+        "Perfil aplicado: ",
+        "Não foi possível aplicar o perfil completo. Verifique Shizuku e os logs.",
+        "Conceda acesso ao Shizuku antes de aplicar um perfil.",
+        "Restauração concluída.",
+        "A restauração foi parcial. Verifique Shizuku e os logs.",
+        "Jogo", "Sensibilidade", "Interface visual", "Xposed", "Sist./Rede", "Especial",
+        "Shizuku pronto", "Conceder acesso", "Offline", "Idioma do sistema (automático)",
+        "Brilho completo a 60 fps", "Movimento reduzido"
     )
     "ru" -> UiStrings(
         "Управление Shizuku", "Активный профиль", "Темп. батареи", "Загрузка ОЗУ",
@@ -224,7 +293,17 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Выберите значение по умолчанию или нажмите Сбросить всё.",
         "▲ Быстрый отклик", "▲ Ровный FPS",
         "Выберите значение ниже и нажмите Применить для отправки в Shizuku.",
-"☆ В избранное", "★ В избранном", "Применить", "Закрыть", "Применено: "
+"☆ В избранное", "★ В избранном", "Применить", "Закрыть", "Применено: ",
+"Не удалось применить значение. Проверьте разрешение Shizuku и журнал.",
+"Для этого значения нет доступной команды.",
+"Профиль применён: ",
+"Не удалось применить профиль полностью. Проверьте доступ Shizuku и журнал.",
+"Предоставьте доступ Shizuku перед применением профиля.",
+"Восстановление завершено.",
+"Восстановление выполнено частично. Проверьте доступ Shizuku и журнал.",
+"Игра", "Чувствительность", "Визуальный интерфейс", "Xposed", "Система/сеть", "Особое",
+"Shizuku готов", "Дать доступ", "Не в сети", "Язык системы (автоматически)",
+"Полное свечение 60 кадр/с", "Экономия энергии"
 )
 else -> UiStrings(
 "Kontrol Performa Shizuku", "Profil Aktif", "Suhu Baterai", "Pemakaian RAM",
@@ -246,6 +325,16 @@ else -> UiStrings(
 "Pilih nilai default atau tekan Restore di tab System.",
 "▲ Respons cepat", "▲ Stabilitas terjaga",
 "Ubah nilai manual di bawah lalu tekan Terapkan agar langsung dikirim ke Shizuku.",
-"☆ Tambah ke favorit", "★ Tersimpan di favorit", "Terapkan", "Tutup", "Diterapkan: "
+"☆ Tambah ke favorit", "★ Tersimpan di favorit", "Terapkan", "Tutup", "Diterapkan: ",
+"Gagal menerapkan nilai. Periksa izin Shizuku dan tab Logs.",
+"Perintah tidak tersedia untuk nilai ini.",
+"Preset diterapkan: ",
+"Preset tidak berhasil diterapkan sepenuhnya. Periksa izin Shizuku dan tab Logs.",
+"Berikan izin Shizuku sebelum menerapkan preset.",
+"Pemulihan selesai.",
+"Pemulihan hanya berhasil sebagian. Periksa izin Shizuku dan tab Logs.",
+"Game", "Sensitivitas", "Tampilan Visual", "Xposed", "Sistem/Jaringan", "Khusus",
+"Shizuku Siap", "Berikan Akses", "Offline", "Ikuti Bahasa Sistem (Otomatis)",
+"Efek Penuh 60fps", "Hemat Daya"
 )
 }

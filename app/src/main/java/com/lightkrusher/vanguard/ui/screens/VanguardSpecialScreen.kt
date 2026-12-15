@@ -55,6 +55,214 @@ import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import java.util.Locale
 
+private val SPECIAL_COPY = mapOf(
+    "ja" to mapOf(
+        "detected" to "検出済み (%s%)",
+        "banner" to "VANGUARD SPECIAL • 銀行アプリ、バッテリー、ラボ",
+        "guide" to "銀行アプリを開く前に Banco モードを有効にすると、すべての画面オーバーレイを一時停止できます。予期しない再起動時は起動時保護が自動適用を中止します。",
+        "bancoSubtitle" to "銀行アプリの使用前にすべてのオーバーレイを一時停止",
+        "safe" to "安全 • オーバーレイを停止しました。銀行アプリを使用できます",
+        "bancoTitle" to "安全な Banco モードを有効化",
+        "bancoDesc" to "照準、Pill、HUD、AssistiveTouch を即時停止",
+        "batterySubtitle" to "バッテリー容量、電圧、温度の推定値",
+        "health" to "推定状態",
+        "temp" to "温度と電圧",
+        "refreshed" to "バッテリー情報を更新しました。",
+        "scan" to "バッテリー状態を再スキャン",
+        "settingsSubtitle" to "system / secure / global の隠し設定を編集",
+        "search" to "設定キーを検索（例: refresh_rate, animator）...",
+        "bootSubtitle" to "安全な起動後の復元とシェル実行",
+        "restoreTitle" to "起動時に安全に自動復元",
+        "abort" to "異常な再起動を検出すると自動中止",
+        "blocked" to "ブロック: 危険なコマンドは許可されていません。",
+        "run" to "シェルコマンドを実行",
+        "warning" to "このコマンドは Shizuku/Root 権限で実行されます。構文が正しいことを確認してください。"
+    ),
+    "zh" to mapOf(
+        "detected" to "已检测 (%s%)",
+        "banner" to "VANGUARD SPECIAL • 银行模式、电池与实验室",
+        "guide" to "打开银行应用前启用 Banco 模式，可暂时停用所有悬浮窗。若设备意外重启，启动保护会自动取消重新应用。",
+        "bancoSubtitle" to "使用银行应用前暂时关闭所有悬浮窗",
+        "safe" to "安全 • 所有悬浮窗已关闭，可使用银行应用",
+        "bancoTitle" to "启用安全 Banco 模式",
+        "bancoDesc" to "立即停止准星、胶囊、HUD 和 AssistiveTouch",
+        "batterySubtitle" to "估算电池实际容量、电压和温度",
+        "health" to "估算健康度",
+        "temp" to "温度与电压",
+        "refreshed" to "电池信息已更新。",
+        "scan" to "重新扫描电池健康度",
+        "settingsSubtitle" to "编辑 system / secure / global 隐藏参数",
+        "search" to "搜索设置项（例如 refresh_rate、animator）...",
+        "bootSubtitle" to "安全的重启后恢复与交互式命令终端",
+        "restoreTitle" to "开机时安全自动恢复",
+        "abort" to "检测到异常重启时自动取消",
+        "blocked" to "已阻止：不允许执行破坏性命令！",
+        "run" to "运行 Shell 命令",
+        "warning" to "此命令将以 Shizuku/Root 权限直接运行。请确认命令语法正确。"
+    ),
+    "es" to mapOf(
+        "detected" to "Detectado (%s%)",
+        "banner" to "VANGUARD SPECIAL • Modo bancario, batería y Labs",
+        "guide" to "Activa el modo Banco antes de abrir apps bancarias para suspender temporalmente las superposiciones. La protección de arranque cancela la reaplicación tras un reinicio inesperado.",
+        "bancoSubtitle" to "Desactiva temporalmente las superposiciones antes de usar apps bancarias",
+        "safe" to "SEGURO • Superposiciones desactivadas; listo para usar la app bancaria",
+        "bancoTitle" to "Activar modo Banco seguro",
+        "bancoDesc" to "Detiene al instante la mira, Pill, HUD y AssistiveTouch",
+        "batterySubtitle" to "Estimación de capacidad real, voltaje y temperatura",
+        "health" to "Salud estimada",
+        "temp" to "Temp. y voltaje",
+        "refreshed" to "Telemetría de batería actualizada.",
+        "scan" to "Volver a analizar la salud de la batería",
+        "settingsSubtitle" to "Edita parámetros ocultos system / secure / global",
+        "search" to "Buscar parámetro (p. ej., refresh_rate, animator)...",
+        "bootSubtitle" to "Restauración segura tras el arranque y terminal interactiva",
+        "restoreTitle" to "Restauración automática segura al iniciar",
+        "abort" to "Cancela automáticamente si detecta un reinicio anormal",
+        "blocked" to "BLOQUEADO: ¡No se permiten comandos destructivos!",
+        "run" to "Ejecutar comando Shell",
+        "warning" to "Este comando se ejecuta con tus privilegios de Shizuku/Root. Comprueba que la sintaxis sea correcta."
+    ),
+    "pt" to mapOf(
+        "detected" to "Detectado (%s%%)",
+        "banner" to "VANGUARD SPECIAL • Modo banco, bateria e Labs",
+        "guide" to "Ative o modo Banco antes de abrir apps bancários para suspender temporariamente as sobreposições. A proteção de inicialização cancela a reaplicação após uma reinicialização inesperada.",
+        "bancoSubtitle" to "Desativa temporariamente as sobreposições antes de usar apps bancários",
+        "safe" to "SEGURO • Sobreposições desativadas; pronto para o app bancário",
+        "bancoTitle" to "Ativar modo Banco seguro",
+        "bancoDesc" to "Interrompe mira, Pill, HUD e AssistiveTouch imediatamente",
+        "batterySubtitle" to "Estimativa da capacidade real, tensão e temperatura",
+        "health" to "Saúde estimada",
+        "temp" to "Temp. e tensão",
+        "refreshed" to "Telemetria da bateria atualizada.",
+        "scan" to "Verificar novamente a saúde da bateria",
+        "settingsSubtitle" to "Editar parâmetros ocultos system / secure / global",
+        "search" to "Buscar parâmetro (ex.: refresh_rate, animator)...",
+        "bootSubtitle" to "Restauração segura após inicialização e terminal interativo",
+        "restoreTitle" to "Restauração automática segura na inicialização",
+        "abort" to "Cancela automaticamente se detectar reinicialização anormal",
+        "blocked" to "BLOQUEADO: comandos destrutivos não são permitidos!",
+        "run" to "Executar comando Shell",
+        "warning" to "Este comando será executado com seus privilégios Shizuku/Root. Confirme se a sintaxe está correta."
+    ),
+    "ru" to mapOf(
+        "detected" to "Обнаружено (%s%)",
+        "banner" to "VANGUARD SPECIAL • Банковский режим, батарея и Labs",
+        "guide" to "Включите режим Banco перед запуском банковских приложений, чтобы временно отключить оверлеи. Защита загрузки отменит повторное применение после неожиданной перезагрузки.",
+        "bancoSubtitle" to "Временно отключает оверлеи перед использованием банковских приложений",
+        "safe" to "БЕЗОПАСНО • Оверлеи отключены, можно открыть банковское приложение",
+        "bancoTitle" to "Включить безопасный режим Banco",
+        "bancoDesc" to "Немедленно отключает прицел, Pill, HUD и AssistiveTouch",
+        "batterySubtitle" to "Оценка ёмкости, напряжения и температуры батареи",
+        "health" to "Оценка состояния",
+        "temp" to "Температура и напряжение",
+        "refreshed" to "Данные батареи обновлены.",
+        "scan" to "Повторно проверить состояние батареи",
+        "settingsSubtitle" to "Изменение скрытых параметров system / secure / global",
+        "search" to "Поиск параметра (например, refresh_rate, animator)...",
+        "bootSubtitle" to "Безопасное восстановление после загрузки и терминал",
+        "restoreTitle" to "Безопасное восстановление при загрузке",
+        "abort" to "Автоматически отменить при обнаружении сбоя перезагрузки",
+        "blocked" to "ЗАБЛОКИРОВАНО: опасные команды запрещены!",
+        "run" to "Выполнить команду Shell",
+        "warning" to "Команда будет выполнена с правами Shizuku/Root. Проверьте правильность синтаксиса."
+    ),
+    "en" to mapOf(
+        "detected" to "Detected (%s%)",
+        "banner" to "VANGUARD SPECIAL • Banco Mode, Battery & Labs",
+        "guide" to "Enable Banco Mode before opening banking apps to temporarily suspend overlays. Boot-Persist Guard cancels re-apply after an unexpected reboot.",
+        "bancoSubtitle" to "Temporarily disable all overlays before using banking apps",
+        "safe" to "SAFE • All overlays disabled; ready for banking",
+        "bancoTitle" to "Enable Safe Banco Mode",
+        "bancoDesc" to "Instantly stop Crosshair, Pill, HUD, and AssistiveTouch",
+        "batterySubtitle" to "Estimated battery capacity, voltage, and temperature",
+        "health" to "Est. Health",
+        "temp" to "Temp & Volt",
+        "refreshed" to "Battery telemetry refreshed.",
+        "scan" to "Re-scan Battery Health",
+        "settingsSubtitle" to "Edit hidden system / secure / global settings",
+        "search" to "Search setting (e.g. refresh_rate, animator)...",
+        "bootSubtitle" to "Safe post-boot restoration and interactive shell runner",
+        "restoreTitle" to "Safe Auto-Restore on Boot",
+        "abort" to "Auto-aborts if an abnormal reboot is detected",
+        "blocked" to "BLOCKED: Destructive commands are not allowed!",
+        "run" to "Execute Shell Command",
+        "warning" to "This command runs directly under your Shizuku/Root privileges. Make sure the syntax is valid."
+    ),
+    "id" to mapOf(
+        "detected" to "Terbaca (%s%)",
+        "banner" to "VANGUARD SPECIAL • Mode Banco, Baterai & Labs",
+        "guide" to "Aktifkan Mode Banco sebelum membuka aplikasi M-Banking agar semua overlay layar dimatikan sementara. Boot-Persist Guard otomatis membatalkan penerapan ulang jika HP restart mendadak.",
+        "bancoSubtitle" to "Matikan semua overlay sementara sebelum M-Banking",
+        "safe" to "AMAN • Semua overlay dimatikan & siap M-Banking",
+        "bancoTitle" to "Aktifkan Mode Banco Aman",
+        "bancoDesc" to "Hentikan Crosshair, Pill, HUD & AssistiveTouch seketika",
+        "batterySubtitle" to "Estimasi kapasitas aktual baterai, voltase & suhu",
+        "health" to "Kesehatan",
+        "temp" to "Suhu & Volt",
+        "refreshed" to "Telemetri baterai diperbarui.",
+        "scan" to "Pindai Ulang Kesehatan Baterai",
+        "settingsSubtitle" to "Tulis parameter tersembunyi system / secure / global",
+        "search" to "Cari parameter (misal: refresh_rate, animator)...",
+        "bootSubtitle" to "Pemulihan otomatis pasca-boot & terminal perintah langsung",
+        "restoreTitle" to "Auto-Restore Aman Saat Boot",
+        "abort" to "Otomatis batal jika terdeteksi boot tidak normal",
+        "blocked" to "DIBLOKIR: Perintah destruktif dilarang!",
+        "run" to "Jalankan Perintah Shell",
+        "warning" to "Perintah shell dijalankan langsung dengan hak akses Shizuku/Root Anda. Pastikan sintaks perintah sudah benar."
+    )
+)
+
+private val SPECIAL_EXTRA = mapOf(
+    "ja" to mapOf(
+        "bankTitle" to "Banco モード（銀行・電子ウォレットの安全）", "bankOn" to "Banco モードを有効にしました！", "bankOff" to "Banco モードを無効にしました。",
+        "batteryTitle" to "バッテリー状態とテレメトリー分析", "settingsTitle" to "Android 隠し設定エクスプローラー",
+        "write" to "書き込む", "updated" to "更新しました: %s = %s", "terminalTitle" to "起動時保護とシェルターミナル",
+        "shellLabel" to "シェルコマンド (UID 2000 / UID 0)"
+    ),
+    "zh" to mapOf(
+        "bankTitle" to "Banco 模式（银行与电子钱包安全）", "bankOn" to "Banco 模式已启用！", "bankOff" to "Banco 模式已关闭。",
+        "batteryTitle" to "电池健康与遥测分析", "settingsTitle" to "Android 隐藏设置浏览器",
+        "write" to "写入", "updated" to "已更新 %s = %s", "terminalTitle" to "启动持久保护与 Shell 终端",
+        "shellLabel" to "Shell 命令（UID 2000 / UID 0）"
+    ),
+    "es" to mapOf(
+        "bankTitle" to "Modo Banco (seguridad bancaria y de monederos)", "bankOn" to "¡Modo Banco activado!", "bankOff" to "Modo Banco desactivado.",
+        "batteryTitle" to "Analizador de salud y telemetría de batería", "settingsTitle" to "Explorador de ajustes ocultos de Android",
+        "write" to "Escribir", "updated" to "Actualizado: %s = %s", "terminalTitle" to "Protección de arranque y terminal Shell",
+        "shellLabel" to "Comando Shell (UID 2000 / UID 0)"
+    ),
+    "pt" to mapOf(
+        "bankTitle" to "Modo Banco (segurança para bancos e carteiras)", "bankOn" to "Modo Banco ativado!", "bankOff" to "Modo Banco desativado.",
+        "batteryTitle" to "Analisador de saúde e telemetria da bateria", "settingsTitle" to "Explorador de configurações ocultas do Android",
+        "write" to "Gravar", "updated" to "Atualizado: %s = %s", "terminalTitle" to "Proteção de inicialização e terminal Shell",
+        "shellLabel" to "Comando Shell (UID 2000 / UID 0)"
+    ),
+    "ru" to mapOf(
+        "bankTitle" to "Режим Banco (безопасность банков и кошельков)", "bankOn" to "Режим Banco включён!", "bankOff" to "Режим Banco выключен.",
+        "batteryTitle" to "Анализ состояния и телеметрии батареи", "settingsTitle" to "Обозреватель скрытых настроек Android",
+        "write" to "Записать", "updated" to "Обновлено: %s = %s", "terminalTitle" to "Защита загрузки и терминал Shell",
+        "shellLabel" to "Команда Shell (UID 2000 / UID 0)"
+    ),
+    "en" to mapOf(
+        "bankTitle" to "Banco Mode (Banking & E-Wallet Safety)", "bankOn" to "Banco Mode enabled!", "bankOff" to "Banco Mode disabled.",
+        "batteryTitle" to "Battery Health & Telemetry Analyzer", "settingsTitle" to "Hidden Android Settings Explorer",
+        "write" to "Write", "updated" to "Updated %s = %s", "terminalTitle" to "Boot-Persist Guard & Shell Terminal",
+        "shellLabel" to "Shell Command (UID 2000 / UID 0)"
+    ),
+    "id" to mapOf(
+        "bankTitle" to "Mode Banco (Banking & E-Wallet Safety)", "bankOn" to "Mode Banco AKTIF!", "bankOff" to "Mode Banco dimatikan.",
+        "batteryTitle" to "Battery Health & Telemetry Analyzer", "settingsTitle" to "Hidden Android Settings Explorer",
+        "write" to "Write", "updated" to "Updated %s = %s", "terminalTitle" to "Boot-Persist Guard & Shell Terminal",
+        "shellLabel" to "Shell Command (UID 2000 / UID 0)"
+    )
+)
+
+private fun specialText(langCode: String, key: String, vararg args: Any): String {
+    val template = SPECIAL_COPY[langCode]?.get(key) ?: SPECIAL_EXTRA[langCode]?.getValue(key)
+        ?: SPECIAL_COPY.getValue("id").getValue(key)
+    return args.fold(template) { result, arg -> result.replaceFirst("%s", arg.toString()) }
+}
+
 private data class HiddenSettingEntry(
     val namespace: String,
     val key: String,
@@ -90,7 +298,6 @@ fun VanguardSpecialScreen(
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
     val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
-    val isId = effLang == "id"
 
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
@@ -128,7 +335,7 @@ fun VanguardSpecialScreen(
             val health = ((estimatedFullMah.toFloat() / designGuess) * 100f).coerceIn(50f, 100f)
             batteryHealthPct = String.format(Locale.US, "~%.0f%% (%d mAh)", health, estimatedFullMah)
         } else {
-            batteryHealthPct = if (isId) "Terbaca ($level%)" else "Detected ($level%)"
+            batteryHealthPct = specialText(effLang, "detected", level)
         }
         batteryTempVolt = String.format(Locale.US, "%.1f°C • %.2fV", tempTenth / 10f, voltMv / 1000f)
     }
@@ -142,18 +349,14 @@ fun VanguardSpecialScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         TabSafetyBanner(
-            title = if (isId) "VANGUARD SPECIAL • Mode Banco, Baterai & Labs" else "VANGUARD SPECIAL • Banco Mode, Battery & Labs",
-            guideText = if (isId) {
-                "Aktifkan Mode Banco sebelum membuka aplikasi M-Banking agar semua overlay layar dimatikan sementara. Boot-Persist Guard otomatis membatalkan penerapan ulang jika HP restart mendadak."
-            } else {
-                "Enable Banco Mode before opening banking apps to temporarily suspend all screen overlays. Boot-Persist Guard auto-cancels re-apply if an unexpected reboot occurs."
-            }
+            title = specialText(effLang, "banner"),
+            guideText = specialText(effLang, "guide")
         )
 
         SpecialCard(
             icon = Icons.Rounded.Lock,
-            title = "Mode Banco (Banking & E-Wallet Safety)",
-            subtitle = if (isId) "Matikan semua overlay sementara sebelum M-Banking" else "Temporarily disable all overlays for banking apps"
+            title = specialText(effLang, "bankTitle"),
+            subtitle = specialText(effLang, "bancoSubtitle")
         ) {
             Row(
                 modifier = Modifier
@@ -183,15 +386,11 @@ fun VanguardSpecialScreen(
                             context.sendBroadcast(
                                 Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName)
                             )
-                            bancoAuditStatus = if (isId) {
-                                "AMAN • Semua overlay dimatikan & siap M-Banking"
-                            } else {
-                                "SAFE • All overlays disabled & ready for banking"
-                            }
-                            onNotify("Mode Banco AKTIF!")
+                            bancoAuditStatus = specialText(effLang, "safe")
+                            onNotify(specialText(effLang, "bankOn"))
                         } else {
                         bancoAuditStatus = ""
-onNotify("Mode Banco dimatikan.")
+onNotify(specialText(effLang, "bankOff"))
 }
 }
 .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -200,13 +399,13 @@ verticalAlignment = Alignment.CenterVertically
 ) {
 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
 Text(
-text = if (isId) "Aktifkan Mode Banco Aman" else "Enable Safe Banco Mode",
+text = specialText(effLang, "bancoTitle"),
 color = colors.text,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Bold
 )
 Text(
-text = if (isId) "Hentikan Crosshair, Pill, HUD & AssistiveTouch seketika" else "Instantly stop Crosshair, Pill, HUD & AssistiveTouch",
+text = specialText(effLang, "bancoDesc"),
 color = colors.muted,
 fontSize = 10.5.sp
 )
@@ -242,20 +441,20 @@ fontWeight = FontWeight.SemiBold
 }
 SpecialCard(
 icon = Icons.Rounded.Refresh,
-title = "Battery Health & Telemetry Analyzer",
-subtitle = if (isId) "Estimasi kapasitas aktual baterai, voltase & suhu" else "Real-time battery capacity estimate, voltage & thermal telemetry"
+title = specialText(effLang, "batteryTitle"),
+subtitle = specialText(effLang, "batterySubtitle")
 ) {
 Row(
 modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 StatBox(
-label = if (isId) "Kesehatan" else "Est. Health",
+label = specialText(effLang, "health"),
 value = batteryHealthPct,
 modifier = Modifier.weight(1f)
 )
 StatBox(
-label = if (isId) "Suhu & Volt" else "Temp & Volt",
+label = specialText(effLang, "temp"),
 value = batteryTempVolt,
 modifier = Modifier.weight(1f)
 )
@@ -263,7 +462,7 @@ modifier = Modifier.weight(1f)
 Button(
 onClick = {
 refreshBatteryTelemetry()
-onNotify(if (isId) "Telemetri baterai diperbarui." else "Battery telemetry refreshed.")
+onNotify(specialText(effLang, "refreshed"))
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(10.dp),
@@ -273,7 +472,7 @@ contentColor = colors.accent
 )
 ) {
 Text(
-text = if (isId) "Pindai Ulang Kesehatan Baterai" else "Re-Scan Battery Health",
+text = specialText(effLang, "scan"),
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -281,8 +480,8 @@ fontWeight = FontWeight.Bold
 }
 SpecialCard(
 icon = Icons.Rounded.Search,
-title = "Hidden Android Settings Explorer",
-subtitle = if (isId) "Tulis parameter tersembunyi system / secure / global" else "Edit hidden system / secure / global keys"
+title = specialText(effLang, "settingsTitle"),
+subtitle = specialText(effLang, "settingsSubtitle")
 ) {
 OutlinedTextField(
 value = settingSearch,
@@ -290,7 +489,7 @@ onValueChange = { settingSearch = it },
 singleLine = true,
 placeholder = {
 Text(
-text = if (isId) "Cari parameter (misal: refresh_rate, animator)..." else "Search key (e.g. refresh_rate, animator)...",
+text = specialText(effLang, "search"),
 fontSize = 11.sp,
 color = colors.muted
 )
@@ -363,7 +562,7 @@ onClick = {
 val v = settingValueInput.trim()
 if (v.isEmpty()) return@Button
 backend.runShellCommand("settings put ${selectedSetting.namespace} ${selectedSetting.key} $v")
-onNotify("Updated ${selectedSetting.key} = $v")
+onNotify(specialText(effLang, "updated", selectedSetting.key, v))
 },
 shape = RoundedCornerShape(10.dp),
 colors = ButtonDefaults.buttonColors(
@@ -371,14 +570,14 @@ containerColor = colors.accent,
 contentColor = Color(0xFF040812)
 )
 ) {
-Text("Write", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+Text(specialText(effLang, "write"), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
 }
 }
 }
 SpecialCard(
 icon = Icons.Rounded.Build,
-title = "Boot-Persist Guard & Shell Terminal",
-subtitle = if (isId) "Pemulihan otomatis pasca-boot & terminal perintah langsung" else "Safe post-boot restoration & interactive shell runner"
+title = specialText(effLang, "terminalTitle"),
+subtitle = specialText(effLang, "bootSubtitle")
 ) {
 Row(
 modifier = Modifier
@@ -396,13 +595,13 @@ verticalAlignment = Alignment.CenterVertically
 ) {
 Column(modifier = Modifier.weight(1f)) {
 Text(
-text = if (isId) "Auto-Restore Aman Saat Boot" else "Safe Auto-Restore on Boot",
+text = specialText(effLang, "restoreTitle"),
 color = colors.text,
 fontSize = 11.5.sp,
 fontWeight = FontWeight.SemiBold
 )
 Text(
-text = if (isId) "Otomatis batal jika terdeteksi boot tidak normal" else "Auto-aborts if abnormal reboot is detected",
+text = specialText(effLang, "abort"),
 color = colors.muted,
 fontSize = 10.sp
 )
@@ -420,7 +619,7 @@ OutlinedTextField(
 value = shellCmdInput,
 onValueChange = { shellCmdInput = it },
 singleLine = true,
-label = { Text("Shell Command (UID 2000 / UID 0)", fontSize = 10.5.sp) },
+label = { Text(specialText(effLang, "shellLabel"), fontSize = 10.5.sp) },
 shape = RoundedCornerShape(10.dp),
 colors = OutlinedTextFieldDefaults.colors(
 focusedBorderColor = colors.accent,
@@ -438,7 +637,7 @@ val cmd = shellCmdInput.trim()
 if (cmd.isEmpty()) return@Button
 val lower = cmd.lowercase()
 if (lower.contains("rm -rf") || lower.contains("mkfs") || lower.contains("reboot bootloader")) {
-onNotify(if (isId) "DIBLOKIR: Perintah destruktif dilarang!" else "BLOCKED: Destructive command rejected!")
+onNotify(specialText(effLang, "blocked"))
 return@Button
 }
 pendingShellConfirm = cmd to {
@@ -454,7 +653,7 @@ contentColor = colors.accent
 )
 ) {
 Text(
-text = if (isId) "Jalankan Perintah Shell" else "Execute Shell Command",
+text = specialText(effLang, "run"),
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -481,11 +680,7 @@ fontFamily = FontFamily.Monospace
 pendingShellConfirm?.let { (cmd, action) ->
 HighRiskConfirmDialog(
 featureName = "Shell: $cmd",
-warningDetail = if (isId) {
-"Perintah shell dijalankan langsung dengan hak akses Shizuku/Root Anda. Pastikan sintaks perintah sudah benar."
-} else {
-"This shell command runs directly under your Shizuku/Root privileges. Ensure the syntax is valid."
-},
+warningDetail = specialText(effLang, "warning"),
 langCode = effLang,
 onConfirm = action,
 onDismiss = { pendingShellConfirm = null }

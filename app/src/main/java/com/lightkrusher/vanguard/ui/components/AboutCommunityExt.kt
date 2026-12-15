@@ -51,7 +51,24 @@ fun AboutCommunityCard(langCode: String) {
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
     val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
-    val isId = effLang == "id"
+    val title = when (effLang) {
+        "ja" -> "コミュニティと開発者支援"
+        "zh" -> "社区与开发者支持"
+        "es" -> "Comunidad y apoyo al desarrollador"
+        "pt" -> "Comunidade e apoio ao desenvolvedor"
+        "ru" -> "Сообщество и поддержка разработчика"
+        "en" -> "Community & Developer Support"
+        else -> "Komunitas & Dukungan Developer"
+    }
+    val subtitle = when (effLang) {
+        "ja" -> "LIGHTKrusher の公式チャンネルをフォローして開発を支援"
+        "zh" -> "关注 LIGHTKrusher 官方频道并支持项目开发"
+        "es" -> "Sigue los canales oficiales de LIGHTKrusher y apoya el desarrollo"
+        "pt" -> "Siga os canais oficiais do LIGHTKrusher e apoie o desenvolvimento"
+        "ru" -> "Подписывайтесь на каналы LIGHTKrusher и поддерживайте разработку"
+        "en" -> "Follow official LIGHTKrusher channels & support development"
+        else -> "Ikuti kanal resmi LIGHTKrusher & dukung pengembangan"
+    }
 
     val links = remember {
         listOf(
@@ -93,13 +110,13 @@ fun AboutCommunityCard(langCode: String) {
                 }
                 Column {
                     Text(
-                        text = if (isId) "Komunitas & Dukungan Developer" else "Community & Developer Support",
+                        text = title,
                         color = colors.text,
                         fontSize = 13.5.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = if (isId) "Ikuti kanal resmi LIGHTKrusher & dukung pengembangan" else "Follow official LIGHTKrusher channels & support development",
+                        text = subtitle,
                         color = colors.muted,
                         fontSize = 11.sp
                     )

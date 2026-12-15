@@ -68,6 +68,291 @@ import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import java.util.Locale
 import kotlin.math.roundToInt
 
+private val GAME_COPY = mapOf(
+    "ja" to mapOf(
+        "overlaySettings" to "設定 > 特別なアプリアクセス > 他のアプリの上に表示で LIGHT Vanguard を許可してください。",
+        "overlayGrant" to "先に他のアプリの上に表示する権限を許可してください。",
+        "banner" to "GAME ENGINE • ガイドと安全性",
+        "guide" to "先に対象ゲームを選択すると、解像度縮小、Game Mode、DexOpt が正確に適用されます。SurfaceFlinger は画面合成を変更するため、二重確認が必要です。",
+        "target" to "対象ゲームと個別プロファイル",
+        "targetHint" to "ゲームごとに個別の設定を保存",
+        "package" to "ゲームのパッケージ名",
+        "close" to "ゲーム一覧を閉じる",
+        "choose" to "インストール済みアプリから選択",
+        "search" to "アプリ名またはパッケージを検索...",
+        "select" to "選択",
+        "intervention" to "解像度縮小とゲームモード設定",
+        "scale" to "描画解像度の倍率",
+        "gameMode" to "ゲームモード設定",
+        "apply" to "対象ゲームに適用",
+        "compile" to "ゲームのバイトコードを事前コンパイルして実行を高速化",
+        "compileButton" to "DexOpt コンパイルを実行 (%s)",
+        "surface" to "高リスク • 画面合成と入力遅延を調整",
+        "tune" to "合成処理を調整",
+        "reset" to "合成設定をリセット",
+        "overlayTitle" to "ゲーム内オーバーレイと通知ブロック",
+        "overlayHint" to "照準、FPS/温度 HUD、画面消灯、通知拒否",
+        "crosshair" to "タッチを妨げない照準を画面中央に表示",
+        "hud" to "FPS とバッテリー温度を画面に表示",
+        "black" to "ゲームを閉じずに AMOLED 画面を黒くする",
+        "headsUp" to "ゲーム中の通知バナーをブロック",
+        "warning" to "SurfaceFlinger の設定を誤ると画面のちらつきや一時停止が発生します。内容を理解したうえで続行してください。"
+    ),
+    "zh" to mapOf(
+        "overlaySettings" to "前往设置 > 特殊应用权限 > 显示在其他应用上层，并允许 LIGHT Vanguard。",
+        "overlayGrant" to "请先授予“显示在其他应用上层”权限。",
+        "banner" to "GAME ENGINE • 指南与安全",
+        "guide" to "先选择目标游戏，确保分辨率缩放、Game Mode 和 DexOpt 正确生效。SurfaceFlinger 会修改屏幕合成，因此需要二次确认。",
+        "target" to "目标游戏与独立配置",
+        "targetHint" to "为每个游戏保存独立设置",
+        "package" to "游戏包名",
+        "close" to "关闭游戏列表",
+        "choose" to "从已安装应用中选择",
+        "search" to "搜索应用名或包名...",
+        "select" to "选择",
+        "intervention" to "游戏分辨率缩放与模式设置",
+        "scale" to "渲染分辨率比例",
+        "gameMode" to "游戏模式设置",
+        "apply" to "应用到目标游戏",
+        "compile" to "预编译游戏字节码，提升执行速度",
+        "compileButton" to "运行 DexOpt 编译 (%s)",
+        "surface" to "高风险 • 调整屏幕合成与输入延迟",
+        "tune" to "调整合成器",
+        "reset" to "重置合成器",
+        "overlayTitle" to "游戏内悬浮窗与通知拦截",
+        "overlayHint" to "准星、FPS/温度 HUD、息屏和免打扰",
+        "crosshair" to "在屏幕中央显示不拦截触控的准星",
+        "hud" to "悬浮显示 FPS 和电池温度",
+        "black" to "挂机时显示纯黑屏，不关闭游戏",
+        "headsUp" to "游戏期间屏蔽悬浮通知横幅",
+        "warning" to "SurfaceFlinger 参数错误可能导致画面闪烁或暂时卡住。请确认了解风险后再继续。"
+    ),
+    "es" to mapOf(
+        "overlaySettings" to "Ve a Ajustes > Acceso especial > Mostrar sobre otras apps y permite LIGHT Vanguard.",
+        "overlayGrant" to "Concede primero el permiso para mostrar sobre otras aplicaciones.",
+        "banner" to "GAME ENGINE • Guía y seguridad",
+        "guide" to "Selecciona primero el juego para aplicar correctamente la escala, Game Mode y DexOpt. SurfaceFlinger requiere doble confirmación porque modifica la composición de pantalla.",
+        "target" to "Juego objetivo y perfil individual",
+        "targetHint" to "Guarda ajustes independientes para cada juego",
+        "package" to "Paquete del juego",
+        "close" to "Cerrar lista de juegos",
+        "choose" to "Elegir aplicación instalada",
+        "search" to "Buscar aplicación o paquete...",
+        "select" to "ELEGIR",
+        "intervention" to "Escala de resolución y modo de juego",
+        "scale" to "Escala de resolución de renderizado",
+        "gameMode" to "Perfil de modo de juego",
+        "apply" to "Aplicar al juego seleccionado",
+        "compile" to "Precompila el código del juego para acelerar su ejecución",
+        "compileButton" to "Ejecutar compilación DexOpt (%s)",
+        "surface" to "Alto riesgo • Ajustar composición y latencia táctil",
+        "tune" to "Ajustar compositor",
+        "reset" to "Restablecer compositor",
+        "overlayTitle" to "Superposiciones del juego y bloqueo de avisos",
+        "overlayHint" to "Mira, HUD de FPS/temperatura, pantalla negra y no molestar",
+        "crosshair" to "Retícula flotante centrada que permite el paso táctil",
+        "hud" to "Monitor flotante de FPS y temperatura de batería",
+        "black" to "Pantalla AMOLED negra durante la inactividad sin cerrar el juego",
+        "headsUp" to "Bloquea los avisos flotantes mientras juegas",
+        "warning" to "Un ajuste incorrecto de SurfaceFlinger puede causar parpadeos o bloqueos temporales. Continúa solo si comprendes el riesgo."
+    ),
+    "pt" to mapOf(
+        "overlaySettings" to "Acesse Configurações > Acesso especial > Sobrepor a outros apps e permita LIGHT Vanguard.",
+        "overlayGrant" to "Conceda primeiro a permissão para sobrepor outros aplicativos.",
+        "banner" to "GAME ENGINE • Guia e segurança",
+        "guide" to "Selecione o jogo antes para aplicar corretamente escala, Game Mode e DexOpt. O SurfaceFlinger exige confirmação dupla por alterar a composição da tela.",
+        "target" to "Jogo alvo e perfil individual",
+        "targetHint" to "Salve configurações separadas para cada jogo",
+        "package" to "Pacote do jogo",
+        "close" to "Fechar lista de jogos",
+        "choose" to "Escolher aplicativo instalado",
+        "search" to "Buscar aplicativo ou pacote...",
+        "select" to "SELECIONAR",
+        "intervention" to "Escala de resolução e modo de jogo",
+        "scale" to "Escala da resolução de renderização",
+        "gameMode" to "Perfil do modo de jogo",
+        "apply" to "Aplicar ao jogo selecionado",
+        "compile" to "Pré-compila o código do jogo para acelerar a execução",
+        "compileButton" to "Executar compilação DexOpt (%s)",
+        "surface" to "Alto risco • Ajustar composição e latência de entrada",
+        "tune" to "Ajustar compositor",
+        "reset" to "Redefinir compositor",
+        "overlayTitle" to "Sobreposições do jogo e bloqueio de avisos",
+        "overlayHint" to "Mira, HUD de FPS/temperatura, tela preta e não perturbe",
+        "crosshair" to "Mira flutuante central com toque pass-through",
+        "hud" to "Monitor flutuante de FPS e temperatura da bateria",
+        "black" to "Tela AMOLED preta durante inatividade sem fechar o jogo",
+        "headsUp" to "Bloqueia banners de notificação durante o jogo",
+        "warning" to "Parâmetros incorretos do SurfaceFlinger podem causar cintilação ou congelamento temporário. Continue apenas se compreender o risco."
+    ),
+    "ru" to mapOf(
+        "overlaySettings" to "Откройте Настройки > Специальный доступ > Поверх других окон и разрешите LIGHT Vanguard.",
+        "overlayGrant" to "Сначала разрешите отображение поверх других приложений.",
+        "banner" to "GAME ENGINE • Руководство и безопасность",
+        "guide" to "Сначала выберите игру для точной настройки масштаба, Game Mode и DexOpt. SurfaceFlinger меняет композицию экрана и требует двойного подтверждения.",
+        "target" to "Игра и отдельный профиль",
+        "targetHint" to "Сохраняйте отдельные настройки для каждой игры",
+        "package" to "Пакет игры",
+        "close" to "Закрыть список игр",
+        "choose" to "Выбрать установленное приложение",
+        "search" to "Поиск приложения или пакета...",
+        "select" to "ВЫБРАТЬ",
+        "intervention" to "Масштаб рендеринга и игровой режим",
+        "scale" to "Масштаб разрешения рендеринга",
+        "gameMode" to "Профиль игрового режима",
+        "apply" to "Применить к выбранной игре",
+        "compile" to "Предварительная компиляция кода игры для ускорения запуска",
+        "compileButton" to "Запустить компиляцию DexOpt (%s)",
+        "surface" to "Высокий риск • Настройка композиции и задержки ввода",
+        "tune" to "Настроить композитор",
+        "reset" to "Сбросить композитор",
+        "overlayTitle" to "Игровые оверлеи и блокировка уведомлений",
+        "overlayHint" to "Прицел, HUD FPS/температуры, чёрный экран и режим «Не беспокоить»",
+        "crosshair" to "Плавающий прицел по центру с пропуском касаний",
+        "hud" to "Плавающий монитор FPS и температуры батареи",
+        "black" to "Чёрный AMOLED-экран во время простоя без закрытия игры",
+        "headsUp" to "Блокировать всплывающие уведомления во время игры",
+        "warning" to "Неверные параметры SurfaceFlinger могут вызвать мерцание или временное зависание экрана. Продолжайте, только если понимаете риск."
+    ),
+    "en" to mapOf(
+        "overlaySettings" to "Open Settings > Special app access > Display over other apps and allow LIGHT Vanguard.",
+        "overlayGrant" to "Grant the Display over other apps permission first.",
+        "banner" to "GAME ENGINE • Guide & Safety",
+        "guide" to "Select a target game first so resolution scaling, Game Mode, and DexOpt apply correctly. SurfaceFlinger requires double confirmation because it changes display composition.",
+        "target" to "Target Game & Per-Game Profile",
+        "targetHint" to "Save separate settings for each game package",
+        "package" to "Game Package Name",
+        "close" to "Close Game List",
+        "choose" to "Pick Installed App",
+        "search" to "Search app or package...",
+        "select" to "SELECT",
+        "intervention" to "Resolution Downscale & Game Mode",
+        "scale" to "Render Resolution Scale",
+        "gameMode" to "Game Mode Profile",
+        "apply" to "Apply to Target Game",
+        "compile" to "Ahead-of-time compile game bytecode for faster execution",
+        "compileButton" to "Run DexOpt Compile (%s)",
+        "surface" to "High-Risk Zone • Tune display composition and input latency",
+        "tune" to "Tune Compositor",
+        "reset" to "Reset Compositor",
+        "overlayTitle" to "In-Game Overlays & Blocker",
+        "overlayHint" to "Crosshair, FPS/thermal HUD, AFK black screen, and DND",
+        "crosshair" to "Floating custom reticle with pass-through touch",
+        "hud" to "Floating real-time FPS and battery temperature monitor",
+        "black" to "Pure black AMOLED overlay while idle without closing the game",
+        "headsUp" to "Suppress floating notification banners during gameplay",
+        "warning" to "Incorrect SurfaceFlinger settings may cause display flicker or a temporary freeze. Continue only if you understand the risk."
+    ),
+    "id" to mapOf(
+        "overlaySettings" to "Buka Setelan > Akses khusus > Tampilkan di atas aplikasi, lalu izinkan LIGHT Vanguard.",
+        "overlayGrant" to "Izinkan Overlay ('Display over other apps') dulu.",
+        "banner" to "GAME ENGINE • Panduan & Keamanan",
+        "guide" to "Pilih paket game target terlebih dahulu agar Downscale, Game Mode, dan DexOpt bekerja presisi. SurfaceFlinger Tuner memiliki konfirmasi ganda karena memodifikasi compositor layar.",
+        "target" to "Target Game & Profil Per-Game",
+        "targetHint" to "Simpan setelan khusus untuk tiap paket game",
+        "package" to "Package Name Game",
+        "close" to "Tutup Daftar Game",
+        "choose" to "Pilih dari Aplikasi",
+        "search" to "Cari nama atau package...",
+        "select" to "PILIH",
+        "intervention" to "Downscale & Game Mode Intervention",
+        "scale" to "Rasio Render Resolusi",
+        "gameMode" to "Profil Game Intervention",
+        "apply" to "Terapkan ke Game Target",
+        "compile" to "Kompilasi kode game agar loading & frame pacing lebih mulus",
+        "compileButton" to "Jalankan Kompilasi DexOpt (%s)",
+        "surface" to "Zona Bahaya • Atur compositor & kurangi input latency",
+        "tune" to "Tune Compositor",
+        "reset" to "Reset Compositor",
+        "overlayTitle" to "In-Game Overlay & Blocker",
+        "overlayHint" to "Crosshair, FPS/Thermal HUD, Black Screen AFK, & DND",
+        "crosshair" to "Titik bidik melayang di tengah layar (anti-sentuh)",
+        "hud" to "Monitor FPS & suhu melayang di pojok layar",
+        "black" to "Layar hitam pekat saat AFK tanpa menutup game",
+        "headsUp" to "Blokir banner notifikasi melayang saat bermain",
+        "warning" to "Kesalahan pengaturan SurfaceFlinger dapat menyebabkan layar berkedip atau freeze sementara. Pastikan Anda memahami risikonya sebelum melanjutkan."
+    )
+)
+
+private val GAME_EXTRA = mapOf(
+    "ja" to mapOf(
+        "targetNotify" to "対象: %s", "applied" to "ゲーム設定を適用しました: %s (%s / %s)", "compileDone" to "DexOpt %s を実行しました。",
+        "tuned" to "SurfaceFlinger の低遅延設定を適用しました。", "surfaceReset" to "SurfaceFlinger を既定値に戻しました。",
+        "compilerTitle" to "ART コンパイラー / DexOpt 高速化", "surfaceTitle" to "SurfaceFlinger とフレーム調整",
+        "crosshairTitle" to "照準オーバーレイ", "hudTitle" to "リアルタイム FPS・RAM・温度 HUD",
+        "blackTitle" to "AMOLED 画面消灯（自動）", "headsTitle" to "通知と着信のブロック",
+        "offset" to "位置 X: %s px • Y: %s px", "gameCommand" to "ゲーム設定コマンド（Android 12 以降）",
+        "standard" to "標準", "performance" to "パフォーマンス", "battery" to "バッテリー",
+        "speedProfile" to "速度プロファイル（高速）", "speed" to "速度（推奨）", "everything" to "すべて（最大）"
+    ),
+    "zh" to mapOf(
+        "targetNotify" to "目标：%s", "applied" to "已应用游戏设置：%s（%s / %s）", "compileDone" to "已运行 DexOpt %s。",
+        "tuned" to "已应用 SurfaceFlinger 低延迟设置。", "surfaceReset" to "SurfaceFlinger 已恢复默认值。",
+        "compilerTitle" to "ART 编译器 / DexOpt 加速", "surfaceTitle" to "SurfaceFlinger 与帧节奏调节",
+        "crosshairTitle" to "准星悬浮窗", "hudTitle" to "实时 FPS、RAM 与温度 HUD",
+        "blackTitle" to "AMOLED 自动黑屏", "headsTitle" to "通知与来电拦截",
+        "offset" to "位置 X：%s px • Y：%s px", "gameCommand" to "游戏设置命令（Android 12+）",
+        "standard" to "标准", "performance" to "性能", "battery" to "电池",
+        "speedProfile" to "速度配置（快速）", "speed" to "速度（推荐）", "everything" to "全部（最高）"
+    ),
+    "es" to mapOf(
+        "targetNotify" to "Objetivo: %s", "applied" to "Ajustes aplicados al juego: %s (%s / %s)", "compileDone" to "DexOpt %s ejecutado.",
+        "tuned" to "Ajuste de baja latencia de SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado a los valores predeterminados.",
+        "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger y ritmo de fotogramas",
+        "crosshairTitle" to "Superposición de mira", "hudTitle" to "HUD de FPS, RAM y temperatura en tiempo real",
+        "blackTitle" to "Pantalla AMOLED negra automática", "headsTitle" to "Bloqueador de avisos y llamadas",
+        "offset" to "Desplazamiento X: %s px • Y: %s px", "gameCommand" to "Comandos de juego (Android 12+)",
+        "standard" to "Estándar", "performance" to "Rendimiento", "battery" to "Batería",
+        "speedProfile" to "Perfil de velocidad (rápido)", "speed" to "Velocidad (recomendado)", "everything" to "Todo (máximo)"
+    ),
+    "pt" to mapOf(
+        "targetNotify" to "Alvo: %s", "applied" to "Configurações aplicadas ao jogo: %s (%s / %s)", "compileDone" to "DexOpt %s executado.",
+        "tuned" to "Ajuste de baixa latência do SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado ao padrão.",
+        "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger e ritmo de quadros",
+        "crosshairTitle" to "Sobreposição de mira", "hudTitle" to "HUD de FPS, RAM e temperatura em tempo real",
+        "blackTitle" to "Tela AMOLED preta automática", "headsTitle" to "Bloqueador de avisos e chamadas",
+        "offset" to "Deslocamento X: %s px • Y: %s px", "gameCommand" to "Comandos de jogo (Android 12+)",
+        "standard" to "Padrão", "performance" to "Desempenho", "battery" to "Bateria",
+        "speedProfile" to "Perfil de velocidade (rápido)", "speed" to "Velocidade (recomendado)", "everything" to "Tudo (máximo)"
+    ),
+    "ru" to mapOf(
+        "targetNotify" to "Цель: %s", "applied" to "Настройки игры применены: %s (%s / %s)", "compileDone" to "DexOpt %s выполнен.",
+        "tuned" to "Применена настройка низкой задержки SurfaceFlinger.", "surfaceReset" to "SurfaceFlinger восстановлен по умолчанию.",
+        "compilerTitle" to "Компилятор ART / ускорение DexOpt", "surfaceTitle" to "SurfaceFlinger и настройка кадров",
+        "crosshairTitle" to "Оверлей прицела", "hudTitle" to "HUD FPS, RAM и температуры в реальном времени",
+        "blackTitle" to "Автоматический чёрный AMOLED-экран", "headsTitle" to "Блокировка уведомлений и вызовов",
+        "offset" to "Смещение X: %s px • Y: %s px", "gameCommand" to "Настройка игры (Android 12+)",
+        "standard" to "Стандарт", "performance" to "Производительность", "battery" to "Батарея",
+        "speedProfile" to "Профиль скорости (быстро)", "speed" to "Скорость (рекомендуется)", "everything" to "Всё (максимум)"
+    ),
+    "en" to mapOf(
+        "targetNotify" to "Target: %s", "applied" to "Game settings applied: %s (%s / %s)", "compileDone" to "DexOpt %s executed.",
+        "tuned" to "SurfaceFlinger low-latency tuning applied.", "surfaceReset" to "SurfaceFlinger restored to defaults.",
+        "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
+        "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
+        "blackTitle" to "Black Screen Auto-Farming (AMOLED)", "headsTitle" to "Heads-Up Notification & Call Blocker",
+        "offset" to "Offset X: %s px • Y: %s px", "gameCommand" to "Game command settings (Android 12+)",
+        "standard" to "Standard", "performance" to "Performance", "battery" to "Battery",
+        "speedProfile" to "Speed-Profile (Fast)", "speed" to "Speed (Recommended)", "everything" to "Everything (Max)"
+    ),
+    "id" to mapOf(
+        "targetNotify" to "Target: %s", "applied" to "Game Engine diterapkan -> %s (%s / %s)", "compileDone" to "DexOpt %s dijalankan.",
+        "tuned" to "SurfaceFlinger Low-Latency Tune aktif.", "surfaceReset" to "SurfaceFlinger dikembalikan ke default.",
+        "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
+        "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
+        "blackTitle" to "Black Screen Auto-Farming (AMOLED)", "headsTitle" to "Heads-Up Notification & Call Blocker",
+        "offset" to "Offset X: %s px • Y: %s px", "gameCommand" to "cmd game downscale & mode (Android 12+)",
+        "standard" to "Standard", "performance" to "Performance", "battery" to "Battery",
+        "speedProfile" to "Speed-Profile (Fast)", "speed" to "Speed (Recommended)", "everything" to "Everything (Max)"
+    )
+)
+
+private fun gameText(langCode: String, key: String, vararg args: Any): String {
+    val template = GAME_COPY[langCode]?.get(key) ?: GAME_EXTRA[langCode]?.getValue(key)
+        ?: GAME_COPY.getValue("id").getValue(key)
+    return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GameEngineScreen(
@@ -78,7 +363,6 @@ fun GameEngineScreen(
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
     val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
-    val isId = effLang == "id"
 
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
@@ -150,16 +434,10 @@ fun GameEngineScreen(
         try {
             context.startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            onNotify(
-                if (isId) {
-                    "Buka Setelan > Akses khusus > Tampilkan di atas aplikasi, lalu izinkan LIGHT Vanguard."
-                } else {
-                    "Open Settings > Special app access > Display over other apps and allow LIGHT Vanguard."
-                }
-            )
+            onNotify(gameText(effLang, "overlaySettings"))
             return false
         }
-        onNotify(if (isId) "Izinkan Overlay ('Display over other apps') dulu." else "Please grant Draw Over Other Apps permission first.")
+        onNotify(gameText(effLang, "overlayGrant"))
         return false
     }
 
@@ -169,21 +447,15 @@ fun GameEngineScreen(
     ) {
         // Lapisan 2 Keamanan: Banner Panduan Tab
         TabSafetyBanner(
-            title = if (isId) "GAME ENGINE • Panduan & Keamanan" else "GAME ENGINE • Guide & Safety",
-            guideText = if (isId) {
-                "Pilih paket game target terlebih dahulu agar Downscale, Game Mode, dan DexOpt bekerja presisi. " +
-                    "SurfaceFlinger Tuner memiliki konfirmasi ganda karena memodifikasi compositor layar."
-            } else {
-                "Select your target game package first so Downscale, Game Mode, and DexOpt apply accurately. " +
-                    "SurfaceFlinger Tuner requires double confirmation as it modifies the display compositor."
-            }
+            title = gameText(effLang, "banner"),
+            guideText = gameText(effLang, "guide")
         )
 
         // 1. TARGET GAME SELECTOR & PER-GAME PROFILE
         EngineSectionCard(
             icon = Icons.Rounded.PlayArrow,
-            title = if (isId) "Target Game & Profil Per-Game" else "Target Game & Per-Game Profile",
-            subtitle = if (isId) "Simpan setelan khusus untuk tiap paket game" else "Save isolated tuning per game package"
+            title = gameText(effLang, "target"),
+            subtitle = gameText(effLang, "targetHint")
         ) {
             OutlinedTextField(
                 value = targetPkg,
@@ -196,7 +468,7 @@ fun GameEngineScreen(
                 singleLine = true,
                 label = {
                     Text(
-                        text = if (isId) "Package Name Game" else "Game Package Name",
+                        text = gameText(effLang, "package"),
                         fontSize = 11.sp
                     )
                 },
@@ -227,10 +499,10 @@ fun GameEngineScreen(
                 ) {
                     Text(
                         text = if (showAppPicker) {
-                          if (isId) "Tutup Daftar Game" else "Close App List"
-} else {
-if (isId) "Pilih dari Aplikasi (${userAppsList.size})" else "Pick Installed App (${userAppsList.size})"
-},
+                            gameText(effLang, "close")
+                        } else {
+                            "${gameText(effLang, "choose")} (${userAppsList.size})"
+                        },
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -243,7 +515,7 @@ onValueChange = { appFilter = it },
 singleLine = true,
 placeholder = {
 Text(
-text = if (isId) "Cari nama atau package..." else "Search app or package...",
+text = gameText(effLang, "search"),
 fontSize = 11.5.sp,
 color = colors.muted
 )
@@ -279,7 +551,7 @@ Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     downscaleRatio = prefs.getFloat("vg_game_scale_$pkg", 1.0f)
                     gameMode = prefs.getString("vg_game_mode_$pkg", "performance") ?: "performance"
                     showAppPicker = false
-                    onNotify("Target: $label")
+                    onNotify(gameText(effLang, "targetNotify", label))
                 }
                 .padding(horizontal = 10.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -289,7 +561,7 @@ Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(text = label, color = colors.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(text = pkg, color = colors.muted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(text = if (isId) "PILIH" else "SELECT", color = colors.accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+            Text(text = gameText(effLang, "select"), color = colors.accent, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
         }
     }
     }
@@ -297,8 +569,8 @@ Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
 // 2. GAME DOWNSCALE (0.50x - 1.00x) & GAME MODE INTERVENTION
 EngineSectionCard(
 icon = Icons.Rounded.Settings,
-title = if (isId) "Downscale & Game Mode Intervention" else "Downscale & Game Mode Intervention",
-subtitle = "cmd game downscale & mode (Android 12+)"
+title = gameText(effLang, "intervention"),
+subtitle = gameText(effLang, "gameCommand")
 ) {
 val formattedScale = String.format(Locale.US, "%.2f", downscaleRatio)
 Row(
@@ -307,7 +579,7 @@ horizontalArrangement = Arrangement.SpaceBetween,
 verticalAlignment = Alignment.CenterVertically
 ) {
 Text(
-text = if (isId) "Rasio Render Resolusi" else "Render Resolution Scale",
+text = gameText(effLang, "scale"),
 color = colors.text,
 fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold
@@ -364,7 +636,7 @@ fontWeight = FontWeight.Bold
 }
 Spacer(Modifier.height(4.dp))
 Text(
-text = if (isId) "Profil Game Intervention" else "Game Mode Intervention",
+text = gameText(effLang, "gameMode"),
 color = colors.text,
 fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold
@@ -373,7 +645,11 @@ Row(
 modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
-listOf("standard" to "Standard", "performance" to "Performance", "battery" to "Battery").forEach { (modeId, label) ->
+listOf(
+    "standard" to gameText(effLang, "standard"),
+    "performance" to gameText(effLang, "performance"),
+    "battery" to gameText(effLang, "battery")
+).forEach { (modeId, label) ->
 val selected = gameMode == modeId
 Box(
 modifier = Modifier
@@ -417,7 +693,7 @@ backend.runShellCommand("cmd game mode $gameMode $pkg")
 // Read Confirmation Audit (Gaya VOID)
 backend.runShellCommand("dumpsys game | grep -A 3 $pkg")
 auditBadge = ("SENT TO SHELL • $gameMode ($scaleStr)") to true
-onNotify("Game Engine applied -> $pkg ($scaleStr / $gameMode)")
+onNotify(gameText(effLang, "applied", pkg, scaleStr, gameText(effLang, gameMode)))
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
@@ -427,7 +703,7 @@ contentColor = Color(0xFF040812)
 )
 ) {
 Text(
-text = if (isId) "Terapkan ke Game Target" else "Apply to Target Game",
+text = gameText(effLang, "apply"),
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -463,17 +739,17 @@ fontWeight = FontWeight.Bold
 // 3. ART COMPILER / DEXOPT BOOSTER
 EngineSectionCard(
 icon = Icons.Rounded.Build,
-title = "ART Compiler / DexOpt Booster",
-subtitle = if (isId) "Kompilasi kode game agar loading & frame pacing lebih mulus" else "Ahead-of-time compile game bytecode for faster execution"
+title = gameText(effLang, "compilerTitle"),
+subtitle = gameText(effLang, "compile")
 ) {
 FlowRow(
 horizontalArrangement = Arrangement.spacedBy(8.dp),
 verticalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 listOf(
-"speed-profile" to "Speed-Profile (Fast)",
-"speed" to "Speed (Recommended)",
-"everything" to "Everything (Max)"
+"speed-profile" to gameText(effLang, "speedProfile"),
+"speed" to gameText(effLang, "speed"),
+"everything" to gameText(effLang, "everything")
 ).forEach { (mode, label) ->
 val selected = dexoptMode == mode
 Box(
@@ -502,7 +778,7 @@ onClick = {
 val pkg = targetPkg.trim()
 if (pkg.isEmpty()) return@Button
 backend.runShellCommand("cmd package compile -m $dexoptMode -f $pkg")
-onNotify("DexOpt $dexoptMode dijalankan.")
+onNotify(gameText(effLang, "compileDone", dexoptMode))
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
@@ -512,7 +788,7 @@ contentColor = colors.accent
 )
 ) {
 Text(
-text = if (isId) "Jalankan Kompilasi DexOpt ($dexoptMode)" else "Compile Package ($dexoptMode)",
+text = gameText(effLang, "compileButton").replace("%s", dexoptMode),
 fontSize = 12.sp,
 fontWeight = FontWeight.Bold
 )
@@ -521,8 +797,8 @@ fontWeight = FontWeight.Bold
 // 4. SURFACEFLINGER & VSYNC FRAME PACING (WAJIB KONFIRMASI ZONA BAHAYA)
 EngineSectionCard(
 icon = Icons.Rounded.Warning,
-title = "SurfaceFlinger & Frame Pacing Tuner",
-subtitle = if (isId) "Zona Bahaya • Atur compositor & kurangi input latency" else "High-Risk Zone • Tune display compositor & input latency"
+title = gameText(effLang, "surfaceTitle"),
+subtitle = gameText(effLang, "surface")
 ) {
 Row(
 modifier = Modifier.fillMaxWidth(),
@@ -534,7 +810,7 @@ pendingHighRiskAction = "SurfaceFlinger Low-Latency Tune" to {
 backend.runShellCommand("service call SurfaceFlinger 1008 i32 1")
 backend.runShellCommand("setprop debug.sf.latch_unsignaled 1")
 backend.runShellCommand("setprop debug.egl.swapinterval 0")
-onNotify("SurfaceFlinger Low-Latency Tune aktif.")
+onNotify(gameText(effLang, "tuned"))
 }
 },
 modifier = Modifier.weight(1f),
@@ -545,7 +821,7 @@ contentColor = colors.danger
 )
 ) {
 Text(
-text = if (isId) "Tune Compositor" else "Tune Compositor",
+text = gameText(effLang, "tune"),
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -554,7 +830,7 @@ Button(
 onClick = {
 backend.runShellCommand("service call SurfaceFlinger 1008 i32 0")
 backend.runShellCommand("setprop debug.sf.latch_unsignaled 0")
-onNotify("SurfaceFlinger dikembalikan ke default.")
+onNotify(gameText(effLang, "surfaceReset"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -564,7 +840,7 @@ contentColor = colors.text
 )
 ) {
 Text(
-text = if (isId) "Reset Compositor" else "Reset Compositor",
+text = gameText(effLang, "reset"),
 fontSize = 11.5.sp,
 fontWeight = FontWeight.SemiBold
 )
@@ -574,13 +850,13 @@ fontWeight = FontWeight.SemiBold
 // 5. IN-GAME OVERLAYS & DISTRACTION BLOCKER (POIN 7 - 10)
 EngineSectionCard(
 icon = Icons.Rounded.Notifications,
-title = if (isId) "In-Game Overlay & Blocker" else "In-Game Overlays & Blocker",
-subtitle = if (isId) "Crosshair, FPS/Thermal HUD, Black Screen AFK, & DND" else "Crosshair, FPS/Thermal HUD, AFK Black Screen, & DND"
+title = gameText(effLang, "overlayTitle"),
+subtitle = gameText(effLang, "overlayHint")
 ) {
 // 7. Crosshair & Aim Assist Overlay
 ToggleFeatureRow(
-title = "Crosshair & Aim Assist Overlay",
-desc = if (isId) "Titik bidik melayang di tengah layar (anti-sentuh)" else "Floating custom reticle overlay (pass-through touch)",
+title = gameText(effLang, "crosshairTitle"),
+desc = gameText(effLang, "crosshair"),
 checked = crosshairEnabled,
 onCheckedChange = { enabled ->
 if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
@@ -621,7 +897,7 @@ horizontalArrangement = Arrangement.SpaceBetween,
 verticalAlignment = Alignment.CenterVertically
 ) {
 Text(
-text = "Offset X: $crosshairOffsetX px • Y: $crosshairOffsetY px",
+text = gameText(effLang, "offset", crosshairOffsetX, crosshairOffsetY),
 color = colors.muted,
 fontSize = 11.sp
 )
@@ -651,8 +927,8 @@ context.sendBroadcast(Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPac
 }
 // 8. Real-Time FPS, CPU & Thermal HUD
 ToggleFeatureRow(
-title = "Real-Time FPS, RAM & Thermal HUD",
-desc = if (isId) "Monitor FPS & suhu melayang di pojok layar" else "Floating real-time FPS & battery temp monitor",
+title = gameText(effLang, "hudTitle"),
+desc = gameText(effLang, "hud"),
 checked = hudEnabled,
 onCheckedChange = { enabled ->
 if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
@@ -664,8 +940,8 @@ onNotify(if (enabled) "Floating HUD ON" else "Floating HUD OFF")
 )
 // 9. Black Screen Auto-Farming (AMOLED Saver)
 ToggleFeatureRow(
-title = "Black Screen Auto-Farming (AMOLED)",
-desc = if (isId) "Layar hitam pekat 0% saat AFK tanpa menutup game" else "Pure #000000 AMOLED overlay for AFK farming",
+title = gameText(effLang, "blackTitle"),
+desc = gameText(effLang, "black"),
 checked = blackScreenEnabled,
 onCheckedChange = { enabled ->
 if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
@@ -677,8 +953,8 @@ onNotify(if (enabled) "AMOLED AFK Screen aktif (ketuk 2x layar untuk buka)" else
 )
 // 10. Heads-Up Notification & Call Blocker
 ToggleFeatureRow(
-title = "Heads-Up Notification & Call Blocker",
-desc = if (isId) "Blokir banner notifikasi melayang saat bermain" else "Suppress floating heads-up banners during gameplay",
+title = gameText(effLang, "headsTitle"),
+desc = gameText(effLang, "headsUp"),
 checked = headsUpBlocked,
 onCheckedChange = { blocked ->
 headsUpBlocked = blocked
@@ -694,11 +970,7 @@ onNotify(if (blocked) "Heads-Up Notif diblokir" else "Heads-Up Notif dipulihkan"
 pendingHighRiskAction?.let { (name, action) ->
 HighRiskConfirmDialog(
 featureName = name,
-warningDetail = if (isId) {
-"Peringatan: Kesalahan pengaturan SurfaceFlinger dapat menyebabkan layar berkedip atau freeze sementara. Pastikan Anda paham sebelum melanjutkan."
-} else {
-"Warning: Incorrect SurfaceFlinger parameters may cause display flicker or temporary freeze. Make sure you understand before proceeding."
-},
+warningDetail = gameText(effLang, "warning"),
 langCode = effLang,
 onConfirm = action,
 onDismiss = { pendingHighRiskAction = null }

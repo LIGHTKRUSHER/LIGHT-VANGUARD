@@ -57,6 +57,11 @@ fun SystemScreen(
 ) {
     val colors = LocalVanguardColors.current
     var pickerMode by remember { mutableStateOf<String?>(null) }
+    val languageOptions = remember(strings) {
+        SUPPORTED_LANGS.map { (code, label) ->
+            if (code == "auto") code to strings.autoLanguage else code to label
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         AccentPanelCard {
@@ -123,14 +128,14 @@ fun SystemScreen(
         AccentPanelCard {
             Text(strings.settingsTitle, fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = colors.text)
             Spacer(Modifier.height(8.dp))
-            val currentLangLabel = SUPPORTED_LANGS.firstOrNull { it.first == langCode }?.second ?: langCode
+            val currentLangLabel = languageOptions.firstOrNull { it.first == langCode }?.second ?: langCode
             PickerRow(strings.languageLabel, currentLangLabel) { pickerMode = "lang" }
             Spacer(Modifier.height(8.dp))
             PickerRow(strings.themeLabel, theme.label) { pickerMode = "theme" }
             Spacer(Modifier.height(8.dp))
             PickerRow(
                 strings.motionLabel,
-                if (motionMode == MotionMode.FULL) "Full Glow 60fps" else "Hemat Daya"
+                if (motionMode == MotionMode.FULL) strings.motionFull else strings.motionReduced
             ) { pickerMode = "motion" }
         }
 
@@ -175,9 +180,9 @@ fun SystemScreen(
 
     pickerMode?.let { mode ->
         val options: List<Pair<String, String>> = when (mode) {
-            "lang" -> SUPPORTED_LANGS
+            "lang" -> languageOptions
             "theme" -> GlowTheme.entries.map { it.id to it.label }
-            else -> listOf("full" to "Full Glow 60fps", "reduced" to "Hemat Daya")
+            else -> listOf("full" to strings.motionFull, "reduced" to strings.motionReduced)
         }
         val activeKey = when (mode) {
             "lang" -> langCode

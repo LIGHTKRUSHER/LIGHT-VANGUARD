@@ -229,9 +229,9 @@ fun VanguardApp(backend: VanguardBackend) {
                     }
 
                     val (dotColor, pillText) = when (telemetry.accessState) {
-"SHIZUKU_READY" -> colors.ok to "Shizuku Ready"
-"PERMISSION_REQUIRED" -> colors.warn to "Grant Access"
-else -> colors.danger to "Offline"
+"SHIZUKU_READY" -> colors.ok to strings.shizukuReady
+"PERMISSION_REQUIRED" -> colors.warn to strings.grantAccess
+else -> colors.danger to strings.offline
 }
 Surface(
 shape = RoundedCornerShape(99.dp),
@@ -312,7 +312,7 @@ val ok = backend.toggleTweak(item.id, checked)
 catalog = catalog.map {
 if (it.id == item.id) it.copy(active = if (ok) checked else it.active) else it
 }
-toastText = if (ok) "OK: ${item.id}" else "Gagal: ${item.id}"
+toastText = if (ok) "${strings.applied}${item.id}" else strings.applyFailed
 },
 onOpenLearnMore = { item, title, desc ->
 dialogTarget = Triple(item, title, desc)
@@ -328,25 +328,32 @@ installedApps = installedApps,
 onPresetJsonChange = { presetJson = it },
 onRestoreAll = {
 val count = backend.restoreAll()
-activeProfile = "Default"
-catalog = catalog.map { it.copy(active = false) }
-toastText = "Restore selesai ($count)"
+catalog = backend.getCatalog()
+if (count == catalog.size) {
+    activeProfile = "Default"
+    toastText = strings.restoreComplete
+} else {
+    toastText = strings.restorePartial
+}
 },
 onExportPreset = {
 presetJson = backend.exportPresetJson(activeProfile)
-toastText = "Preset JSON siap disalin."
+toastText = strings.exportPreset
 },
 onImportPreset = {
 val raw = presetJson.trim()
 if (raw.isEmpty()) {
-toastText = "Tempel JSON preset dulu."
+toastText = strings.importPreset
 } else {
 backend.importPresetJson(raw)
 .onSuccess { ids ->
 catalog = catalog.map { it.copy(active = it.id in ids) }
-toastText = "Import OK (${ids.size} tweak)"
+toastText = "${strings.presetApplied}${ids.size}"
 }
-.onFailure { toastText = it.message ?: "Import gagal" }
+.onFailure {
+    catalog = backend.getCatalog()
+    toastText = strings.presetFailed
+}
 }
 },
 onSelectLang = {
@@ -400,12 +407,12 @@ modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 }
 val tabs = listOf(
 0 to strings.navHome,
-1 to "Game",
-2 to "Sensi",
-3 to "Visual UI",
-4 to "Xposed",
-5 to "Sys/Net",
-6 to "Special",
+1 to strings.navGame,
+2 to strings.navSensi,
+3 to strings.navVisualUi,
+4 to strings.navXposed,
+5 to strings.navSystemNet,
+6 to strings.navSpecial,
 7 to strings.navTweaks,
 8 to strings.navSystem,
 9 to strings.navLogs,
@@ -472,12 +479,19 @@ isFav = !isFav
 prefs.edit().putBoolean("vg_fav_$normKey", isFav).apply()
 },
 onApplyManual = { value, command ->
+if (command.isNotEmpty() && backend.runShellCommand(command)) {
 prefs.edit().putString("vg_val_$normKey", value).apply()
-if (command.isNotEmpty()) backend.runShellCommand(command)
 catalog = catalog.map {
-if (it.id == item.id) it.copy(active = true) else it
+    if (it.id == item.id) it.copy(active = true) else it
 }
 toastText = "${strings.applied}$value"
+} else {
+toastText = if (command.isEmpty()) {
+    strings.commandUnavailable
+} else {
+    strings.applyFailed
+}
+}
 },
 onDismiss = { dialogTarget = null }
 )

@@ -67,7 +67,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.data.PRESET_TWEAK_IDS
 import com.lightkrusher.vanguard.i18n.UiStrings
+import com.lightkrusher.vanguard.i18n.stringsFor
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
@@ -143,6 +145,138 @@ private fun readBatteryTempC(context: Context): Float {
     }.getOrDefault(35.0f)
 }
 
+private val HOME_COPY_BY_LANG = mapOf(
+        "ja" to mapOf(
+            "gamePerformance" to "ゲームとパフォーマンス",
+            "searchResults" to "検索結果",
+            "display" to "画面",
+            "tapAuthorize" to "タップして許可",
+            "tapConnect" to "タップして Shizuku に接続",
+            "waiting" to "待機中",
+            "thermalActive" to "温度上限に接近",
+            "thermalOptimal" to "温度に余裕があります",
+            "throttling" to "性能制限中",
+            "optimal" to "最適",
+            "notAuthorized" to "Shizuku は起動していますが、LIGHT Vanguard はまだ許可されていません。",
+            "grant" to "許可",
+            "customProfile" to "個別の最適化項目を変更しました。上のプロファイルを選ぶと戻せます。",
+            "favorites" to "お気に入り",
+            "favoriteHint" to "最適化項目の詳細を開き、☆ をタップして追加します。",
+            "safetyGuide" to "各項目は自動バックアップで保護されます。緊急リセットですべて初期設定に戻せます。"
+        ),
+        "zh" to mapOf(
+            "gamePerformance" to "游戏与性能",
+            "searchResults" to "搜索结果",
+            "display" to "显示",
+            "tapAuthorize" to "点击授权",
+            "tapConnect" to "点击连接 Shizuku",
+            "waiting" to "等待中",
+            "thermalActive" to "温度较高，性能可能受限",
+            "thermalOptimal" to "温度状态良好",
+            "throttling" to "性能受限",
+            "optimal" to "最佳",
+            "notAuthorized" to "Shizuku 已运行，但 LIGHT Vanguard 尚未获得授权。",
+            "grant" to "授权",
+            "customProfile" to "你修改了单项优化设置。点击上方配置卡片即可切换回来。",
+            "favorites" to "收藏",
+            "favoriteHint" to "打开任意优化项详情，点击 ☆ 即可收藏。",
+            "safetyGuide" to "所有优化项均有自动快照备份。可随时使用紧急重置恢复默认设置。"
+        ),
+        "es" to mapOf(
+            "gamePerformance" to "Juegos y rendimiento",
+            "searchResults" to "Resultados de búsqueda",
+            "display" to "Pantalla",
+            "tapAuthorize" to "Toca para autorizar",
+            "tapConnect" to "Toca para conectar Shizuku",
+            "waiting" to "En espera",
+            "thermalActive" to "Límite térmico activo / temperatura alta",
+            "thermalOptimal" to "Temperatura dentro del margen óptimo",
+            "throttling" to "Rendimiento limitado",
+            "optimal" to "Óptimo",
+            "notAuthorized" to "Shizuku está activo, pero LIGHT Vanguard aún no tiene autorización.",
+            "grant" to "Autorizar",
+            "customProfile" to "Has modificado ajustes individuales. Toca un perfil arriba para volver a él.",
+            "favorites" to "Favoritos",
+            "favoriteHint" to "Abre el detalle de un ajuste y pulsa ☆ para guardarlo aquí.",
+            "safetyGuide" to "Los ajustes tienen una copia de seguridad automática. Usa el reinicio de emergencia para restaurar los valores predeterminados."
+        ),
+        "pt" to mapOf(
+            "gamePerformance" to "Jogos e desempenho",
+            "searchResults" to "Resultados da busca",
+            "display" to "Tela",
+            "tapAuthorize" to "Toque para autorizar",
+            "tapConnect" to "Toque para conectar ao Shizuku",
+            "waiting" to "Aguardando",
+            "thermalActive" to "Limite térmico ativo / aparelho quente",
+            "thermalOptimal" to "Temperatura dentro da faixa ideal",
+            "throttling" to "Desempenho limitado",
+            "optimal" to "Ideal",
+            "notAuthorized" to "O Shizuku está ativo, mas o LIGHT Vanguard ainda não foi autorizado.",
+            "grant" to "Autorizar",
+            "customProfile" to "Você alterou ajustes individuais. Toque em um perfil acima para voltar.",
+            "favorites" to "Favoritos",
+            "favoriteHint" to "Abra os detalhes de um ajuste e toque em ☆ para salvá-lo aqui.",
+            "safetyGuide" to "Os ajustes têm backup automático. Use a redefinição de emergência para restaurar os padrões."
+        ),
+        "ru" to mapOf(
+            "gamePerformance" to "Игры и производительность",
+            "searchResults" to "Результаты поиска",
+            "display" to "Экран",
+            "tapAuthorize" to "Нажмите, чтобы разрешить",
+            "tapConnect" to "Нажмите, чтобы подключить Shizuku",
+            "waiting" to "Ожидание",
+            "thermalActive" to "Высокая температура / ограничение производительности",
+            "thermalOptimal" to "Температурный запас в норме",
+            "throttling" to "Ограничение частоты",
+            "optimal" to "Оптимально",
+            "notAuthorized" to "Shizuku запущен, но LIGHT Vanguard ещё не получил разрешение.",
+            "grant" to "Разрешить",
+            "customProfile" to "Изменены отдельные настройки. Выберите профиль выше, чтобы вернуться.",
+            "favorites" to "Избранное",
+            "favoriteHint" to "Откройте настройки любого твика и нажмите ☆, чтобы добавить его сюда.",
+            "safetyGuide" to "Перед изменениями создаётся резервная копия. Для возврата к настройкам по умолчанию используйте аварийный сброс."
+        ),
+        "en" to mapOf(
+            "gamePerformance" to "Game & performance",
+            "searchResults" to "Quick Search Results",
+            "display" to "Display",
+            "tapAuthorize" to "Tap to authorize",
+            "tapConnect" to "Tap to connect Shizuku service",
+            "waiting" to "Waiting",
+            "thermalActive" to "Thermal limit active / warm",
+            "thermalOptimal" to "Optimal thermal headroom",
+            "throttling" to "Throttling",
+            "optimal" to "Optimal",
+            "notAuthorized" to "Shizuku is running, but LIGHT Vanguard is not authorized yet.",
+            "grant" to "Grant",
+            "customProfile" to "Custom: you modified individual tweaks. Tap a profile card above to switch back.",
+            "favorites" to "Favorites",
+            "favoriteHint" to "Open any tweak detail and tap ☆ to pin it here.",
+            "safetyGuide" to "All tweaks run with automatic snapshot backup. Use Emergency Reset All anytime to restore factory defaults."
+        ),
+        "id" to mapOf(
+            "gamePerformance" to "Game & performa",
+            "searchResults" to "Hasil Pencarian Cepat",
+            "display" to "Layar",
+            "tapAuthorize" to "Ketuk untuk izinkan",
+            "tapConnect" to "Ketuk untuk menghubungkan Shizuku",
+            "waiting" to "Menunggu",
+            "thermalActive" to "Android mulai membatasi suhu",
+            "thermalOptimal" to "Suhu aman & stabil",
+            "throttling" to "Pembatasan",
+            "optimal" to "Optimal",
+            "notAuthorized" to "Shizuku menyala, tetapi LIGHT Vanguard belum diizinkan.",
+            "grant" to "Izinkan",
+            "customProfile" to "Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali.",
+            "favorites" to "Favorit",
+            "favoriteHint" to "Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan.",
+            "safetyGuide" to "Semua tweak dilindungi cadangan otomatis. Gunakan Emergency Reset All untuk mengembalikan setelan awal."
+        )
+)
+
+private fun homeText(langCode: String, key: String): String =
+    HOME_COPY_BY_LANG[langCode]?.getValue(key) ?: HOME_COPY_BY_LANG.getValue("id").getValue(key)
+
 @Composable
 fun VanguardUniverseHome(
     langCode: String,
@@ -153,6 +287,7 @@ fun VanguardUniverseHome(
 ) {
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
+    val strings = remember(langCode) { stringsFor(langCode) }
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
@@ -176,10 +311,29 @@ fun VanguardUniverseHome(
     fun onOpenDetailTab() = onNavigateTab(7)
     fun onOpenTweakItem(item: TweakItem) = onNavigateTab(7)
     fun onSelectPreset(preset: String) {
-        val ids = backend.applyPreset(preset)
-        activeProfile = preset
-        catalog = catalog.map { it.copy(active = it.id in ids) }
-        onNotify("Preset $preset aktif")
+        val targetIds = PRESET_TWEAK_IDS[preset]
+        if (targetIds == null) {
+            onNotify(strings.presetFailed)
+            return
+        }
+        if (!isShizukuReady) {
+            onNotify(strings.shizukuRequired)
+            return
+        }
+        backend.applyPreset(preset)
+            .onSuccess { ids ->
+                catalog = catalog.map { it.copy(active = it.id in ids) }
+                if (ids == targetIds) {
+                    activeProfile = preset
+                    onNotify(strings.presetApplied + preset)
+                } else {
+                    onNotify(strings.presetFailed)
+                }
+            }
+            .onFailure {
+                catalog = backend.getCatalog()
+                onNotify(strings.presetFailed)
+            }
     }
     // Daftar tweak yang di-pin sebagai Favorit
     val favoriteItems = remember(catalog) {
@@ -248,7 +402,7 @@ fontWeight = FontWeight.ExtraBold,
 letterSpacing = 0.8.sp
 )
 Text(
-text = if (langCode != "id") "Game & performance" else "Game & performa",
+text = homeText(langCode, "gamePerformance"),
 color = colors.muted,
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Medium
@@ -369,7 +523,7 @@ modifier = Modifier.padding(12.dp),
 verticalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 Text(
-text = if (langCode != "id") "Quick Search Results" else "Hasil Pencarian Cepat",
+text = homeText(langCode, "searchResults"),
 color = colors.accent,
 fontSize = 11.5.sp,
 fontWeight = FontWeight.Bold
@@ -481,7 +635,7 @@ value = spec.gpuName,
 modifier = Modifier.weight(1f)
 )
 MiniSpecTile(
-label = if (langCode != "id") "Display" else "Layar",
+label = homeText(langCode, "display"),
 value = "${spec.refreshHz} Hz",
 modifier = Modifier.weight(1f)
 )
@@ -507,18 +661,18 @@ modifier = Modifier.weight(1f)
 val connTitle = when {
 isShizukuReady && detectedUid == 0 -> "Shizuku Root (UID 0)"
 isShizukuReady -> "Shizuku Shell (UID 2000)"
-else -> if (langCode != "id") "Tap to authorize" else "Ketuk untuk izinkan"
+else -> homeText(langCode, "tapAuthorize")
 }
 val connSub = if (isShizukuReady) {
 if (detectedUid == 0) "Kernel & Shell full privileges active"
 else "ADB Shell privileges active (Non-Root)"
 } else {
-if (langCode != "id") "Tap to connect Shizuku service" else "Ketuk untuk menghubungkan Shizuku"
+homeText(langCode, "tapConnect")
 }
 val (connBadge, connColor) = when {
 isShizukuReady && detectedUid == 0 -> "UID 0" to colors.ok
 isShizukuReady -> "UID 2000" to colors.accent
-else -> (if (langCode != "id") "Waiting" else "Menunggu") to colors.warn
+else -> homeText(langCode, "waiting") to colors.warn
 }
 TelemetryStatusRow(
 icon = Icons.Rounded.Settings,
@@ -543,11 +697,11 @@ icon = Icons.Rounded.Notifications,
 category = "Temperature",
 title = String.format(Locale.US, "%.1f °C • battery", batteryTemp),
 subtitle = if (isThrottling) {
-if (langCode != "id") "Thermal limit active / warm" else "Android mulai membatasi suhu"
+homeText(langCode, "thermalActive")
 } else {
-if (langCode != "id") "Optimal thermal headroom" else "Suhu aman & stabil"
+homeText(langCode, "thermalOptimal")
 },
-badgeText = if (isThrottling) "Throttling" else "Optimal",
+badgeText = if (isThrottling) homeText(langCode, "throttling") else homeText(langCode, "optimal"),
 badgeColor = if (isThrottling) colors.danger else colors.ok
 )
 TelemetryStatusRow(
@@ -580,11 +734,7 @@ tint = colors.warn,
 modifier = Modifier.size(18.dp)
 )
 Text(
-text = if (langCode != "id") {
-"Shizuku is running, but LIGHT Vanguard is not authorized yet."
-} else {
-"Shizuku menyala, tetapi LIGHT Vanguard belum diizinkan."
-},
+text = homeText(langCode, "notAuthorized"),
 color = Color(0xFFFDE68A),
 fontSize = 11.5.sp,
 modifier = Modifier.weight(1f)
@@ -594,7 +744,7 @@ shape = RoundedCornerShape(99.dp),
 color = colors.warn.copy(alpha = 0.22f)
 ) {
 Text(
-text = if (langCode != "id") "Grant" else "Izinkan",
+text = homeText(langCode, "grant"),
 color = colors.warn,
 fontSize = 11.sp,
 fontWeight = FontWeight.Bold,
@@ -658,11 +808,7 @@ border = BorderStroke(1.dp, colors.cardBorder),
 modifier = Modifier.fillMaxWidth()
 ) {
 Text(
-text = if (langCode != "id") {
-"Custom: you modified individual tweaks. Tap a profile card above to switch back."
-} else {
-"Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali."
-},
+text = homeText(langCode, "customProfile"),
 color = colors.muted,
 fontSize = 11.5.sp,
 lineHeight = 16.sp,
@@ -671,7 +817,7 @@ modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp)
 }
 // 6. BAGIAN FAVORIT
 Text(
-text = if (langCode != "id") "Favorites" else "Favorit",
+text = homeText(langCode, "favorites"),
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold
@@ -695,11 +841,7 @@ tint = colors.muted,
 modifier = Modifier.size(16.dp)
 )
 Text(
-text = if (langCode != "id") {
-"Open any tweak detail and tap ☆ to pin it here."
-} else {
-"Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan."
-},
+text = homeText(langCode, "favoriteHint"),
 color = colors.muted,
 fontSize = 11.5.sp
 )
@@ -812,11 +954,7 @@ modifier = Modifier.size(20.dp)
 // Tombol Darurat Anti-Bootloop + Panduan Singkat
 TabSafetyBanner(
 title = "LIGHT Vanguard v1.0 • Developed by LIGHT KRUSHER",
-guideText = if (langCode != "id") {
-"All tweaks run with automatic snapshot backup. Use Emergency Reset All anytime to restore factory defaults."
-} else {
-"Semua tweak dilindungi cadangan snapshot otomatis. Gunakan Emergency Reset All kapan saja untuk kembali ke setelan pabrik."
-}
+guideText = homeText(langCode, "safetyGuide")
 )
 }
 }

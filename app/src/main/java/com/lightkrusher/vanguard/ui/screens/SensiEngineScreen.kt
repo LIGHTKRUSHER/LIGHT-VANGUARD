@@ -101,6 +101,145 @@ private data class TouchProfileData(
     }
 }
 
+private val SENSI_COPY = mapOf(
+    "ja" to mapOf(
+        "applied" to "タッチとジャイロの調整を確認しました。",
+        "title" to "SENSI ENGINE • タッチとジャイロの調整",
+        "guide" to "この画面ではゲームのメモリに触れず、安全な OS 入力設定を調整します。下のタッチテストで応答を確認してください。",
+        "profile" to "調整プロファイルと DNA プリセット",
+        "global" to "全アプリ共通",
+        "scopeGlobal" to "全体プロファイル",
+        "scopeGame" to "ゲーム別プロファイル",
+        "dot" to "画面に触れたとき白い点を表示",
+        "save" to "調整を保存して適用",
+        "tester" to "タッチとスワイプ速度をテスト",
+        "touches" to "タッチ数",
+        "hint" to "この領域をタッチしてスワイプし、応答を確認してください。",
+        "failed" to "調整を完全に適用できませんでした。Shizuku の権限とログを確認してください。",
+        "snappyPreset" to "DNA プリセット「Snappy Flick」を適用しました。",
+        "sniperPreset" to "DNA プリセット「Micro-Aim Sniper」を適用しました。",
+        "balancedPreset" to "DNA プリセット「Balanced Pro」を適用しました。",
+        "defaults" to "調整を初期値に戻しました。"
+    ),
+    "zh" to mapOf(
+        "applied" to "触控和陀螺仪校准已验证。",
+        "title" to "SENSI ENGINE • 触控与陀螺仪校准",
+        "guide" to "此页只调整安全的系统输入参数，不会修改游戏进程内存。请在下方触控区域测试滑动速度和响应。",
+        "profile" to "校准配置与 DNA 预设",
+        "global" to "所有应用的全局模式",
+        "scopeGlobal" to "全局配置",
+        "scopeGame" to "单个游戏配置",
+        "dot" to "触摸屏幕时显示白点",
+        "save" to "保存并应用校准",
+        "tester" to "触控与滑动速度测试",
+        "touches" to "触点数",
+        "hint" to "在此区域触摸并滑动，测试响应效果。",
+        "failed" to "校准未能完全应用。请检查 Shizuku 权限和日志。",
+        "snappyPreset" to "已应用 DNA 预设“Snappy Flick”。",
+        "sniperPreset" to "已应用 DNA 预设“Micro-Aim Sniper”。",
+        "balancedPreset" to "已应用 DNA 预设“Balanced Pro”。",
+        "defaults" to "校准设置已恢复默认值。"
+    ),
+    "es" to mapOf(
+        "applied" to "Calibración táctil y del giroscopio verificada.",
+        "title" to "SENSI ENGINE • Calibración táctil y giroscopio",
+        "guide" to "Estos ajustes modifican parámetros seguros de entrada del sistema, sin tocar la memoria del juego. Prueba la respuesta en el área táctil inferior.",
+        "profile" to "Perfil de calibración y ajustes DNA",
+        "global" to "Modo global (todas las aplicaciones)",
+        "scopeGlobal" to "Perfil global",
+        "scopeGame" to "Perfil por juego",
+        "dot" to "Mostrar un punto blanco al tocar la pantalla",
+        "save" to "Guardar y aplicar calibración",
+        "tester" to "Prueba táctil y velocidad de deslizamiento",
+        "touches" to "Toques",
+        "hint" to "Toca y desliza dentro de esta área para probar la respuesta.",
+        "failed" to "La calibración no se aplicó por completo. Comprueba Shizuku y los registros.",
+        "snappyPreset" to "Se aplicó el perfil DNA «Snappy Flick».",
+        "sniperPreset" to "Se aplicó el perfil DNA «Micro-Aim Sniper».",
+        "balancedPreset" to "Se aplicó el perfil DNA «Balanced Pro».",
+        "defaults" to "La calibración volvió a los valores predeterminados."
+    ),
+    "pt" to mapOf(
+        "applied" to "Calibração de toque e giroscópio verificada.",
+        "title" to "SENSI ENGINE • Calibração de toque e giroscópio",
+        "guide" to "Estes ajustes alteram parâmetros seguros de entrada do sistema, sem modificar a memória do jogo. Teste a resposta na área de toque abaixo.",
+        "profile" to "Perfil de calibração e predefinições DNA",
+        "global" to "Modo global (todos os aplicativos)",
+        "scopeGlobal" to "Perfil global",
+        "scopeGame" to "Perfil por jogo",
+        "dot" to "Mostrar um ponto branco ao tocar na tela",
+        "save" to "Salvar e aplicar calibração",
+        "tester" to "Teste de toque e velocidade de deslize",
+        "touches" to "Toques",
+        "hint" to "Toque e deslize nesta área para testar a resposta.",
+        "failed" to "A calibração não foi totalmente aplicada. Verifique o Shizuku e os logs.",
+        "snappyPreset" to "Predefinição DNA «Snappy Flick» aplicada.",
+        "sniperPreset" to "Predefinição DNA «Micro-Aim Sniper» aplicada.",
+        "balancedPreset" to "Predefinição DNA «Balanced Pro» aplicada.",
+        "defaults" to "A calibração voltou aos valores padrão."
+    ),
+    "ru" to mapOf(
+        "applied" to "Калибровка касания и гироскопа проверена.",
+        "title" to "SENSI ENGINE • Калибровка касания и гироскопа",
+        "guide" to "Здесь меняются безопасные параметры ввода ОС без доступа к памяти игры. Проверьте отклик в тестовой области ниже.",
+        "profile" to "Профиль калибровки и пресеты DNA",
+        "global" to "Глобально (для всех приложений)",
+        "scopeGlobal" to "Общий профиль",
+        "scopeGame" to "Профиль для игры",
+        "dot" to "Показывать белую точку при касании экрана",
+        "save" to "Сохранить и применить калибровку",
+        "tester" to "Тест касания и скорости свайпа",
+        "touches" to "Касания",
+        "hint" to "Коснитесь экрана и проведите пальцем в этой области для проверки отклика.",
+        "failed" to "Калибровка применена не полностью. Проверьте доступ Shizuku и журнал.",
+        "snappyPreset" to "Применён DNA-профиль «Snappy Flick».",
+        "sniperPreset" to "Применён DNA-профиль «Micro-Aim Sniper».",
+        "balancedPreset" to "Применён DNA-профиль «Balanced Pro».",
+        "defaults" to "Калибровка сброшена к значениям по умолчанию."
+    ),
+    "en" to mapOf(
+        "applied" to "Touch & Gyro calibration was verified.",
+        "title" to "SENSI ENGINE • Touch & Gyro Calibration",
+        "guide" to "These settings adjust safe OS input thresholds without touching game-process memory. Test swipe speed and response in the touch area below.",
+        "profile" to "Calibration Profile & DNA Presets",
+        "global" to "Global Scope (All Apps)",
+        "scopeGlobal" to "Global Profile",
+        "scopeGame" to "Per-Game Profile",
+        "dot" to "Show a white dot whenever the screen is touched",
+        "save" to "Save & Apply Calibration",
+        "tester" to "Live Touch & Swipe Tester",
+        "touches" to "Touches",
+        "hint" to "Touch and swipe inside this area to test response.",
+        "failed" to "Calibration was not fully applied. Check Shizuku access and Logs.",
+        "snappyPreset" to "DNA preset applied: Snappy Flick.",
+        "sniperPreset" to "DNA preset applied: Micro-Aim Sniper.",
+        "balancedPreset" to "DNA preset applied: Balanced Pro.",
+        "defaults" to "Calibration restored to defaults."
+    ),
+    "id" to mapOf(
+        "applied" to "Kalibrasi sentuhan dan gyro berhasil diverifikasi.",
+        "title" to "SENSI ENGINE • Kalibrasi Sentuhan & Giroskop",
+        "guide" to "Pengaturan ini mengubah parameter input OS yang aman tanpa menyentuh memori proses game. Uji kecepatan swipe dan respons di area sentuh bawah.",
+        "profile" to "Profil Kalibrasi & Preset DNA",
+        "global" to "Mode Global (Semua Aplikasi)",
+        "scopeGlobal" to "Profil Global",
+        "scopeGame" to "Profil Per-Game",
+        "dot" to "Tampilkan titik putih setiap kali jari menyentuh layar",
+        "save" to "Simpan & Terapkan Kalibrasi",
+        "tester" to "Uji Sentuh & Kecepatan Swipe",
+        "touches" to "Jari Aktif",
+        "hint" to "Sentuh dan geser jari di area ini untuk menguji respons.",
+        "failed" to "Kalibrasi tidak berhasil diterapkan sepenuhnya. Periksa izin Shizuku dan tab Logs.",
+        "snappyPreset" to "Preset DNA Snappy Flick diterapkan.",
+        "sniperPreset" to "Preset DNA Micro-Aim Sniper diterapkan.",
+        "balancedPreset" to "Preset DNA Balanced Pro diterapkan.",
+        "defaults" to "Kalibrasi dikembalikan ke setelan awal."
+    )
+)
+
+private fun sensiText(langCode: String, key: String): String =
+    SENSI_COPY[langCode]?.getValue(key) ?: SENSI_COPY.getValue("id").getValue(key)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SensiEngineScreen(
@@ -111,7 +250,6 @@ fun SensiEngineScreen(
     val context = LocalContext.current
     val colors = LocalVanguardColors.current
     val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
-    val isId = effLang == "id"
 
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
@@ -153,30 +291,33 @@ fun SensiEngineScreen(
             gyroSmoothing = gyroSmoothing,
             showTouchDot = showTouchDot
         )
-        prefs.edit().putString(storageKey, data.toJson()).apply()
-
-        backend.runShellCommand("settings put system pointer_speed $pointerSpeed")
-        backend.runShellCommand("settings put secure tap_duration_threshold $tapDurationMs")
-        backend.runShellCommand("settings put secure multi_press_timeout $multiPressMs")
-        backend.runShellCommand("settings put secure long_press_timeout ${(multiPressMs + 120).coerceIn(150, 1200)}")
-        backend.runShellCommand("settings put system touch_slop $touchSlopPx")
-        backend.runShellCommand("settings put system show_touches ${if (showTouchDot) 1 else 0}")
-
-        // Gyroscope smoothing / sensor parameter (UID 0 & UID 2000 safe fallback)
         val gyroDeadzone = String.format(Locale.US, "%.2f", gyroSmoothing)
-        backend.runShellCommand("settings put system gyro_anti_shake_level $gyroDeadzone")
+        val commandsSucceeded = listOf(
+            "settings put system pointer_speed $pointerSpeed",
+            "settings put secure tap_duration_threshold $tapDurationMs",
+            "settings put secure multi_press_timeout $multiPressMs",
+            "settings put secure long_press_timeout ${(multiPressMs + 120).coerceIn(150, 1200)}",
+            "settings put system touch_slop $touchSlopPx",
+            "settings put system show_touches ${if (showTouchDot) 1 else 0}",
+            "settings put system gyro_anti_shake_level $gyroDeadzone"
+        ).map(backend::runShellCommand).all { it }
 
-        // Read Confirmation Audit
-        val readBack = runCatching {
-            backend.runShellCommand("settings get system pointer_speed")
-        }.getOrDefault("")
-        verifiedMsg = if (readBack == pointerSpeed.toString()) {
-            "VERIFIED • Pointer: $readBack | Tap: ${tapDurationMs}ms | Slop: ${touchSlopPx}px"
+        val readBack = backend.runShellCommandOutput("settings get system pointer_speed")
+        val readBackValue = readBack.getOrNull()?.trim()
+        val applied = commandsSucceeded && readBackValue == pointerSpeed.toString()
+        if (applied) prefs.edit().putString(storageKey, data.toJson()).apply()
+        verifiedMsg = if (applied) {
+            "VERIFIED • Pointer: $readBackValue | Tap: ${tapDurationMs}ms | Slop: ${touchSlopPx}px"
         } else {
-            "APPLIED • Pointer: $pointerSpeed | Tap: ${tapDurationMs}ms | Slop: ${touchSlopPx}px"
+            "FAILED • Some commands failed or the pointer setting could not be verified."
         }
 
-        onNotify(customNotify ?: (if (isId) "Kalibrasi Sentuhan & Gyro diterapkan!" else "Touch & Gyro calibration applied!"))
+        val statusMessage = if (applied) {
+            sensiText(effLang, "applied")
+        } else {
+            sensiText(effLang, "failed")
+        }
+        onNotify(if (applied) (customNotify ?: statusMessage) else statusMessage)
     }
 
     Column(
@@ -184,14 +325,8 @@ fun SensiEngineScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         TabSafetyBanner(
-            title = if (isId) "SENSI ENGINE • Kalibrasi Sentuhan & Giroskop" else "SENSI ENGINE • Touch & Gyro Calibration",
-            guideText = if (isId) {
-                "Semua pengaturan di tab ini memodifikasi parameter input OS yang aman tanpa menyentuh memori proses game. " +
-                    "Gunakan kanvas uji sentuh di bawah untuk merasakan perbedaannya secara langsung."
-            } else {
-                "All parameters here adjust safe OS input thresholds without touching game process memory. " +
-                    "Use the live touch canvas below to test swipe speed and response."
-            }
+            title = sensiText(effLang, "title"),
+            guideText = sensiText(effLang, "guide")
         )
 
         // 1. PROFILE SCOPE SWITCHER & PRESET DNA
@@ -225,14 +360,14 @@ modifier = Modifier.size(18.dp)
 }
 Column {
 Text(
-text = if (isId) "Profil Kalibrasi & Preset DNA" else "Calibration Profile & DNA Presets",
+text = sensiText(effLang, "profile"),
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold
 )
 Text(
 text = if (profileScope == "GLOBAL") {
-if (isId) "Mode Global (Semua Aplikasi)" else "Global Scope (All Apps)"
+sensiText(effLang, "global")
 } else {
 "Per-Game: $activeGamePkg"
 },
@@ -247,8 +382,8 @@ modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 listOf(
-"GLOBAL" to (if (isId) "Global Profile" else "Global Profile"),
-"PER_GAME" to (if (isId) "Per-Game Profile" else "Per-Game Profile")
+"GLOBAL" to sensiText(effLang, "scopeGlobal"),
+"PER_GAME" to sensiText(effLang, "scopeGame")
 ).forEach { (scopeId, label) ->
 val selected = profileScope == scopeId
 Box(
@@ -287,7 +422,7 @@ tapDurationMs = 25
 multiPressMs = 120
 touchSlopPx = 3
 gyroSmoothing = 0.15f
-saveAndApplyAll("Preset DNA: Snappy Flick aktif!")
+saveAndApplyAll(sensiText(effLang, "snappyPreset"))
 }
 PresetDnaChip("Micro-Aim (Sniper)") {
 pointerSpeed = 1
@@ -295,7 +430,7 @@ tapDurationMs = 45
 multiPressMs = 180
 touchSlopPx = 12
 gyroSmoothing = 0.65f
-saveAndApplyAll("Preset DNA: Micro-Aim Sniper aktif!")
+saveAndApplyAll(sensiText(effLang, "sniperPreset"))
 }
 PresetDnaChip("Balanced Pro") {
 pointerSpeed = 3
@@ -303,7 +438,7 @@ tapDurationMs = 40
 multiPressMs = 160
 touchSlopPx = 5
 gyroSmoothing = 0.35f
-saveAndApplyAll("Preset DNA: Balanced Pro aktif!")
+saveAndApplyAll(sensiText(effLang, "balancedPreset"))
 }
 PresetDnaChip("Default") {
 pointerSpeed = 0
@@ -312,7 +447,7 @@ multiPressMs = 250
 touchSlopPx = 8
 gyroSmoothing = 0.35f
 showTouchDot = false
-saveAndApplyAll("Kalibrasi dikembalikan ke Default.")
+saveAndApplyAll(sensiText(effLang, "defaults"))
 }
 }
 }
@@ -400,7 +535,7 @@ fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold
 )
 Text(
-text = if (isId) "Tampilkan titik putih setiap kali jari menyentuh layar" else "Show visual touch dot on screen contact",
+text = sensiText(effLang, "dot"),
 color = colors.muted,
 fontSize = 10.5.sp
 )
@@ -427,7 +562,7 @@ contentColor = Color(0xFF040812)
 )
 ) {
 Text(
-text = if (isId) "Simpan & Terapkan Kalibrasi" else "Save & Apply Calibration",
+text = sensiText(effLang, "save"),
 fontSize = 12.5.sp,
 fontWeight = FontWeight.Bold
 )
@@ -486,7 +621,7 @@ tint = colors.accent,
 modifier = Modifier.size(18.dp)
 )
 Text(
-text = if (isId) "Uji Sentuh & Kecepatan Swipe" else "Live Touch & Swipe Tester",
+text = sensiText(effLang, "tester"),
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold
@@ -512,7 +647,7 @@ modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 TouchStatPill(
-label = if (isId) "Jari Aktif" else "Touches",
+label = sensiText(effLang, "touches"),
 value = "${activePoints.size}",
 modifier = Modifier.weight(1f)
 )
@@ -603,7 +738,7 @@ center = pt
 }
 if (activePoints.isEmpty() && trailPoints.isEmpty()) {
 Text(
-text = if (isId) "Sentuh & geser jari di area ini untuk menguji respons" else "Touch & swipe inside this box to test response",
+text = sensiText(effLang, "hint"),
 color = colors.muted,
 fontSize = 11.sp
 )
