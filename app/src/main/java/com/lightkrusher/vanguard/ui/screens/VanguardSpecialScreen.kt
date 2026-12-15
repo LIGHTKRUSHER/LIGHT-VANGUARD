@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import com.lightkrusher.vanguard.ui.components.HighRiskConfirmDialog
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
