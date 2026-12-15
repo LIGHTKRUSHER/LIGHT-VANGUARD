@@ -73,7 +73,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "設定 > 特別なアプリアクセス > 他のアプリの上に表示で LIGHT Vanguard を許可してください。",
         "overlayGrant" to "先に他のアプリの上に表示する権限を許可してください。",
         "banner" to "GAME ENGINE • ガイドと安全性",
-        "guide" to "先に対象ゲームを選択すると、解像度縮小、Game Mode、DexOpt が正確に適用されます。SurfaceFlinger は画面合成を変更するため、二重確認が必要です。",
+        "guide" to "解像度縮小、Game Mode、DexOpt の対応状況はゲームや ROM によって異なります。失敗したコマンドは Logs で確認してください。SurfaceFlinger は画面合成を変更するため、二重確認が必要です。",
         "target" to "対象ゲームと個別プロファイル",
         "targetHint" to "ゲームごとに個別の設定を保存",
         "package" to "ゲームのパッケージ名",
@@ -102,7 +102,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "前往设置 > 特殊应用权限 > 显示在其他应用上层，并允许 LIGHT Vanguard。",
         "overlayGrant" to "请先授予“显示在其他应用上层”权限。",
         "banner" to "GAME ENGINE • 指南与安全",
-        "guide" to "先选择目标游戏，确保分辨率缩放、Game Mode 和 DexOpt 正确生效。SurfaceFlinger 会修改屏幕合成，因此需要二次确认。",
+        "guide" to "分辨率缩放、Game Mode 和 DexOpt 是否受支持取决于游戏和 ROM；失败的命令请查看 Logs。SurfaceFlinger 会修改屏幕合成，因此需要二次确认。",
         "target" to "目标游戏与独立配置",
         "targetHint" to "为每个游戏保存独立设置",
         "package" to "游戏包名",
@@ -131,7 +131,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "Ve a Ajustes > Acceso especial > Mostrar sobre otras apps y permite LIGHT Vanguard.",
         "overlayGrant" to "Concede primero el permiso para mostrar sobre otras aplicaciones.",
         "banner" to "GAME ENGINE • Guía y seguridad",
-        "guide" to "Selecciona primero el juego para aplicar correctamente la escala, Game Mode y DexOpt. SurfaceFlinger requiere doble confirmación porque modifica la composición de pantalla.",
+        "guide" to "La compatibilidad de escala, Game Mode y DexOpt depende del juego y la ROM; revisa Logs si algún comando falla. SurfaceFlinger requiere doble confirmación porque modifica la composición de pantalla.",
         "target" to "Juego objetivo y perfil individual",
         "targetHint" to "Guarda ajustes independientes para cada juego",
         "package" to "Paquete del juego",
@@ -160,7 +160,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "Acesse Configurações > Acesso especial > Sobrepor a outros apps e permita LIGHT Vanguard.",
         "overlayGrant" to "Conceda primeiro a permissão para sobrepor outros aplicativos.",
         "banner" to "GAME ENGINE • Guia e segurança",
-        "guide" to "Selecione o jogo antes para aplicar corretamente escala, Game Mode e DexOpt. O SurfaceFlinger exige confirmação dupla por alterar a composição da tela.",
+        "guide" to "O suporte a escala, Game Mode e DexOpt depende do jogo e da ROM; confira Logs se algum comando falhar. O SurfaceFlinger exige confirmação dupla por alterar a composição da tela.",
         "target" to "Jogo alvo e perfil individual",
         "targetHint" to "Salve configurações separadas para cada jogo",
         "package" to "Pacote do jogo",
@@ -189,7 +189,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "Откройте Настройки > Специальный доступ > Поверх других окон и разрешите LIGHT Vanguard.",
         "overlayGrant" to "Сначала разрешите отображение поверх других приложений.",
         "banner" to "GAME ENGINE • Руководство и безопасность",
-        "guide" to "Сначала выберите игру для точной настройки масштаба, Game Mode и DexOpt. SurfaceFlinger меняет композицию экрана и требует двойного подтверждения.",
+        "guide" to "Поддержка масштаба, Game Mode и DexOpt зависит от игры и ROM; проверяйте Logs при ошибках. SurfaceFlinger меняет композицию экрана и требует двойного подтверждения.",
         "target" to "Игра и отдельный профиль",
         "targetHint" to "Сохраняйте отдельные настройки для каждой игры",
         "package" to "Пакет игры",
@@ -218,7 +218,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "Open Settings > Special app access > Display over other apps and allow LIGHT Vanguard.",
         "overlayGrant" to "Grant the Display over other apps permission first.",
         "banner" to "GAME ENGINE • Guide & Safety",
-        "guide" to "Select a target game first so resolution scaling, Game Mode, and DexOpt apply correctly. SurfaceFlinger requires double confirmation because it changes display composition.",
+        "guide" to "Support for resolution scaling, Game Mode, and DexOpt varies by game and ROM; check Logs when a command is rejected. SurfaceFlinger requires double confirmation because it changes display composition.",
         "target" to "Target Game & Per-Game Profile",
         "targetHint" to "Save separate settings for each game package",
         "package" to "Game Package Name",
@@ -247,7 +247,7 @@ private val GAME_COPY = mapOf(
         "overlaySettings" to "Buka Setelan > Akses khusus > Tampilkan di atas aplikasi, lalu izinkan LIGHT Vanguard.",
         "overlayGrant" to "Izinkan Overlay ('Display over other apps') dulu.",
         "banner" to "GAME ENGINE • Panduan & Keamanan",
-        "guide" to "Pilih paket game target terlebih dahulu agar Downscale, Game Mode, dan DexOpt bekerja presisi. SurfaceFlinger Tuner memiliki konfirmasi ganda karena memodifikasi compositor layar.",
+        "guide" to "Dukungan Downscale, Game Mode, dan DexOpt berbeda-beda tergantung game dan ROM; periksa Logs jika perintah ditolak. SurfaceFlinger Tuner memerlukan konfirmasi ganda karena memodifikasi compositor layar.",
         "target" to "Target Game & Profil Per-Game",
         "targetHint" to "Simpan setelan khusus untuk tiap paket game",
         "package" to "Package Name Game",
@@ -276,7 +276,11 @@ private val GAME_COPY = mapOf(
 
 private val GAME_EXTRA = mapOf(
     "ja" to mapOf(
-        "targetNotify" to "対象: %s", "applied" to "ゲーム設定を適用しました: %s (%s / %s)", "compileDone" to "DexOpt %s を実行しました。",
+        "targetNotify" to "対象: %s", "applied" to "ゲーム設定を適用しました: %s (%s / %s)",
+        "scaleOnly" to "%s の解像度設定コマンドは成功しましたが、Game Mode は拒否されました。Logs を確認してください。",
+        "modeOnly" to "%s の Game Mode は適用されましたが、解像度設定に失敗しました。Logs を確認してください。",
+        "applyFailed" to "%s の解像度設定と Game Mode の両方に失敗しました。Logs を確認してください。",
+        "compileDone" to "DexOpt %s を実行しました。",
         "tuned" to "SurfaceFlinger の低遅延設定を適用しました。", "surfaceReset" to "SurfaceFlinger を既定値に戻しました。",
         "compilerTitle" to "ART コンパイラー / DexOpt 高速化", "surfaceTitle" to "SurfaceFlinger とフレーム調整",
         "crosshairTitle" to "照準オーバーレイ", "hudTitle" to "リアルタイム FPS・RAM・温度 HUD",
@@ -286,7 +290,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "速度プロファイル（高速）", "speed" to "速度（推奨）", "everything" to "すべて（最大）"
     ),
     "zh" to mapOf(
-        "targetNotify" to "目标：%s", "applied" to "已应用游戏设置：%s（%s / %s）", "compileDone" to "已运行 DexOpt %s。",
+        "targetNotify" to "目标：%s", "applied" to "已应用游戏设置：%s（%s / %s）",
+        "scaleOnly" to "%s 的分辨率设置命令已成功，但 Game Mode 被拒绝。请查看 Logs。",
+        "modeOnly" to "%s 的 Game Mode 已应用，但分辨率设置失败。请查看 Logs。",
+        "applyFailed" to "%s 的分辨率设置和 Game Mode 均失败。请查看 Logs。",
+        "compileDone" to "已运行 DexOpt %s。",
         "tuned" to "已应用 SurfaceFlinger 低延迟设置。", "surfaceReset" to "SurfaceFlinger 已恢复默认值。",
         "compilerTitle" to "ART 编译器 / DexOpt 加速", "surfaceTitle" to "SurfaceFlinger 与帧节奏调节",
         "crosshairTitle" to "准星悬浮窗", "hudTitle" to "实时 FPS、RAM 与温度 HUD",
@@ -296,7 +304,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "速度配置（快速）", "speed" to "速度（推荐）", "everything" to "全部（最高）"
     ),
     "es" to mapOf(
-        "targetNotify" to "Objetivo: %s", "applied" to "Ajustes aplicados al juego: %s (%s / %s)", "compileDone" to "DexOpt %s ejecutado.",
+        "targetNotify" to "Objetivo: %s", "applied" to "Ajustes aplicados al juego: %s (%s / %s)",
+        "scaleOnly" to "El comando de resolución de %s funcionó, pero Game Mode fue rechazado. Revisa Logs.",
+        "modeOnly" to "Game Mode se aplicó a %s, pero falló el ajuste de resolución. Revisa Logs.",
+        "applyFailed" to "Fallaron tanto el ajuste de resolución como Game Mode para %s. Revisa Logs.",
+        "compileDone" to "DexOpt %s ejecutado.",
         "tuned" to "Ajuste de baja latencia de SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado a los valores predeterminados.",
         "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger y ritmo de fotogramas",
         "crosshairTitle" to "Superposición de mira", "hudTitle" to "HUD de FPS, RAM y temperatura en tiempo real",
@@ -306,7 +318,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "Perfil de velocidad (rápido)", "speed" to "Velocidad (recomendado)", "everything" to "Todo (máximo)"
     ),
     "pt" to mapOf(
-        "targetNotify" to "Alvo: %s", "applied" to "Configurações aplicadas ao jogo: %s (%s / %s)", "compileDone" to "DexOpt %s executado.",
+        "targetNotify" to "Alvo: %s", "applied" to "Configurações aplicadas ao jogo: %s (%s / %s)",
+        "scaleOnly" to "O comando de resolução de %s funcionou, mas o Game Mode foi rejeitado. Confira Logs.",
+        "modeOnly" to "O Game Mode foi aplicado a %s, mas a configuração de resolução falhou. Confira Logs.",
+        "applyFailed" to "Falharam a configuração de resolução e o Game Mode para %s. Confira Logs.",
+        "compileDone" to "DexOpt %s executado.",
         "tuned" to "Ajuste de baixa latência do SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado ao padrão.",
         "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger e ritmo de quadros",
         "crosshairTitle" to "Sobreposição de mira", "hudTitle" to "HUD de FPS, RAM e temperatura em tempo real",
@@ -316,7 +332,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "Perfil de velocidade (rápido)", "speed" to "Velocidade (recomendado)", "everything" to "Tudo (máximo)"
     ),
     "ru" to mapOf(
-        "targetNotify" to "Цель: %s", "applied" to "Настройки игры применены: %s (%s / %s)", "compileDone" to "DexOpt %s выполнен.",
+        "targetNotify" to "Цель: %s", "applied" to "Настройки игры применены: %s (%s / %s)",
+        "scaleOnly" to "Команда настройки разрешения для %s выполнена, но Game Mode отклонён. Проверьте Logs.",
+        "modeOnly" to "Game Mode для %s применён, но настройка разрешения не удалась. Проверьте Logs.",
+        "applyFailed" to "Не удалось применить настройки разрешения и Game Mode для %s. Проверьте Logs.",
+        "compileDone" to "DexOpt %s выполнен.",
         "tuned" to "Применена настройка низкой задержки SurfaceFlinger.", "surfaceReset" to "SurfaceFlinger восстановлен по умолчанию.",
         "compilerTitle" to "Компилятор ART / ускорение DexOpt", "surfaceTitle" to "SurfaceFlinger и настройка кадров",
         "crosshairTitle" to "Оверлей прицела", "hudTitle" to "HUD FPS, RAM и температуры в реальном времени",
@@ -326,7 +346,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "Профиль скорости (быстро)", "speed" to "Скорость (рекомендуется)", "everything" to "Всё (максимум)"
     ),
     "en" to mapOf(
-        "targetNotify" to "Target: %s", "applied" to "Game settings applied: %s (%s / %s)", "compileDone" to "DexOpt %s executed.",
+        "targetNotify" to "Target: %s", "applied" to "Game settings applied: %s (%s / %s)",
+        "scaleOnly" to "The resolution command succeeded for %s, but Game Mode was rejected. Check Logs.",
+        "modeOnly" to "Game Mode was applied to %s, but the resolution command failed. Check Logs.",
+        "applyFailed" to "Both resolution and Game Mode commands failed for %s. Check Logs.",
+        "compileDone" to "DexOpt %s executed.",
         "tuned" to "SurfaceFlinger low-latency tuning applied.", "surfaceReset" to "SurfaceFlinger restored to defaults.",
         "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
         "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
@@ -336,7 +360,11 @@ private val GAME_EXTRA = mapOf(
         "speedProfile" to "Speed-Profile (Fast)", "speed" to "Speed (Recommended)", "everything" to "Everything (Max)"
     ),
     "id" to mapOf(
-        "targetNotify" to "Target: %s", "applied" to "Game Engine diterapkan -> %s (%s / %s)", "compileDone" to "DexOpt %s dijalankan.",
+        "targetNotify" to "Target: %s", "applied" to "Game Engine diterapkan -> %s (%s / %s)",
+        "scaleOnly" to "Perintah resolusi %s berhasil, tetapi Game Mode ditolak. Periksa tab Logs.",
+        "modeOnly" to "Game Mode %s berhasil diterapkan, tetapi perintah resolusi gagal. Periksa tab Logs.",
+        "applyFailed" to "Perintah resolusi dan Game Mode untuk %s sama-sama gagal. Periksa tab Logs.",
+        "compileDone" to "DexOpt %s dijalankan.",
         "tuned" to "SurfaceFlinger Low-Latency Tune aktif.", "surfaceReset" to "SurfaceFlinger dikembalikan ke default.",
         "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
         "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
@@ -688,12 +716,27 @@ val scaleCmd = if (downscaleRatio >= 0.99f) {
 } else {
 "cmd game downscale $scaleStr $pkg"
 }
-backend.runShellCommand(scaleCmd)
-backend.runShellCommand("cmd game mode $gameMode $pkg")
-// Read Confirmation Audit (Gaya VOID)
-backend.runShellCommand("dumpsys game | grep -A 3 $pkg")
-auditBadge = ("SENT TO SHELL • $gameMode ($scaleStr)") to true
-onNotify(gameText(effLang, "applied", pkg, scaleStr, gameText(effLang, gameMode)))
+val scaleApplied = backend.runShellCommand(scaleCmd)
+val modeApplied = backend.runShellCommand("cmd game mode $gameMode $pkg")
+if (scaleApplied || modeApplied) {
+    val editor = prefs.edit()
+    if (scaleApplied) editor.putFloat("vg_game_scale_$pkg", downscaleRatio)
+    if (modeApplied) editor.putString("vg_game_mode_$pkg", gameMode)
+    editor.apply()
+}
+val messageKey = when {
+    scaleApplied && modeApplied -> "applied"
+    scaleApplied -> "scaleOnly"
+    modeApplied -> "modeOnly"
+    else -> "applyFailed"
+}
+val message = if (scaleApplied && modeApplied) {
+    gameText(effLang, messageKey, pkg, scaleStr, gameText(effLang, gameMode))
+} else {
+    gameText(effLang, messageKey, pkg)
+}
+auditBadge = message to (scaleApplied && modeApplied)
+onNotify(message)
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
