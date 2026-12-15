@@ -1,9 +1,14 @@
 package com.lightkrusher.vanguard.ui.screens
 
 import android.content.Context
+import android.hardware.display.DisplayManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiInfo
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.PowerManager
-import android.net.wifi.WifiManager
+import android.view.Display
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,7 +45,6 @@ import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.R
 import com.lightkrusher.vanguard.data.GAME_SESSION_SETTINGS
 import com.lightkrusher.vanguard.data.VanguardBackend
-import com.lightkrusher.vanguard.data.restoreSavedGameLabSettings
 import com.lightkrusher.vanguard.data.restoreSettingCommand
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
@@ -49,23 +53,43 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
-private data class WifiSnapshot(
-    val rssi: Int,
-    val frequencyMhz: Int,
-    val linkSpeedMbps: Int
-)
+private sealed interface WifiStatus {
+    data object Disconnected : WifiStatus
+    data class Connected(
+        val rssi: Int?,
+        val frequencyMhz: Int?,
+        val linkSpeedMbps: Int?
+    ) : WifiStatus
+}
 
 @Suppress("DEPRECATION")
-private fun readWifiSnapshot(context: Context): WifiSnapshot? {
-    val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-        ?: return null
-    val info = wifiManager.connectionInfo ?: return null
-    if (info.networkId == -1) return null
-    return WifiSnapshot(
-        rssi = info.rssi,
-        frequencyMhz = info.frequency,
-        linkSpeedMbps = info.linkSpeed
+private fun readWifiStatus(context: Context): WifiStatus {
+    val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+    val activeNetwork = cm?.activeNetwork
+    val capabilities = activeNetwork?.let { cm.getNetworkCapabilities(it) }
+    val hasWifiTransport = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+
+    val wifiInfo: WifiInfo? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        (capabilities?.transportInfo as? WifiInfo)
+            ?: (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager)?.connectionInfo
+    } else {
+        (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager)?.connectionInfo
+    }
+
+    if (!hasWifiTransport && (wifiInfo == null || wifiInfo.networkId == -1)) {
+        return WifiStatus.Disconnected
+    }
+
+    val rssi = wifiInfo?.rssi?.takeIf { it in -126..-1 }
+    val freq = wifiInfo?.frequency?.takeIf { it > 0 }
+    val linkSpeed = wifiInfo?.linkSpeed?.takeIf { it > 0 }
+
+    return WifiStatus.Connected(
+        rssi = rssi,
+        frequencyMhz = freq,
+        linkSpeedMbps = linkSpeed
     )
 }
 
@@ -73,6 +97,19 @@ private fun readThermalStatus(context: Context): Int? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
     val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return null
     return powerManager.currentThermalStatus
+}
+
+private fun readSupportedRefreshOptions(context: Context): List<Int> {
+    val baseline = listOf(30, 60, 90, 120)
+    val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager
+    val display = displayManager?.getDisplay(Display.DEFAULT_DISPLAY)
+    val detected = display?.supportedModes
+        ?.map { it.refreshRate.roundToInt() }
+        ?.filter { it >= 30 }
+        ?.distinct()
+        .orEmpty()
+    val extras = detected.filter { it > 120 }
+    return (baseline + extras).distinct().sorted()
 }
 
 @Composable
@@ -88,110 +125,171 @@ fun GameLabScreen(
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
     val scope = rememberCoroutineScope()
-    var wifi by remember { mutableStateOf(readWifiSnapshot(context)) }
+    var wifi by remember { mutableStateOf(readWifiStatus(context)) }
     var pingRunning by remember { mutableStateOf(false) }
     var pingResult by remember { mutableStateOf<String?>(null) }
+    val refreshOptions = remember(context) { readSupportedRefreshOptions(context) }
     var targetFps by remember { mutableIntStateOf(60) }
     var refreshProfileActive by remember {
         mutableStateOf(prefs.getBoolean("vg_lab_refresh_active", false))
     }
+    var refreshBusy by remember { mutableStateOf(false) }
     var sessionSettingsActive by remember {
         mutableStateOf(prefs.getBoolean("vg_lab_session_active", false))
     }
+    var sessionBusy by remember { mutableStateOf(false) }
     var batteryTemp by remember { mutableStateOf(backend.getTelemetry().batteryTempC) }
     var thermalStatus by remember { mutableStateOf(readThermalStatus(context)) }
 
-    fun restoreSessionSettings(): Boolean {
+    fun friendlyError(err: Throwable?): String {
+        return when (err?.message) {
+            "SHIZUKU_NOT_RUNNING" -> text("shizukuNotRunning")
+            "PERMISSION_REQUIRED" -> text("shizukuPermissionRequired")
+            else -> err?.message ?: "Unknown error"
+        }
+    }
+
+    fun restoreSessionSettingsAsync() {
+        if (sessionBusy) return
         val snapshot = prefs.getString("vg_lab_session_snapshot", null)
-            ?: return false
-        val previousValues = runCatching { JSONObject(snapshot) }
-            .getOrElse {
-                onNotify(text("readSettingError").replaceFirst("%s", text("sessionSettings")).replaceFirst("%s", it.message ?: ""))
-                return false
+        val previousValues = if (snapshot != null) {
+            runCatching { JSONObject(snapshot) }.getOrElse {
+                onNotify(
+                    text("readSettingError")
+                        .replaceFirst("%s", text("sessionSettings"))
+                        .replaceFirst("%s", it.message ?: "")
+                )
+                return
             }
-        val restoreCommands = GAME_SESSION_SETTINGS.map { key ->
+        } else {
+            JSONObject()
+        }
+        val keysToRestore = previousValues.keys().asSequence().toList()
+            .takeIf { it.isNotEmpty() } ?: GAME_SESSION_SETTINGS
+        val restoreCommands = keysToRestore.map { key ->
             val value = previousValues.optString(key, "null")
             restoreSettingCommand("global", key, value)
         }
-        var restored = true
-        restoreCommands.forEach { command ->
-            if (!backend.runShellCommand(command)) restored = false
-        }
-        if (!restored) {
-            onNotify(text("sessionRestoreFailed"))
-            return false
-        }
 
-        prefs.edit()
-            .remove("vg_lab_session_snapshot")
-            .putBoolean("vg_lab_session_active", false)
-            .apply()
-        sessionSettingsActive = false
-        return true
-    }
-
-    fun startSessionSettings() {
-        if (sessionSettingsActive) return
-        val previousValues = JSONObject()
-        GAME_SESSION_SETTINGS.forEach { key ->
-            val value = backend.runShellCommandOutput("settings get global $key")
-                .getOrElse {
-                    onNotify(text("readSettingError").replaceFirst("%s", key).replaceFirst("%s", it.message ?: ""))
-                    return
-                }.trim()
-            previousValues.put(key, value)
-        }
-
-        prefs.edit()
-            .putString("vg_lab_session_snapshot", previousValues.toString())
-            .putBoolean("vg_lab_session_active", true)
-            .apply()
-        sessionSettingsActive = true
-        val applied = backend.runShellCommand(
-            GAME_SESSION_SETTINGS.joinToString(" && ") { "settings put global $it 0" }
-        )
-        if (!applied) {
-            val rollbackSucceeded = restoreSessionSettings()
-            onNotify(
-                if (rollbackSucceeded) {
-                    text("sessionPartiallyRejected")
-                } else {
-                    text("sessionRollbackIncomplete")
+        sessionBusy = true
+        scope.launch {
+            val allRestored = withContext(Dispatchers.IO) {
+                var ok = true
+                restoreCommands.forEach { command ->
+                    if (!backend.runShellCommand(command)) ok = false
                 }
-            )
-            return
+                ok
+            }
+            if (allRestored) {
+                prefs.edit()
+                    .remove("vg_lab_session_snapshot")
+                    .putBoolean("vg_lab_session_active", false)
+                    .apply()
+                sessionSettingsActive = false
+                onNotify(text("sessionRestored"))
+            } else {
+                onNotify(text("sessionRestoreFailed"))
+            }
+            sessionBusy = false
         }
-
-        onNotify(text("sessionStarted"))
     }
 
-    fun applyRefreshProfile() {
-        if (refreshProfileActive) return
-        val previousPeak = backend.runShellCommandOutput("settings get system peak_refresh_rate")
-            .getOrElse {
-                onNotify(text("readPeakError").replaceFirst("%s", it.message ?: ""))
-                return
-            }.trim()
-        val previousMin = backend.runShellCommandOutput("settings get system min_refresh_rate")
-            .getOrElse {
-                onNotify(text("readMinError").replaceFirst("%s", it.message ?: ""))
-                return
-            }.trim()
+    fun startSessionSettingsAsync() {
+        if (sessionSettingsActive || sessionBusy) return
+        sessionBusy = true
+        scope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                val appliedPrevious = JSONObject()
+                var firstAuthError: Throwable? = null
+                for (key in GAME_SESSION_SETTINGS) {
+                    val readRes = backend.runShellCommandOutput("settings get global $key")
+                    if (readRes.isFailure) {
+                        val err = readRes.exceptionOrNull()
+                        if (err?.message == "SHIZUKU_NOT_RUNNING" || err?.message == "PERMISSION_REQUIRED") {
+                            firstAuthError = err
+                            break
+                        }
+                        continue
+                    }
+                    val previousVal = readRes.getOrNull()?.trim() ?: "null"
+                    if (backend.runShellCommand("settings put global $key 0")) {
+                        appliedPrevious.put(key, previousVal)
+                    }
+                }
+                firstAuthError to appliedPrevious
+            }
+            val (authError, appliedPrevious) = outcome
+            if (authError != null) {
+                onNotify(
+                    text("readSettingError")
+                        .replaceFirst("%s", text("sessionSettings"))
+                        .replaceFirst("%s", friendlyError(authError))
+                )
+            } else if (appliedPrevious.length() == 0) {
+                onNotify(text("sessionAllRejected"))
+            } else {
+                prefs.edit()
+                    .putString("vg_lab_session_snapshot", appliedPrevious.toString())
+                    .putBoolean("vg_lab_session_active", true)
+                    .apply()
+                sessionSettingsActive = true
+                if (appliedPrevious.length() == GAME_SESSION_SETTINGS.size) {
+                    onNotify(text("sessionStarted"))
+                } else {
+                    onNotify(
+                        text("sessionPartialSuccess")
+                            .replaceFirst("%s", "${appliedPrevious.length()}/${GAME_SESSION_SETTINGS.size}")
+                    )
+                }
+            }
+            sessionBusy = false
+        }
+    }
 
-        prefs.edit()
-            .putString("vg_lab_previous_peak_refresh", previousPeak)
-            .putString("vg_lab_previous_min_refresh", previousMin)
-            .putBoolean("vg_lab_refresh_active", true)
-            .apply()
-        refreshProfileActive = true
+    fun applyRefreshProfileAsync() {
+        if (refreshProfileActive || refreshBusy) return
+        refreshBusy = true
+        scope.launch {
+            val (peakRes, minRes) = withContext(Dispatchers.IO) {
+                backend.runShellCommandOutput("settings get system peak_refresh_rate") to
+                    backend.runShellCommandOutput("settings get system min_refresh_rate")
+            }
+            if (peakRes.isFailure) {
+                onNotify(text("readPeakError").replaceFirst("%s", friendlyError(peakRes.exceptionOrNull())))
+                refreshBusy = false
+                return@launch
+            }
+            if (minRes.isFailure) {
+                onNotify(text("readMinError").replaceFirst("%s", friendlyError(minRes.exceptionOrNull())))
+                refreshBusy = false
+                return@launch
+            }
 
-        val applied = backend.runShellCommand(
-            "settings put system peak_refresh_rate $targetFps && settings put system min_refresh_rate $targetFps"
-        )
-        if (!applied) {
-            val peakRestored = backend.runShellCommand(restoreSettingCommand("system", "peak_refresh_rate", previousPeak))
-            val minRestored = backend.runShellCommand(restoreSettingCommand("system", "min_refresh_rate", previousMin))
-            if (peakRestored && minRestored) {
+            val previousPeak = peakRes.getOrNull()?.trim() ?: "null"
+            val previousMin = minRes.getOrNull()?.trim() ?: "null"
+
+            val (applied, peakRestored, minRestored) = withContext(Dispatchers.IO) {
+                val ok = backend.runShellCommand(
+                    "settings put system peak_refresh_rate $targetFps && settings put system min_refresh_rate $targetFps"
+                )
+                if (ok) {
+                    Triple(true, true, true)
+                } else {
+                    val pRestored = backend.runShellCommand(restoreSettingCommand("system", "peak_refresh_rate", previousPeak))
+                    val mRestored = backend.runShellCommand(restoreSettingCommand("system", "min_refresh_rate", previousMin))
+                    Triple(false, pRestored, mRestored)
+                }
+            }
+
+            if (applied) {
+                prefs.edit()
+                    .putString("vg_lab_previous_peak_refresh", previousPeak)
+                    .putString("vg_lab_previous_min_refresh", previousMin)
+                    .putBoolean("vg_lab_refresh_active", true)
+                    .apply()
+                refreshProfileActive = true
+                onNotify(text("refreshApplied").replaceFirst("%s", targetFps.toString()))
+            } else if (peakRestored && minRestored) {
                 prefs.edit()
                     .remove("vg_lab_previous_peak_refresh")
                     .remove("vg_lab_previous_min_refresh")
@@ -200,37 +298,51 @@ fun GameLabScreen(
                 refreshProfileActive = false
                 onNotify(text("refreshApplyFailed"))
             } else {
+                prefs.edit()
+                    .putString("vg_lab_previous_peak_refresh", previousPeak)
+                    .putString("vg_lab_previous_min_refresh", previousMin)
+                    .putBoolean("vg_lab_refresh_active", true)
+                    .apply()
+                refreshProfileActive = true
                 onNotify(text("refreshRollbackIncomplete"))
             }
-            return
+            refreshBusy = false
         }
-
-        onNotify(text("refreshApplied").replaceFirst("%s", targetFps.toString()))
     }
 
-    fun restoreRefreshProfile() {
+    fun restoreRefreshProfileAsync() {
+        if (refreshBusy) return
         val previousPeak = prefs.getString("vg_lab_previous_peak_refresh", null)
         val previousMin = prefs.getString("vg_lab_previous_min_refresh", null)
-        if (previousPeak == null || previousMin == null) {
+        if (previousPeak == null && previousMin == null) {
+            prefs.edit().putBoolean("vg_lab_refresh_active", false).apply()
+            refreshProfileActive = false
             onNotify(text("refreshNoSnapshot"))
             return
         }
 
-        val peakRestored = backend.runShellCommand(restoreSettingCommand("system", "peak_refresh_rate", previousPeak))
-        val minRestored = backend.runShellCommand(restoreSettingCommand("system", "min_refresh_rate", previousMin))
-        val restored = peakRestored && minRestored
-        if (!restored) {
-            onNotify(text("refreshRestoreFailed"))
-            return
+        refreshBusy = true
+        scope.launch {
+            val restored = withContext(Dispatchers.IO) {
+                val peakOk = previousPeak == null ||
+                    backend.runShellCommand(restoreSettingCommand("system", "peak_refresh_rate", previousPeak))
+                val minOk = previousMin == null ||
+                    backend.runShellCommand(restoreSettingCommand("system", "min_refresh_rate", previousMin))
+                peakOk && minOk
+            }
+            if (restored) {
+                prefs.edit()
+                    .remove("vg_lab_previous_peak_refresh")
+                    .remove("vg_lab_previous_min_refresh")
+                    .putBoolean("vg_lab_refresh_active", false)
+                    .apply()
+                refreshProfileActive = false
+                onNotify(text("refreshRestored"))
+            } else {
+                onNotify(text("refreshRestoreFailed"))
+            }
+            refreshBusy = false
         }
-
-        prefs.edit()
-            .remove("vg_lab_previous_peak_refresh")
-            .remove("vg_lab_previous_min_refresh")
-            .putBoolean("vg_lab_refresh_active", false)
-            .apply()
-        refreshProfileActive = false
-        onNotify(text("refreshRestored"))
     }
 
     Column(
@@ -245,26 +357,33 @@ fun GameLabScreen(
             subtitle = text("wifiSubtitle"),
             colors = colors
         ) {
-            val currentWifi = wifi
-            if (currentWifi == null) {
-                Text(
-                    text = text("wifiDisconnected"),
-                    color = colors.muted,
-                    fontSize = 11.sp
-                )
-            } else {
-                Text(
-                    text = "RSSI ${currentWifi.rssi} dBm  •  ${currentWifi.frequencyMhz} MHz  •  ${currentWifi.linkSpeedMbps} Mbps",
-                    color = colors.text,
-                    fontSize = 11.sp
-                )
+            when (val currentWifi = wifi) {
+                is WifiStatus.Disconnected -> {
+                    Text(
+                        text = text("wifiDisconnected"),
+                        color = colors.muted,
+                        fontSize = 11.sp
+                    )
+                }
+                is WifiStatus.Connected -> {
+                    val metricsText = buildList {
+                        currentWifi.rssi?.let { add("RSSI $it dBm") }
+                        currentWifi.frequencyMhz?.let { add("$it MHz") }
+                        currentWifi.linkSpeedMbps?.let { add("$it Mbps") }
+                    }.joinToString("  •  ")
+                    Text(
+                        text = metricsText.ifEmpty { text("wifiConnectedLimited") },
+                        color = if (metricsText.isEmpty()) colors.muted else colors.text,
+                        fontSize = 11.sp
+                    )
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LabButton(
                     label = text("refreshSignal"),
                     colors = colors,
                     modifier = Modifier.weight(1f),
-                    onClick = { wifi = readWifiSnapshot(context) }
+                    onClick = { wifi = readWifiStatus(context) }
                 )
                 LabButton(
                     label = if (pingRunning) {
@@ -284,7 +403,7 @@ fun GameLabScreen(
                             }
                             pingResult = result.fold(
                                 onSuccess = { it.lines().takeLast(2).joinToString(" ").ifBlank { text("pingCompleted") } },
-                                onFailure = { "${text("pingFailed")}: ${it.message}" }
+                                onFailure = { "${text("pingFailed")}: ${friendlyError(it)}" }
                             )
                             pingRunning = false
                         }
@@ -308,7 +427,7 @@ fun GameLabScreen(
             colors = colors
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(30, 60, 90, 120).forEach { fps ->
+                refreshOptions.forEach { fps ->
                     val selected = targetFps == fps
                     Text(
                         text = "$fps Hz",
@@ -320,7 +439,7 @@ fun GameLabScreen(
                             .clip(RoundedCornerShape(9.dp))
                             .background(if (selected) colors.accent.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.04f))
                             .border(1.dp, if (selected) colors.accent else colors.cardBorder, RoundedCornerShape(9.dp))
-                            .clickable(enabled = !refreshProfileActive) { targetFps = fps }
+                            .clickable(enabled = !refreshProfileActive && !refreshBusy) { targetFps = fps }
                             .padding(vertical = 8.dp),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -336,14 +455,15 @@ fun GameLabScreen(
                 fontSize = 10.5.sp
             )
             LabButton(
-                label = if (refreshProfileActive) {
-                    text("refreshRestore")
-                } else {
-                    text("refreshApply").replaceFirst("%s", targetFps.toString())
+                label = when {
+                    refreshBusy -> text("working")
+                    refreshProfileActive -> text("refreshRestore")
+                    else -> text("refreshApply").replaceFirst("%s", targetFps.toString())
                 },
                 colors = colors,
+                enabled = !refreshBusy,
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { if (refreshProfileActive) restoreRefreshProfile() else applyRefreshProfile() }
+                onClick = { if (refreshProfileActive) restoreRefreshProfileAsync() else applyRefreshProfileAsync() }
             )
         }
 
@@ -363,20 +483,19 @@ fun GameLabScreen(
                 fontSize = 10.5.sp
             )
             LabButton(
-                label = if (sessionSettingsActive) {
-                    text("sessionRestore")
-                } else {
-                    text("sessionStart")
+                label = when {
+                    sessionBusy -> text("working")
+                    sessionSettingsActive -> text("sessionRestore")
+                    else -> text("sessionStart")
                 },
                 colors = colors,
+                enabled = !sessionBusy,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     if (sessionSettingsActive) {
-                        if (restoreSessionSettings()) {
-                            onNotify(text("sessionRestored"))
-                        }
+                        restoreSessionSettingsAsync()
                     } else {
-                        startSessionSettings()
+                        startSessionSettingsAsync()
                     }
                 }
             )

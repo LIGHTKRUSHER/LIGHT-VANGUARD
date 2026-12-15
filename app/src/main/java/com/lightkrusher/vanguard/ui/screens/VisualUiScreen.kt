@@ -257,6 +257,72 @@ private val VISUAL_COPY = mapOf(
         "statusUpdated" to "Status bar icons updated.",
         "position" to "Vertical Position (Y): %sdp"
     ),
+    "fil" to mapOf(
+        "overlaySettings" to "Buksan ang Settings > Special app access > Display over other apps at payagan ang LIGHT Vanguard.",
+        "overlayGrant" to "Ibigay muna ang pahintulot na Display over other apps.",
+        "banner" to "iOS & VISUAL UI • Pag-customize ng Interface",
+        "guide" to "Gumagana bilang mga overlay ang Dynamic Pill, iOS Control Center, AssistiveTouch, at Edge Lighting nang hindi binabago ang SystemUI.",
+        "pillSubtitle" to "Interactive na kapsula sa camera para sa media, charging, at timer",
+        "pillTitle" to "I-enable ang Dynamic Pill",
+        "pillDesc" to "I-tap ang kapsula upang kontrolin ang media at makita ang charging",
+        "pillWidth" to "Lapad ng Kapsula",
+        "visualTitle" to "iOS Control Center, AssistiveTouch at StandBy",
+        "visualSubtitle" to "Translucent quick panel, floating ball, desk clock, at ilaw sa gilid",
+        "controlDesc" to "Lumulutang na kontrol para sa Wi-Fi, flashlight, liwanag, at volume",
+        "assistDesc" to "Lumulutang na shortcut para sa screenshot, lock screen, home, at back",
+        "standbyDesc" to "Full-screen AMOLED desk clock na may battery indicator habang nagcha-charge",
+        "edgeDesc" to "Animated na neon glow sa paligid ng gilid ng screen",
+        "monetSubtitle" to "Maglapat ng Material You accent palette at pitch-black mode",
+        "pitchDesc" to "Ipilit ang system night mode at i-disable ang mabigat na window blur",
+        "statusTitle" to "Status Bar at Immersive Fullscreen",
+        "hideBattery" to "Itago ang Baterya",
+        "hideWifi" to "Itago ang Wi-Fi",
+        "hideAlarm" to "Itago ang Alarm",
+        "rootReady" to "May Root access • Handa ang ligtas na font injection",
+        "rootLocked" to "Naka-lock: Kailangan ng Root access (UID 0)",
+        "fontReady" to "Handa na ang Root font path. Ilagay ang mga .ttf file sa /sdcard/Vanguard/fonts/",
+        "applyFont" to "Ilapat ang Font/Emoji",
+        "restoreFont" to "Ibalik sa Default",
+        "fontRestored" to "Naibalik ang default na font.",
+        "fontWarning" to "Gumamit lamang ng mga valid na .ttf file. Piliin ang Ibalik sa Default kung may problema sa teksto.",
+        "pillOn" to "Naka-enable ang Dynamic Pill.",
+        "pillOff" to "Naka-disable ang Dynamic Pill.",
+        "statusUpdated" to "Na-update ang mga icon ng status bar.",
+        "position" to "Patayong Posisyon (Y): %sdp"
+    ),
+    "vi" to mapOf(
+        "overlaySettings" to "Mở Cài đặt > Quyền truy cập đặc biệt > Hiển thị trên ứng dụng khác và cho phép LIGHT Vanguard.",
+        "overlayGrant" to "Hãy cấp quyền Hiển thị trên ứng dụng khác trước.",
+        "banner" to "iOS & VISUAL UI • Tùy chỉnh giao diện",
+        "guide" to "Dynamic Pill, iOS Control Center, AssistiveTouch và Edge Lighting chạy dưới dạng lớp phủ mà không chỉnh sửa SystemUI.",
+        "pillSubtitle" to "Viên thuốc tương tác vùng camera cho media, sạc và hẹn giờ",
+        "pillTitle" to "Bật Dynamic Pill",
+        "pillDesc" to "Chạm vào viên thuốc để điều khiển media và xem trạng thái sạc",
+        "pillWidth" to "Độ rộng viên thuốc",
+        "visualTitle" to "iOS Control Center, AssistiveTouch & StandBy",
+        "visualSubtitle" to "Bảng điều khiển mờ, nút nổi, đồng hồ bàn và viền sáng cạnh màn hình",
+        "controlDesc" to "Điều khiển nổi cho Wi-Fi, đèn pin, độ sáng và âm lượng",
+        "assistDesc" to "Phím tắt nổi cho chụp màn hình, khóa màn hình, trang chủ và quay lại",
+        "standbyDesc" to "Đồng hồ AMOLED toàn màn hình kèm chỉ báo pin khi sạc",
+        "edgeDesc" to "Hiệu ứng ánh sáng neon chuyển động quanh viền màn hình",
+        "monetSubtitle" to "Áp dụng bảng màu nhấn Material You và chế độ đen tuyền",
+        "pitchDesc" to "Bật chế độ tối hệ thống và tắt làm mờ cửa sổ nặng",
+        "statusTitle" to "Thanh trạng thái & Toàn màn hình",
+        "hideBattery" to "Ẩn pin",
+        "hideWifi" to "Ẩn Wi-Fi",
+        "hideAlarm" to "Ẩn báo thức",
+        "rootReady" to "Đã phát hiện quyền Root • Sẵn sàng chèn phông chữ an toàn",
+        "rootLocked" to "Đã khóa: Cần quyền Root (UID 0)",
+        "fontReady" to "Đường dẫn phông chữ Root đã sẵn sàng. Đặt tệp .ttf vào /sdcard/Vanguard/fonts/",
+        "applyFont" to "Áp dụng Phông/Emoji",
+        "restoreFont" to "Khôi phục mặc định",
+        "fontRestored" to "Đã khôi phục phông chữ mặc định.",
+        "fontWarning" to "Chỉ sử dụng tệp .ttf hợp lệ. Chọn Khôi phục mặc định nếu hiển thị chữ gặp lỗi.",
+        "pillOn" to "Đã bật Dynamic Pill.",
+        "pillOff" to "Đã tắt Dynamic Pill.",
+        "statusUpdated" to "Đã cập nhật biểu tượng thanh trạng thái.",
+        "position" to "Vị trí dọc (Y): %sdp"
+    ),
     "id" to mapOf(
         "overlaySettings" to "Buka Setelan > Akses khusus > Tampilkan di atas aplikasi, lalu izinkan LIGHT Vanguard.",
         "overlayGrant" to "Izinkan Overlay ('Display over other apps') dulu.",
@@ -307,7 +373,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "StandBy デスククロックモード",
         "edgeFeatureTitle" to "Edge Lighting と通知ライト",
         "monetFeatureTitle" to "Monet Engine と AMOLED 黒表示",
-        "blackFeatureTitle" to "AMOLED 黒表示とぼかし制御"
+        "blackFeatureTitle" to "AMOLED 黒表示とぼかし制御",
+        "immNormal" to "標準",
+        "immStatus" to "ステータス非表示",
+        "immFull" to "全画面",
+        "cmdFailed" to "コマンドに失敗しました。Shizuku 権限とログを確認してください。"
     ),
     "zh" to mapOf(
         "controlOn" to "iOS 控制中心已启用！", "controlOff" to "iOS 控制中心已关闭。",
@@ -323,7 +393,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "StandBy 桌面时钟模式",
         "edgeFeatureTitle" to "Edge Lighting 与通知光效",
         "monetFeatureTitle" to "Monet 引擎与 AMOLED 纯黑",
-        "blackFeatureTitle" to "AMOLED 纯黑与模糊控制"
+        "blackFeatureTitle" to "AMOLED 纯黑与模糊控制",
+        "immNormal" to "正常",
+        "immStatus" to "隐藏状态栏",
+        "immFull" to "完全沉浸",
+        "cmdFailed" to "命令执行失败。请检查 Shizuku 权限和日志。"
     ),
     "es" to mapOf(
         "controlOn" to "¡Centro de control iOS activado!", "controlOff" to "Centro de control iOS desactivado.",
@@ -339,7 +413,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "Modo reloj de mesa StandBy",
         "edgeFeatureTitle" to "Iluminación de bordes y avisos",
         "monetFeatureTitle" to "Motor Monet y negro AMOLED",
-        "blackFeatureTitle" to "Negro AMOLED y control de desenfoque"
+        "blackFeatureTitle" to "Negro AMOLED y control de desenfoque",
+        "immNormal" to "Normal",
+        "immStatus" to "Ocultar estado",
+        "immFull" to "Inmersivo total",
+        "cmdFailed" to "Error al ejecutar el comando. Comprueba Shizuku y los registros."
     ),
     "pt" to mapOf(
         "controlOn" to "Central de Controle iOS ativada!", "controlOff" to "Central de Controle iOS desativada.",
@@ -355,7 +433,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "Modo relógio de mesa StandBy",
         "edgeFeatureTitle" to "Iluminação de borda e notificações",
         "monetFeatureTitle" to "Motor Monet e preto AMOLED",
-        "blackFeatureTitle" to "Preto AMOLED e controle de desfoque"
+        "blackFeatureTitle" to "Preto AMOLED e controle de desfoque",
+        "immNormal" to "Normal",
+        "immStatus" to "Ocultar status",
+        "immFull" to "Imersivo total",
+        "cmdFailed" to "Falha no comando. Verifique a permissão do Shizuku e os logs."
     ),
     "ru" to mapOf(
         "controlOn" to "Центр управления iOS включён!", "controlOff" to "Центр управления iOS выключен.",
@@ -371,7 +453,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "Режим настольных часов StandBy",
         "edgeFeatureTitle" to "Подсветка краёв и уведомлений",
         "monetFeatureTitle" to "Monet Engine и чёрный AMOLED",
-        "blackFeatureTitle" to "Чёрный AMOLED и управление размытием"
+        "blackFeatureTitle" to "Чёрный AMOLED и управление размытием",
+        "immNormal" to "Обычный",
+        "immStatus" to "Скрыть статус",
+        "immFull" to "Полный экран",
+        "cmdFailed" to "Сбой команды. Проверьте доступ Shizuku и журнал."
     ),
     "en" to mapOf(
         "controlOn" to "iOS Control Center enabled!", "controlOff" to "iOS Control Center disabled.",
@@ -387,7 +473,51 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "StandBy Desk Clock Mode",
         "edgeFeatureTitle" to "Edge Lighting & Notification Glow",
         "monetFeatureTitle" to "Monet Engine & AMOLED Pitch Black",
-        "blackFeatureTitle" to "AMOLED Pitch Black & Blur Control"
+        "blackFeatureTitle" to "AMOLED Pitch Black & Blur Control",
+        "immNormal" to "Normal",
+        "immStatus" to "Hide Status",
+        "immFull" to "Full Immersive",
+        "cmdFailed" to "Command failed. Check Shizuku access and Logs."
+    ),
+    "fil" to mapOf(
+        "controlOn" to "Naka-enable ang iOS Control Center!", "controlOff" to "Naka-disable ang iOS Control Center.",
+        "assistOn" to "Naka-enable ang AssistiveTouch!", "assistOff" to "Naka-disable ang AssistiveTouch.",
+        "standbyOn" to "Naka-enable ang StandBy Mode (i-double tap ang screen para isara)", "standbyOff" to "Isinara ang StandBy Mode.",
+        "edgeOn" to "Naka-enable ang Edge Lighting!", "edgeOff" to "Naka-disable ang Edge Lighting.",
+        "monet" to "Nailapat ang Monet Accent (%s)!", "amoledOn" to "Naka-enable ang AMOLED Pitch Black!",
+        "blurRestored" to "Naibalik ang window blur.", "immersive" to "Immersive Mode: %s",
+        "fontTitle" to "Custom Font at iOS Emoji Switcher (Root UID 0)",
+        "pillFeatureTitle" to "Dynamic Pill (Live Activities)",
+        "controlFeatureTitle" to "iOS Control Center + Volume Slider",
+        "assistFeatureTitle" to "iOS AssistiveTouch (Floating Ball)",
+        "standbyFeatureTitle" to "StandBy Desk Clock Mode",
+        "edgeFeatureTitle" to "Edge Lighting at Notification Glow",
+        "monetFeatureTitle" to "Monet Engine at AMOLED Pitch Black",
+        "blackFeatureTitle" to "AMOLED Pitch Black at Blur Control",
+        "immNormal" to "Normal",
+        "immStatus" to "Itago ang Status",
+        "immFull" to "Buong Immersive",
+        "cmdFailed" to "Nabigo ang utos. Suriin ang access ng Shizuku at Logs."
+    ),
+    "vi" to mapOf(
+        "controlOn" to "Đã bật iOS Control Center!", "controlOff" to "Đã tắt iOS Control Center.",
+        "assistOn" to "Đã bật AssistiveTouch!", "assistOff" to "Đã tắt AssistiveTouch.",
+        "standbyOn" to "Đã bật Chế độ StandBy (chạm hai lần vào màn hình để đóng)", "standbyOff" to "Đã đóng Chế độ StandBy.",
+        "edgeOn" to "Đã bật Edge Lighting!", "edgeOff" to "Đã tắt Edge Lighting.",
+        "monet" to "Đã áp dụng màu nhấn Monet (%s)!", "amoledOn" to "Đã bật AMOLED Đen tuyền!",
+        "blurRestored" to "Đã khôi phục làm mờ cửa sổ.", "immersive" to "Chế độ toàn màn hình: %s",
+        "fontTitle" to "Trình đổi Phông chữ & Emoji iOS (Root UID 0)",
+        "pillFeatureTitle" to "Dynamic Pill (Hoạt động trực tiếp)",
+        "controlFeatureTitle" to "iOS Control Center + Thanh âm lượng",
+        "assistFeatureTitle" to "iOS AssistiveTouch (Nút nổi)",
+        "standbyFeatureTitle" to "Chế độ đồng hồ bàn StandBy",
+        "edgeFeatureTitle" to "Edge Lighting & Ánh sáng thông báo",
+        "monetFeatureTitle" to "Monet Engine & AMOLED Đen tuyền",
+        "blackFeatureTitle" to "AMOLED Đen tuyền & Điều khiển làm mờ",
+        "immNormal" to "Bình thường",
+        "immStatus" to "Ẩn thanh trạng thái",
+        "immFull" to "Toàn màn hình",
+        "cmdFailed" to "Lệnh thất bại. Hãy kiểm tra quyền Shizuku và Nhật ký."
     ),
     "id" to mapOf(
         "controlOn" to "iOS Control Center trigger aktif!", "controlOff" to "iOS Control Center dimatikan.",
@@ -403,7 +533,11 @@ private val VISUAL_EXTRA = mapOf(
         "standbyFeatureTitle" to "Mode Jam Meja StandBy",
         "edgeFeatureTitle" to "Edge Lighting & Kilau Notifikasi",
         "monetFeatureTitle" to "Mesin Monet & AMOLED Hitam Pekat",
-        "blackFeatureTitle" to "AMOLED Hitam Pekat & Kendali Blur"
+        "blackFeatureTitle" to "AMOLED Hitam Pekat & Kendali Blur",
+        "immNormal" to "Normal",
+        "immStatus" to "Sembunyikan Status",
+        "immFull" to "Layar Penuh",
+        "cmdFailed" to "Perintah gagal. Periksa akses Shizuku dan tab Logs."
     )
 )
 
@@ -482,12 +616,16 @@ fun VisualUiScreen(
         return false
     }
 
-    fun applyIconBlacklist() {
+    fun applyIconBlacklist(
+        hideBatt: Boolean = hideBatteryIcon,
+        hideWifi: Boolean = hideWifiIcon,
+        hideAlarm: Boolean = hideAlarmIcon
+    ): Boolean {
         val list = mutableListOf<String>()
-        if (hideBatteryIcon) list.add("battery")
-        if (hideWifiIcon) list.add("wifi")
-        if (hideAlarmIcon) list.add("alarm_clock")
-        if (list.isEmpty()) {
+        if (hideBatt) list.add("battery")
+        if (hideWifi) list.add("wifi")
+        if (hideAlarm) list.add("alarm_clock")
+        return if (list.isEmpty()) {
             backend.runShellCommand("settings delete secure icon_blacklist")
         } else {
             backend.runShellCommand("settings put secure icon_blacklist ${list.joinToString(",")}")
@@ -656,12 +794,16 @@ modifier = Modifier
 .background(if (picked) swatchColor.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.04f))
 .border(1.dp, if (picked) swatchColor else colors.cardBorder, RoundedCornerShape(99.dp))
 .clickable {
-selectedMonetHex = hex
-prefs.edit().putString("vg_ui_monet_hex", hex).apply()
 val cleanHex = hex.removePrefix("#")
 val jsonPayload = """{"android.theme.customization.system_palette":"$cleanHex","android.theme.customization.accent_color":"$cleanHex"}"""
-backend.runShellCommand("settings put secure theme_customization_overlay_packages '$jsonPayload'")
+val ok = backend.runShellCommand("settings put secure theme_customization_overlay_packages '$jsonPayload'")
+if (ok) {
+selectedMonetHex = hex
+prefs.edit().putString("vg_ui_monet_hex", hex).apply()
 onNotify(visualText(effLang, "monet", name))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 .padding(horizontal = 11.dp, vertical = 6.dp),
 verticalAlignment = Alignment.CenterVertically,
@@ -687,15 +829,19 @@ title = visualText(effLang, "blackFeatureTitle"),
 desc = visualText(effLang, "pitchDesc"),
 checked = pitchBlackAmoled,
 onCheckedChange = { on ->
-pitchBlackAmoled = on
-prefs.edit().putBoolean("vg_ui_amoled_black", on).apply()
-if (on) {
-backend.runShellCommand("cmd uimode night yes")
+val ok = if (on) {
+backend.runShellCommand("cmd uimode night yes") &&
 backend.runShellCommand("settings put global disable_window_blurs 1")
 } else {
 backend.runShellCommand("settings put global disable_window_blurs 0")
 }
+if (ok) {
+pitchBlackAmoled = on
+prefs.edit().putBoolean("vg_ui_amoled_black", on).apply()
 onNotify(visualText(effLang, if (on) "amoledOn" else "blurRestored"))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 )
 }
@@ -713,30 +859,42 @@ label = visualText(effLang, "hideBattery"),
 active = hideBatteryIcon,
 modifier = Modifier.weight(1f)
 ) {
-hideBatteryIcon = !hideBatteryIcon
-prefs.edit().putBoolean("vg_sb_hide_battery", hideBatteryIcon).apply()
-applyIconBlacklist()
+val next = !hideBatteryIcon
+if (applyIconBlacklist(hideBatt = next)) {
+hideBatteryIcon = next
+prefs.edit().putBoolean("vg_sb_hide_battery", next).apply()
 onNotify(visualText(effLang, "statusUpdated"))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 SmallToggleChip(
 label = visualText(effLang, "hideWifi"),
 active = hideWifiIcon,
 modifier = Modifier.weight(1f)
 ) {
-hideWifiIcon = !hideWifiIcon
-prefs.edit().putBoolean("vg_sb_hide_wifi", hideWifiIcon).apply()
-applyIconBlacklist()
+val next = !hideWifiIcon
+if (applyIconBlacklist(hideWifi = next)) {
+hideWifiIcon = next
+prefs.edit().putBoolean("vg_sb_hide_wifi", next).apply()
 onNotify(visualText(effLang, "statusUpdated"))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 SmallToggleChip(
 label = visualText(effLang, "hideAlarm"),
 active = hideAlarmIcon,
 modifier = Modifier.weight(1f)
 ) {
-hideAlarmIcon = !hideAlarmIcon
-prefs.edit().putBoolean("vg_sb_hide_alarm", hideAlarmIcon).apply()
-applyIconBlacklist()
+val next = !hideAlarmIcon
+if (applyIconBlacklist(hideAlarm = next)) {
+hideAlarmIcon = next
+prefs.edit().putBoolean("vg_sb_hide_alarm", next).apply()
 onNotify(visualText(effLang, "statusUpdated"))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 }
 Row(
@@ -744,9 +902,9 @@ modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
 listOf(
-"NONE" to "Normal",
-"STATUS" to "Hide Status",
-"FULL" to "Full Immersive"
+"NONE" to visualText(effLang, "immNormal"),
+"STATUS" to visualText(effLang, "immStatus"),
+"FULL" to visualText(effLang, "immFull")
 ).forEach { (mode, label) ->
 val picked = immersiveMode == mode
 Box(
@@ -756,15 +914,18 @@ modifier = Modifier
 .background(if (picked) colors.accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.04f))
 .border(1.dp, if (picked) colors.accent else colors.cardBorder, RoundedCornerShape(10.dp))
 .clickable {
-immersiveMode = mode
-prefs.edit().putString("vg_sb_immersive", mode).apply()
 val cmd = when (mode) {
 "STATUS" -> "settings put global policy_control immersive.status="
 "FULL" -> "settings put global policy_control immersive.full="
 else -> "settings delete global policy_control"
 }
-backend.runShellCommand(cmd)
+if (backend.runShellCommand(cmd)) {
+immersiveMode = mode
+prefs.edit().putString("vg_sb_immersive", mode).apply()
 onNotify(visualText(effLang, "immersive", label))
+} else {
+onNotify(visualText(effLang, "cmdFailed"))
+}
 }
 .padding(vertical = 7.dp),
 contentAlignment = Alignment.Center

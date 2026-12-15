@@ -97,6 +97,28 @@ class ShizukuVanguardBackend(private val context: Context) : VanguardBackend {
             "restore_done" -> "Сброс завершён ($a команд)."
             else -> a
         }
+        "fil" -> when (key) {
+            "catalog_ready" -> "Handa na ang katalogo ng $a tweak ($b)."
+            "shizuku_not_ready" -> "Hindi pa handa ang Shizuku ($a): $b"
+            "shizuku_not_running" -> "Hindi tumatakbo ang Shizuku app."
+            "shizuku_requesting" -> "Humihiling ng pahintulot sa Shizuku..."
+            "shizuku_granted" -> "Aktibo ang pahintulot ng Shizuku."
+            "shizuku_missing" -> "Hindi mahanap ang Shizuku: $a"
+            "preset_applied" -> "Naipatupad ang preset na $a ($b)."
+            "restore_done" -> "Tapos na ang pag-restore ($a command)."
+            else -> a
+        }
+        "vi" -> when (key) {
+            "catalog_ready" -> "Danh mục $a tinh chỉnh đã sẵn sàng ($b)."
+            "shizuku_not_ready" -> "Shizuku chưa sẵn sàng ($a): $b"
+            "shizuku_not_running" -> "Ứng dụng Shizuku chưa chạy."
+            "shizuku_requesting" -> "Đang yêu cầu quyền Shizuku..."
+            "shizuku_granted" -> "Quyền Shizuku đã được bật."
+            "shizuku_missing" -> "Không tìm thấy Shizuku: $a"
+            "preset_applied" -> "Đã áp dụng cấu hình $a ($b)."
+            "restore_done" -> "Đã khôi phục xong ($a lệnh)."
+            else -> a
+        }
         else -> when (key) {
             "catalog_ready" -> "Katalog $a tweak siap ($b)."
             "shizuku_not_ready" -> "Shizuku belum siap ($a): $b"

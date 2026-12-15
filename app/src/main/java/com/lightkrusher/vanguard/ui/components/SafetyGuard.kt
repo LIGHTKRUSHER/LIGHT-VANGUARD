@@ -168,6 +168,8 @@ fun FirstLaunchDisclaimerDialog(
         "es" -> "Aviso sobre modificaciones del sistema"
         "pt" -> "Aviso sobre modificações do sistema"
         "ru" -> "Предупреждение об изменении системы"
+        "fil" -> "Paalala sa Pagbabago ng System"
+        "vi" -> "Lưu ý về chỉnh sửa hệ thống"
         "en" -> "System Modification Notice"
         else -> "Peringatan Penggunaan & Keamanan"
     }
@@ -192,6 +194,14 @@ fun FirstLaunchDisclaimerDialog(
             "• Не замораживайте и не удаляйте основные пакеты Android/SystemUI.\n" +
             "• При нестабильной работе используйте встроенное резервное копирование/восстановление или аварийный сброс.\n" +
             "• Все изменения выполняются на ваш риск."
+        "fil" -> "Nagpapatakbo ang LIGHT Vanguard ng mga system command gamit ang Shizuku (UID 2000) o Root (UID 0). Ang maling value sa DPI, Debloater, SurfaceFlinger, o custom shell script ay maaaring magdulot ng UI glitch o bootloop.\n\n" +
+            "• Huwag kailanman i-freeze o i-uninstall ang mahahalagang Android/SystemUI package.\n" +
+            "• Kung maging hindi stable ang system, gamitin ang built-in na Backup/Restore o Emergency Reset.\n" +
+            "• Ang lahat ng pagbabago ay nasa sarili mong pananagutan."
+        "vi" -> "LIGHT Vanguard thực thi các lệnh hệ thống qua Shizuku (UID 2000) hoặc Root (UID 0). Thiết lập sai DPI, Debloater, SurfaceFlinger hoặc lệnh shell tùy chỉnh có thể gây lỗi hiển thị hoặc treo khởi động.\n\n" +
+            "• Không đóng băng hoặc gỡ bỏ các gói lõi của Android/SystemUI.\n" +
+            "• Nếu hệ thống mất ổn định, hãy dùng Backup/Restore hoặc Khôi phục khẩn cấp.\n" +
+            "• Mọi thay đổi do người dùng tự chịu trách nhiệm."
         "en" -> "LIGHT Vanguard executes system-level commands via Shizuku (UID 2000) or Root (UID 0). Incorrect values for DPI, Debloater, SurfaceFlinger, or custom shell scripts may cause UI glitches or a boot loop.\n\n" +
             "• Never freeze or uninstall core Android/SystemUI packages.\n" +
             "• If anything becomes unstable, use the built-in Backup/Restore or Emergency Reset.\n" +
@@ -207,6 +217,8 @@ fun FirstLaunchDisclaimerDialog(
         "es" -> "He leído la guía y acepto toda la responsabilidad."
         "pt" -> "Li as instruções e aceito total responsabilidade."
         "ru" -> "Я прочитал(а) инструкцию и принимаю на себя всю ответственность."
+        "fil" -> "Nabasa ko ang gabay at tinatanggap ko ang buong pananagutan."
+        "vi" -> "Tôi đã đọc hướng dẫn và chấp nhận hoàn toàn trách nhiệm."
         "en" -> "I have read the guide and accept full responsibility."
         else -> "Saya telah membaca catatan ini dan memahami risikonya."
     }
@@ -217,6 +229,8 @@ fun FirstLaunchDisclaimerDialog(
             "es" -> "Espera (${countdown}s)..."
             "pt" -> "Aguarde (${countdown}s)..."
             "ru" -> "Подождите (${countdown} с)..."
+            "fil" -> "Maghintay (${countdown}s)..."
+            "vi" -> "Vui lòng đợi (${countdown}s)..."
             "en" -> "Please wait (${countdown}s)..."
             else -> "Tunggu sebentar (${countdown}dtk)..."
         }
@@ -227,6 +241,8 @@ fun FirstLaunchDisclaimerDialog(
             "es" -> "Entiendo y acepto"
             "pt" -> "Entendo e aceito"
             "ru" -> "Понимаю и согласен(на)"
+            "fil" -> "Naiintindihan Ko at Sumasang-ayon"
+            "vi" -> "Tôi hiểu và đồng ý"
             "en" -> "I Understand & Agree"
             else -> "Saya Mengerti & Setuju"
         }
@@ -413,6 +429,8 @@ val titleText = when (langCode) {
     "es" -> "Advertencia de acción de alto riesgo"
     "pt" -> "Aviso de ação de alto risco"
     "ru" -> "Предупреждение: высокий риск"
+    "fil" -> "Babala sa High-Risk na Aksyon"
+    "vi" -> "Cảnh báo thao tác rủi ro cao"
     "en" -> "High-Risk Zone Warning"
     else -> "Peringatan Zona Bahaya"
 }
@@ -422,6 +440,8 @@ val cancelText = when (langCode) {
     "es" -> "Cancelar"
     "pt" -> "Cancelar"
     "ru" -> "Отмена"
+    "fil" -> "Kanselahin"
+    "vi" -> "Hủy"
     "en" -> "Cancel"
     else -> "Batal"
 }
@@ -431,6 +451,8 @@ val proceedText = when (langCode) {
     "es" -> "Continuar"
     "pt" -> "Continuar"
     "ru" -> "Продолжить"
+    "fil" -> "Magpatuloy"
+    "vi" -> "Tiếp tục"
     "en" -> "Proceed"
     else -> "Lanjutkan"
 }
@@ -544,6 +566,8 @@ val titleText = when (langCode) {
     "es" -> "Confirmar configuración de pantalla"
     "pt" -> "Confirmar configuração da tela"
     "ru" -> "Подтвердите настройки экрана"
+    "fil" -> "Kumpirmahin ang Display Settings"
+    "vi" -> "Xác nhận cấu hình hiển thị"
     "en" -> "Confirm Display Configuration"
     else -> "Konfirmasi Tampilan Layar"
 }
@@ -553,6 +577,8 @@ val timeoutText = when (langCode) {
     "es" -> "Si no confirmas, la pantalla volverá al estado original en ${secondsLeft}s."
     "pt" -> "Sem confirmação, a tela voltará ao padrão em ${secondsLeft}s."
     "ru" -> "Без подтверждения настройки экрана будут сброшены через ${secondsLeft} с."
+    "fil" -> "Kung hindi makukumpirma, ibabalik sa default ang screen sa loob ng ${secondsLeft}s."
+    "vi" -> "Nếu không xác nhận, màn hình sẽ tự động khôi phục mặc định sau ${secondsLeft} giây."
     "en" -> "Screen settings will revert to the default in ${secondsLeft}s unless confirmed."
     else -> "Jika tidak dikonfirmasi, pengaturan layar akan kembali ke default dalam ${secondsLeft} detik."
 }
@@ -562,6 +588,8 @@ val revertText = when (langCode) {
     "es" -> "Revertir ahora"
     "pt" -> "Reverter agora"
     "ru" -> "Сбросить сейчас"
+    "fil" -> "Ibalik Ngayon"
+    "vi" -> "Khôi phục ngay"
     "en" -> "Revert Now"
     else -> "Kembalikan"
 }
@@ -571,6 +599,8 @@ val keepText = when (langCode) {
     "es" -> "Conservar"
     "pt" -> "Manter"
     "ru" -> "Оставить"
+    "fil" -> "Panatilihin"
+    "vi" -> "Giữ nguyên"
     "en" -> "Keep"
     else -> "Simpan"
 }

@@ -35,13 +35,13 @@ jobs:
         run: gradle :app:assembleDebug --stacktrace
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.2.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.3.apk
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.2
-          path: LIGHT-Vanguard-v1.0.2.apk
+          name: LIGHT-Vanguard-v1.0.3
+          path: LIGHT-Vanguard-v1.0.3.apk
 
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
@@ -53,69 +53,69 @@ jobs:
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.2
+          name: LIGHT-Vanguard-v1.0.3
           path: release
 
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: LIGHT Vanguard v1.0.2
+          tag_name: v1.0.3
+          name: LIGHT Vanguard v1.0.3
           body: |
-            ## LIGHT Vanguard 1.0.2
+            ## LIGHT Vanguard 1.0.3
 
             ### English
             <!-- update-notes:en -->
-            - Shows the installed version's release notes once after updating.
-            - Keeps automatic update checks and release notes available in all supported app languages.
-            - Separates Game Engine downscale and Game Mode results so rejected commands are not reported as successful.
+            - Completed full 9-language localization across all screens and dialogs, including Filipino and Vietnamese.
+            - Fixed Game Lab Wi-Fi diagnostics on Android 10–15+, added async execution for refresh and session controls, and gracefully handled ROM-restricted session keys.
+            - Improved Shizuku command error feedback across feature screens and added live command output in the Shell Terminal.
             <!-- /update-notes:en -->
             ### Indonesia
             <!-- update-notes:id -->
-            - Catatan rilis versi yang baru dipasang kini ditampilkan sekali setelah pembaruan.
-            - Pengecekan pembaruan otomatis dan catatan rilis tersedia dalam semua bahasa aplikasi.
-            - Hasil Downscale dan Game Mode di Game Engine dipisahkan agar perintah yang ditolak tidak dilaporkan berhasil.
+            - Melengkapi terjemahan penuh 9 bahasa di seluruh layar dan dialog, termasuk Bahasa Filipina dan Vietnam.
+            - Memperbaiki diagnostik Wi-Fi di tab Lab pada Android 10–15+, menjalankan kontrol refresh dan sesi secara asinkron, serta menangani pengaturan sesi yang ditolak ROM dengan aman.
+            - Memperbaiki umpan balik status perintah Shizuku di berbagai layar serta menampilkan output perintah langsung di Terminal Shell.
             <!-- /update-notes:id -->
             ### Filipino
             <!-- update-notes:fil -->
-            - Ipinapakita na nang isang beses ang mga tala ng kasalukuyang bersyon pagkatapos mag-update.
-            - Available ang awtomatikong pagsusuri ng update at mga tala nito sa lahat ng suportadong wika ng app.
-            - Hiwalay ang resulta ng Downscale at Game Mode para hindi magmukhang matagumpay ang tinanggihang command.
+            - Kinumpleto ang buong pagsasalin sa 9 na wika sa lahat ng screen at dialog, kabilang ang Filipino at Vietnamese.
+            - Inayos ang Wi-Fi diagnostics ng Game Lab sa Android 10–15+, ginawang async ang mga kontrol sa refresh at session, at maayos na pinangasiwaan ang mga setting na tinanggihan ng ROM.
+            - Pinahusay ang feedback kapag nabigo ang command ng Shizuku at nagdagdag ng live na output sa Shell Terminal.
             <!-- /update-notes:fil -->
             ### Tiếng Việt
             <!-- update-notes:vi -->
-            - Hiển thị ghi chú của phiên bản vừa cài một lần sau khi cập nhật.
-            - Kiểm tra cập nhật tự động và ghi chú có sẵn bằng tất cả ngôn ngữ được hỗ trợ.
-            - Tách riêng kết quả Downscale và Game Mode để không báo thành công khi lệnh bị từ chối.
+            - Hoàn thiện bản dịch đầy đủ cho 9 ngôn ngữ trên mọi màn hình và hộp thoại, bao gồm tiếng Philippines và tiếng Việt.
+            - Sửa lỗi chẩn đoán Wi-Fi trong Phòng Lab trên Android 10–15+, xử lý bất đồng bộ cho tần số quét và phiên chơi, đồng thời xử lý an toàn các mục bị ROM từ chối.
+            - Cải thiện thông báo lỗi lệnh Shizuku trên các màn hình tính năng và hiển thị kết quả lệnh trực tiếp trong Terminal Shell.
             <!-- /update-notes:vi -->
             ### 日本語
             <!-- update-notes:ja -->
-            - 更新後、インストール済みバージョンの更新内容を初回起動時に一度表示します。
-            - 自動更新確認と更新内容を、対応するすべてのアプリ言語で利用できます。
-            - Game Engine の Downscale と Game Mode の結果を分け、拒否されたコマンドを成功として表示しません。
+            - フィリピン語とベトナム語を含む全9言語の翻訳をすべての画面とダイアログで完備しました。
+            - Android 10～15+ におけるラボの Wi-Fi 診断を修正し、リフレッシュ・セッション操作を非同期化して ROM 非対応項目を安全に処理します。
+            - 各機能画面の Shizuku コマンド失敗時の表示を改善し、シェルターミナルで実際の実行結果を表示するようにしました。
             <!-- /update-notes:ja -->
             ### 中文
             <!-- update-notes:zh -->
-            - 更新后首次打开应用时，会显示一次当前已安装版本的更新说明。
-            - 自动检查更新和更新说明支持应用内的全部语言。
-            - Game Engine 分别报告 Downscale 和 Game Mode 结果，不再把被拒绝的命令显示为成功。
+            - 补全所有页面与弹窗的 9 种语言完整本地化，包括菲律宾语和越南语。
+            - 修复 Android 10–15+ 上实验室的 Wi-Fi 诊断问题，将刷新率与会话控制改为异步执行，并妥善处理被 ROM 拒绝的会话项。
+            - 改进各功能页面中 Shizuku 命令失败的反馈提示，并在 Shell 终端显示实际输出内容。
             <!-- /update-notes:zh -->
             ### Español
             <!-- update-notes:es -->
-            - Muestra una vez las notas de la versión instalada después de actualizar.
-            - La comprobación automática y las notas están disponibles en todos los idiomas compatibles.
-            - Separa los resultados de Downscale y Game Mode para no mostrar como exitosos los comandos rechazados.
+            - Se completó la localización en los 9 idiomas en todas las pantallas y cuadros de diálogo, incluidos filipino y vietnamita.
+            - Se corrigió el diagnóstico Wi-Fi de Game Lab en Android 10–15+, se ejecutaron de forma asíncrona los controles de refresco y sesión, y se gestionaron de forma segura los ajustes rechazados por la ROM.
+            - Se mejoró la notificación de errores en comandos Shizuku y se mostró la salida real en el terminal Shell.
             <!-- /update-notes:es -->
             ### Português
             <!-- update-notes:pt -->
-            - Exibe uma vez as notas da versão instalada após a atualização.
-            - A verificação automática e as notas estão disponíveis em todos os idiomas compatíveis.
-            - Separa os resultados de Downscale e Game Mode para não indicar como bem-sucedidos os comandos rejeitados.
+            - Localização completa nos 9 idiomas concluída em todas as telas e diálogos, incluindo filipino e vietnamita.
+            - Corrigido o diagnóstico Wi-Fi do Game Lab no Android 10–15+, com execução assíncrona nos controles de atualização e sessão e tratamento seguro de ajustes rejeitados pela ROM.
+            - Melhorado o feedback de erros em comandos Shizuku nas telas de recursos e adicionada saída real no terminal Shell.
             <!-- /update-notes:pt -->
             ### Русский
             <!-- update-notes:ru -->
-            - После обновления примечания установленной версии показываются один раз.
-            - Автоматическая проверка обновлений и примечания доступны на всех поддерживаемых языках приложения.
-            - Результаты Downscale и Game Mode разделены, отклонённые команды не отображаются как успешные.
+            - Завершён полный перевод всех экранов и диалогов на 9 языков, включая филиппинский и вьетнамский.
+            - Исправлена диагностика Wi-Fi в Лаборатории на Android 10–15+, управление частотой и сессией переведено в асинхронный режим с безопасной обработкой ограничений ROM.
+            - Улучшены уведомления об ошибках команд Shizuku на всех экранах и добавлен вывод результата в терминал Shell.
             <!-- /update-notes:ru -->
-          files: release/LIGHT-Vanguard-v1.0.2.apk
+          files: release/LIGHT-Vanguard-v1.0.3.apk

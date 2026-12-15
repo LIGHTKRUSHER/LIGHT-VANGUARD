@@ -214,6 +214,64 @@ private val GAME_COPY = mapOf(
         "headsUp" to "Блокировать всплывающие уведомления во время игры",
         "warning" to "Неверные параметры SurfaceFlinger могут вызвать мерцание или временное зависание экрана. Продолжайте, только если понимаете риск."
     ),
+    "fil" to mapOf(
+        "overlaySettings" to "Buksan ang Settings > Special app access > Display over other apps at payagan ang LIGHT Vanguard.",
+        "overlayGrant" to "Ibigay muna ang pahintulot na Display over other apps.",
+        "banner" to "GAME ENGINE • Gabay at Kaligtasan",
+        "guide" to "Nag-iiba ang suporta sa resolution scaling, Game Mode, at DexOpt depende sa laro at ROM; tingnan ang Logs kung tinanggihan ang command. Nangangailangan ng dobleng kumpirmasyon ang SurfaceFlinger.",
+        "target" to "Target na Laro at Per-Game Profile",
+        "targetHint" to "Mag-save ng hiwalay na setting para sa bawat laro",
+        "package" to "Pangalan ng Package ng Laro",
+        "close" to "Isara ang Listahan ng Laro",
+        "choose" to "Pumili mula sa Naka-install na App",
+        "search" to "Maghanap ng app o package...",
+        "select" to "PILIIN",
+        "intervention" to "Resolution Downscale at Game Mode",
+        "scale" to "Render Resolution Scale",
+        "gameMode" to "Game Mode Profile",
+        "apply" to "Ilapat sa Target na Laro",
+        "compile" to "I-precompile ang bytecode ng laro para mas mabilis tumakbo",
+        "compileButton" to "Patakbuhin ang DexOpt Compile (%s)",
+        "surface" to "High-Risk Zone • I-tune ang display composition at input latency",
+        "tune" to "I-tune ang Compositor",
+        "reset" to "I-reset ang Compositor",
+        "overlayTitle" to "Mga In-Game Overlay at Blocker",
+        "overlayHint" to "Crosshair, FPS/thermal HUD, AFK black screen, at DND",
+        "crosshair" to "Lumulutang na crosshair sa gitna nang hindi humaharang sa touch",
+        "hud" to "Lumulutang na monitor ng FPS at temperatura ng baterya",
+        "black" to "Purong itim na AMOLED overlay kapag AFK nang hindi sinasara ang laro",
+        "headsUp" to "Harangan ang mga lumulutang na notification habang naglalaro",
+        "warning" to "Ang maling setting ng SurfaceFlinger ay maaaring magdulot ng pagkurap o panandaliang pag-freeze ng screen. Magpatuloy lang kung naiintindihan ang panganib."
+    ),
+    "vi" to mapOf(
+        "overlaySettings" to "Mở Cài đặt > Quyền truy cập đặc biệt > Hiển thị trên ứng dụng khác và cho phép LIGHT Vanguard.",
+        "overlayGrant" to "Hãy cấp quyền Hiển thị trên ứng dụng khác trước.",
+        "banner" to "GAME ENGINE • Hướng dẫn & An toàn",
+        "guide" to "Hỗ trợ giảm độ phân giải, Game Mode và DexOpt tùy thuộc vào game và ROM; hãy xem Logs nếu lệnh bị từ chối. SurfaceFlinger cần xác nhận hai lần vì tác động tới bộ tổng hợp màn hình.",
+        "target" to "Game mục tiêu & Hồ sơ riêng",
+        "targetHint" to "Lưu cài đặt riêng cho từng gói trò chơi",
+        "package" to "Tên gói trò chơi",
+        "close" to "Đóng danh sách game",
+        "choose" to "Chọn từ ứng dụng đã cài",
+        "search" to "Tìm tên ứng dụng hoặc gói...",
+        "select" to "CHỌN",
+        "intervention" to "Giảm độ phân giải & Game Mode",
+        "scale" to "Tỷ lệ độ phân giải kết xuất",
+        "gameMode" to "Cấu hình Game Mode",
+        "apply" to "Áp dụng cho game mục tiêu",
+        "compile" to "Biên dịch trước mã game giúp tải nhanh và ổn định hơn",
+        "compileButton" to "Chạy biên dịch DexOpt (%s)",
+        "surface" to "Vùng rủi ro cao • Tinh chỉnh hiển thị và độ trễ chạm",
+        "tune" to "Tinh chỉnh Compositor",
+        "reset" to "Đặt lại Compositor",
+        "overlayTitle" to "Lớp phủ trong game & Chặn thông báo",
+        "overlayHint" to "Tâm ngắm, HUD FPS/nhiệt độ, màn hình đen AFK và DND",
+        "crosshair" to "Tâm ngắm nổi ở giữa màn hình (xuyên chạm)",
+        "hud" to "Theo dõi FPS và nhiệt độ pin trực tiếp dạng nổi",
+        "black" to "Phủ màn hình đen AMOLED khi treo máy mà không tắt game",
+        "headsUp" to "Chặn thông báo nổi làm phiền khi đang chơi",
+        "warning" to "Thiết lập sai SurfaceFlinger có thể gây nhấp nháy hoặc đứng màn hình tạm thời. Chỉ tiếp tục khi bạn hiểu rõ rủi ro."
+    ),
     "en" to mapOf(
         "overlaySettings" to "Open Settings > Special app access > Display over other apps and allow LIGHT Vanguard.",
         "overlayGrant" to "Grant the Display over other apps permission first.",
@@ -280,8 +338,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "%s の解像度設定コマンドは成功しましたが、Game Mode は拒否されました。Logs を確認してください。",
         "modeOnly" to "%s の Game Mode は適用されましたが、解像度設定に失敗しました。Logs を確認してください。",
         "applyFailed" to "%s の解像度設定と Game Mode の両方に失敗しました。Logs を確認してください。",
-        "compileDone" to "DexOpt %s を実行しました。",
+        "compileDone" to "DexOpt %s を実行しました。", "compileFailed" to "DexOpt %s に失敗しました。Shizuku と Logs を確認してください。",
         "tuned" to "SurfaceFlinger の低遅延設定を適用しました。", "surfaceReset" to "SurfaceFlinger を既定値に戻しました。",
+        "surfaceFailed" to "SurfaceFlinger コマンドに失敗しました。Shizuku と Logs を確認してください。",
+        "crosshairOn" to "照準オーバーレイ ON", "crosshairOff" to "照準オーバーレイ OFF",
+        "hudOn" to "フローティング HUD ON", "hudOff" to "フローティング HUD OFF",
+        "blackOn" to "AMOLED AFK 画面 ON（2回タップで解除）", "blackOff" to "AMOLED AFK 画面 OFF",
+        "headsUpOn" to "ヘッドアップ通知をブロックしました", "headsUpOff" to "ヘッドアップ通知を復元しました",
         "compilerTitle" to "ART コンパイラー / DexOpt 高速化", "surfaceTitle" to "SurfaceFlinger とフレーム調整",
         "crosshairTitle" to "照準オーバーレイ", "hudTitle" to "リアルタイム FPS・RAM・温度 HUD",
         "blackTitle" to "AMOLED 画面消灯（自動）", "headsTitle" to "通知と着信のブロック",
@@ -294,8 +357,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "%s 的分辨率设置命令已成功，但 Game Mode 被拒绝。请查看 Logs。",
         "modeOnly" to "%s 的 Game Mode 已应用，但分辨率设置失败。请查看 Logs。",
         "applyFailed" to "%s 的分辨率设置和 Game Mode 均失败。请查看 Logs。",
-        "compileDone" to "已运行 DexOpt %s。",
+        "compileDone" to "已运行 DexOpt %s。", "compileFailed" to "DexOpt %s 失败。请检查 Shizuku 权限和日志。",
         "tuned" to "已应用 SurfaceFlinger 低延迟设置。", "surfaceReset" to "SurfaceFlinger 已恢复默认值。",
+        "surfaceFailed" to "SurfaceFlinger 命令失败。请检查 Shizuku 权限和日志。",
+        "crosshairOn" to "准星悬浮窗已开启", "crosshairOff" to "准星悬浮窗已关闭",
+        "hudOn" to "悬浮 HUD 已开启", "hudOff" to "悬浮 HUD 已关闭",
+        "blackOn" to "AMOLED 挂机黑屏已开启（双击屏幕关闭）", "blackOff" to "AMOLED 挂机黑屏已关闭",
+        "headsUpOn" to "已屏蔽悬浮通知", "headsUpOff" to "已恢复悬浮通知",
         "compilerTitle" to "ART 编译器 / DexOpt 加速", "surfaceTitle" to "SurfaceFlinger 与帧节奏调节",
         "crosshairTitle" to "准星悬浮窗", "hudTitle" to "实时 FPS、RAM 与温度 HUD",
         "blackTitle" to "AMOLED 自动黑屏", "headsTitle" to "通知与来电拦截",
@@ -308,8 +376,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "El comando de resolución de %s funcionó, pero Game Mode fue rechazado. Revisa Logs.",
         "modeOnly" to "Game Mode se aplicó a %s, pero falló el ajuste de resolución. Revisa Logs.",
         "applyFailed" to "Fallaron tanto el ajuste de resolución como Game Mode para %s. Revisa Logs.",
-        "compileDone" to "DexOpt %s ejecutado.",
+        "compileDone" to "DexOpt %s ejecutado.", "compileFailed" to "Falló DexOpt %s. Comprueba Shizuku y Logs.",
         "tuned" to "Ajuste de baja latencia de SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado a los valores predeterminados.",
+        "surfaceFailed" to "Fallaron los comandos de SurfaceFlinger. Comprueba Shizuku y Logs.",
+        "crosshairOn" to "Mira flotante activada", "crosshairOff" to "Mira flotante desactivada",
+        "hudOn" to "HUD flotante activado", "hudOff" to "HUD flotante desactivado",
+        "blackOn" to "Pantalla AFK AMOLED activa (toca 2 veces para salir)", "blackOff" to "Pantalla AFK AMOLED desactivada",
+        "headsUpOn" to "Avisos emergentes bloqueados", "headsUpOff" to "Avisos emergentes restaurados",
         "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger y ritmo de fotogramas",
         "crosshairTitle" to "Superposición de mira", "hudTitle" to "HUD de FPS, RAM y temperatura en tiempo real",
         "blackTitle" to "Pantalla AMOLED negra automática", "headsTitle" to "Bloqueador de avisos y llamadas",
@@ -322,8 +395,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "O comando de resolução de %s funcionou, mas o Game Mode foi rejeitado. Confira Logs.",
         "modeOnly" to "O Game Mode foi aplicado a %s, mas a configuração de resolução falhou. Confira Logs.",
         "applyFailed" to "Falharam a configuração de resolução e o Game Mode para %s. Confira Logs.",
-        "compileDone" to "DexOpt %s executado.",
+        "compileDone" to "DexOpt %s executado.", "compileFailed" to "Falha no DexOpt %s. Verifique Shizuku e Logs.",
         "tuned" to "Ajuste de baixa latência do SurfaceFlinger aplicado.", "surfaceReset" to "SurfaceFlinger restaurado ao padrão.",
+        "surfaceFailed" to "Falha nos comandos do SurfaceFlinger. Verifique Shizuku e Logs.",
+        "crosshairOn" to "Mira flutuante ativada", "crosshairOff" to "Mira flutuante desativada",
+        "hudOn" to "HUD flutuante ativado", "hudOff" to "HUD flutuante desativado",
+        "blackOn" to "Tela AMOLED AFK ativa (toque 2x para sair)", "blackOff" to "Tela AMOLED AFK desativada",
+        "headsUpOn" to "Notificações flutuantes bloqueadas", "headsUpOff" to "Notificações flutuantes restauradas",
         "compilerTitle" to "Compilador ART / acelerador DexOpt", "surfaceTitle" to "SurfaceFlinger e ritmo de quadros",
         "crosshairTitle" to "Sobreposição de mira", "hudTitle" to "HUD de FPS, RAM e temperatura em tempo real",
         "blackTitle" to "Tela AMOLED preta automática", "headsTitle" to "Bloqueador de avisos e chamadas",
@@ -336,8 +414,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "Команда настройки разрешения для %s выполнена, но Game Mode отклонён. Проверьте Logs.",
         "modeOnly" to "Game Mode для %s применён, но настройка разрешения не удалась. Проверьте Logs.",
         "applyFailed" to "Не удалось применить настройки разрешения и Game Mode для %s. Проверьте Logs.",
-        "compileDone" to "DexOpt %s выполнен.",
+        "compileDone" to "DexOpt %s выполнен.", "compileFailed" to "Сбой DexOpt %s. Проверьте Shizuku и Logs.",
         "tuned" to "Применена настройка низкой задержки SurfaceFlinger.", "surfaceReset" to "SurfaceFlinger восстановлен по умолчанию.",
+        "surfaceFailed" to "Команды SurfaceFlinger не выполнены. Проверьте Shizuku и Logs.",
+        "crosshairOn" to "Оверлей прицела включён", "crosshairOff" to "Оверлей прицела выключен",
+        "hudOn" to "Плавающий HUD включён", "hudOff" to "Плавающий HUD выключен",
+        "blackOn" to "Чёрный AMOLED-экран AFK включён (двойное касание для выхода)", "blackOff" to "Чёрный AMOLED-экран AFK выключен",
+        "headsUpOn" to "Всплывающие уведомления заблокированы", "headsUpOff" to "Всплывающие уведомления восстановлены",
         "compilerTitle" to "Компилятор ART / ускорение DexOpt", "surfaceTitle" to "SurfaceFlinger и настройка кадров",
         "crosshairTitle" to "Оверлей прицела", "hudTitle" to "HUD FPS, RAM и температуры в реальном времени",
         "blackTitle" to "Автоматический чёрный AMOLED-экран", "headsTitle" to "Блокировка уведомлений и вызовов",
@@ -345,13 +428,56 @@ private val GAME_EXTRA = mapOf(
         "standard" to "Стандарт", "performance" to "Производительность", "battery" to "Батарея",
         "speedProfile" to "Профиль скорости (быстро)", "speed" to "Скорость (рекомендуется)", "everything" to "Всё (максимум)"
     ),
+    "fil" to mapOf(
+        "targetNotify" to "Target: %s", "applied" to "Nailapat ang mga setting ng laro: %s (%s / %s)",
+        "scaleOnly" to "Gumana ang resolution command para sa %s, pero tinanggihan ang Game Mode. Tingnan ang Logs.",
+        "modeOnly" to "Nailapat ang Game Mode sa %s, pero nabigo ang resolution command. Tingnan ang Logs.",
+        "applyFailed" to "Parehong nabigo ang resolution at Game Mode para sa %s. Tingnan ang Logs.",
+        "compileDone" to "Pinatakbo ang DexOpt %s.", "compileFailed" to "Nabigo ang DexOpt %s. Tingnan ang Shizuku at Logs.",
+        "tuned" to "Nailapat ang low-latency tuning ng SurfaceFlinger.", "surfaceReset" to "Naibalik sa default ang SurfaceFlinger.",
+        "surfaceFailed" to "Nabigo ang mga command ng SurfaceFlinger. Tingnan ang Shizuku at Logs.",
+        "crosshairOn" to "Naka-ON ang Crosshair Overlay", "crosshairOff" to "Naka-OFF ang Crosshair Overlay",
+        "hudOn" to "Naka-ON ang Floating HUD", "hudOff" to "Naka-OFF ang Floating HUD",
+        "blackOn" to "Aktibo ang AMOLED AFK Screen (i-double tap para lumabas)", "blackOff" to "Pinatay ang AMOLED AFK Screen",
+        "headsUpOn" to "Hinarangan ang Heads-Up Notif", "headsUpOff" to "Ibinalik ang Heads-Up Notif",
+        "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger at Frame Pacing Tuner",
+        "crosshairTitle" to "Crosshair at Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM at Thermal HUD",
+        "blackTitle" to "Black Screen Auto-Farming (AMOLED)", "headsTitle" to "Heads-Up Notification at Call Blocker",
+        "offset" to "Offset X: %s px • Y: %s px", "gameCommand" to "Mga command ng laro (Android 12+)",
+        "standard" to "Standard", "performance" to "Performance", "battery" to "Baterya",
+        "speedProfile" to "Speed-Profile (Mabilis)", "speed" to "Speed (Inirerekomenda)", "everything" to "Everything (Max)"
+    ),
+    "vi" to mapOf(
+        "targetNotify" to "Mục tiêu: %s", "applied" to "Đã áp dụng cài đặt game: %s (%s / %s)",
+        "scaleOnly" to "Lệnh giảm độ phân giải cho %s thành công, nhưng Game Mode bị từ chối. Hãy xem Logs.",
+        "modeOnly" to "Đã áp dụng Game Mode cho %s, nhưng lệnh độ phân giải thất bại. Hãy xem Logs.",
+        "applyFailed" to "Cả lệnh độ phân giải và Game Mode cho %s đều thất bại. Hãy xem Logs.",
+        "compileDone" to "Đã chạy DexOpt %s.", "compileFailed" to "DexOpt %s thất bại. Hãy kiểm tra Shizuku và Logs.",
+        "tuned" to "Đã áp dụng tinh chỉnh độ trễ thấp SurfaceFlinger.", "surfaceReset" to "Đã đặt lại SurfaceFlinger về mặc định.",
+        "surfaceFailed" to "Lệnh SurfaceFlinger thất bại. Hãy kiểm tra Shizuku và Logs.",
+        "crosshairOn" to "Tâm ngắm nổi ĐANG BẬT", "crosshairOff" to "Tâm ngắm nổi ĐÃ TẮT",
+        "hudOn" to "HUD nổi ĐANG BẬT", "hudOff" to "HUD nổi ĐÃ TẮT",
+        "blackOn" to "Màn hình đen AMOLED ĐANG BẬT (chạm 2 lần để tắt)", "blackOff" to "Đã tắt màn hình đen AMOLED",
+        "headsUpOn" to "Đã chặn thông báo nổi", "headsUpOff" to "Đã khôi phục thông báo nổi",
+        "compilerTitle" to "Trình biên dịch ART / Tăng tốc DexOpt", "surfaceTitle" to "Tinh chỉnh SurfaceFlinger & Nhịp khung hình",
+        "crosshairTitle" to "Lớp phủ tâm ngắm & hỗ trợ ngắm", "hudTitle" to "HUD FPS, RAM & Nhiệt độ thời gian thực",
+        "blackTitle" to "Màn hình đen treo máy (AMOLED)", "headsTitle" to "Chặn thông báo nổi & cuộc gọi",
+        "offset" to "Lệch X: %s px • Y: %s px", "gameCommand" to "Lệnh thiết lập trò chơi (Android 12+)",
+        "standard" to "Tiêu chuẩn", "performance" to "Hiệu năng", "battery" to "Pin",
+        "speedProfile" to "Speed-Profile (Nhanh)", "speed" to "Speed (Khuyên dùng)", "everything" to "Everything (Tối đa)"
+    ),
     "en" to mapOf(
         "targetNotify" to "Target: %s", "applied" to "Game settings applied: %s (%s / %s)",
         "scaleOnly" to "The resolution command succeeded for %s, but Game Mode was rejected. Check Logs.",
         "modeOnly" to "Game Mode was applied to %s, but the resolution command failed. Check Logs.",
         "applyFailed" to "Both resolution and Game Mode commands failed for %s. Check Logs.",
-        "compileDone" to "DexOpt %s executed.",
+        "compileDone" to "DexOpt %s executed.", "compileFailed" to "DexOpt %s failed. Check Shizuku access and Logs.",
         "tuned" to "SurfaceFlinger low-latency tuning applied.", "surfaceReset" to "SurfaceFlinger restored to defaults.",
+        "surfaceFailed" to "SurfaceFlinger commands failed. Check Shizuku access and Logs.",
+        "crosshairOn" to "Crosshair Overlay ON", "crosshairOff" to "Crosshair Overlay OFF",
+        "hudOn" to "Floating HUD ON", "hudOff" to "Floating HUD OFF",
+        "blackOn" to "AMOLED AFK Screen active (double-tap screen to close)", "blackOff" to "AMOLED AFK Screen disabled",
+        "headsUpOn" to "Heads-Up notifications blocked", "headsUpOff" to "Heads-Up notifications restored",
         "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
         "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
         "blackTitle" to "Black Screen Auto-Farming (AMOLED)", "headsTitle" to "Heads-Up Notification & Call Blocker",
@@ -364,8 +490,13 @@ private val GAME_EXTRA = mapOf(
         "scaleOnly" to "Perintah resolusi %s berhasil, tetapi Game Mode ditolak. Periksa tab Logs.",
         "modeOnly" to "Game Mode %s berhasil diterapkan, tetapi perintah resolusi gagal. Periksa tab Logs.",
         "applyFailed" to "Perintah resolusi dan Game Mode untuk %s sama-sama gagal. Periksa tab Logs.",
-        "compileDone" to "DexOpt %s dijalankan.",
+        "compileDone" to "DexOpt %s dijalankan.", "compileFailed" to "DexOpt %s gagal. Periksa izin Shizuku dan tab Logs.",
         "tuned" to "SurfaceFlinger Low-Latency Tune aktif.", "surfaceReset" to "SurfaceFlinger dikembalikan ke default.",
+        "surfaceFailed" to "Perintah SurfaceFlinger gagal. Periksa izin Shizuku dan tab Logs.",
+        "crosshairOn" to "Crosshair Overlay AKTIF", "crosshairOff" to "Crosshair Overlay MATI",
+        "hudOn" to "Floating HUD AKTIF", "hudOff" to "Floating HUD MATI",
+        "blackOn" to "Layar AFK AMOLED aktif (ketuk 2x layar untuk buka)", "blackOff" to "Layar AFK AMOLED dimatikan",
+        "headsUpOn" to "Notifikasi Heads-Up diblokir", "headsUpOff" to "Notifikasi Heads-Up dipulihkan",
         "compilerTitle" to "ART Compiler / DexOpt Booster", "surfaceTitle" to "SurfaceFlinger & Frame Pacing Tuner",
         "crosshairTitle" to "Crosshair & Aim Assist Overlay", "hudTitle" to "Real-Time FPS, RAM & Thermal HUD",
         "blackTitle" to "Black Screen Auto-Farming (AMOLED)", "headsTitle" to "Heads-Up Notification & Call Blocker",
@@ -820,8 +951,8 @@ Button(
 onClick = {
 val pkg = targetPkg.trim()
 if (pkg.isEmpty()) return@Button
-backend.runShellCommand("cmd package compile -m $dexoptMode -f $pkg")
-onNotify(gameText(effLang, "compileDone", dexoptMode))
+val ok = backend.runShellCommand("cmd package compile -m $dexoptMode -f $pkg")
+onNotify(gameText(effLang, if (ok) "compileDone" else "compileFailed", dexoptMode))
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
@@ -850,10 +981,12 @@ horizontalArrangement = Arrangement.spacedBy(8.dp)
 Button(
 onClick = {
 pendingHighRiskAction = "SurfaceFlinger Low-Latency Tune" to {
-backend.runShellCommand("service call SurfaceFlinger 1008 i32 1")
-backend.runShellCommand("setprop debug.sf.latch_unsignaled 1")
-backend.runShellCommand("setprop debug.egl.swapinterval 0")
-onNotify(gameText(effLang, "tuned"))
+val anyOk = listOf(
+    "service call SurfaceFlinger 1008 i32 1",
+    "setprop debug.sf.latch_unsignaled 1",
+    "setprop debug.egl.swapinterval 0"
+).map(backend::runShellCommand).any { it }
+onNotify(gameText(effLang, if (anyOk) "tuned" else "surfaceFailed"))
 }
 },
 modifier = Modifier.weight(1f),
@@ -871,9 +1004,11 @@ fontWeight = FontWeight.Bold
 }
 Button(
 onClick = {
-backend.runShellCommand("service call SurfaceFlinger 1008 i32 0")
-backend.runShellCommand("setprop debug.sf.latch_unsignaled 0")
-onNotify(gameText(effLang, "surfaceReset"))
+val anyOk = listOf(
+    "service call SurfaceFlinger 1008 i32 0",
+    "setprop debug.sf.latch_unsignaled 0"
+).map(backend::runShellCommand).any { it }
+onNotify(gameText(effLang, if (anyOk) "surfaceReset" else "surfaceFailed"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -906,7 +1041,7 @@ if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
 crosshairEnabled = enabled
 prefs.edit().putBoolean("vg_ov_crosshair", enabled).apply()
 context.sendBroadcast(Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName))
-onNotify(if (enabled) "Crosshair Overlay ON" else "Crosshair Overlay OFF")
+onNotify(gameText(effLang, if (enabled) "crosshairOn" else "crosshairOff"))
 }
 )
 if (crosshairEnabled) {
@@ -978,7 +1113,7 @@ if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
 hudEnabled = enabled
 prefs.edit().putBoolean("vg_ov_hud", enabled).apply()
 context.sendBroadcast(Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName))
-onNotify(if (enabled) "Floating HUD ON" else "Floating HUD OFF")
+onNotify(gameText(effLang, if (enabled) "hudOn" else "hudOff"))
 }
 )
 // 9. Black Screen Auto-Farming (AMOLED Saver)
@@ -991,7 +1126,7 @@ if (enabled && !ensureOverlayPermission()) return@ToggleFeatureRow
 blackScreenEnabled = enabled
 prefs.edit().putBoolean("vg_ov_blackscreen", enabled).apply()
 context.sendBroadcast(Intent("com.lightkrusher.vanguard.UPDATE_OVERLAYS").setPackage(context.packageName))
-onNotify(if (enabled) "AMOLED AFK Screen aktif (ketuk 2x layar untuk buka)" else "AMOLED AFK Screen dimatikan")
+onNotify(gameText(effLang, if (enabled) "blackOn" else "blackOff"))
 }
 )
 // 10. Heads-Up Notification & Call Blocker
@@ -1000,11 +1135,14 @@ title = gameText(effLang, "headsTitle"),
 desc = gameText(effLang, "headsUp"),
 checked = headsUpBlocked,
 onCheckedChange = { blocked ->
-headsUpBlocked = blocked
-prefs.edit().putBoolean("vg_game_block_headsup", blocked).apply()
 val v = if (blocked) "0" else "1"
-backend.runShellCommand("settings put global heads_up_notifications_enabled $v")
-onNotify(if (blocked) "Heads-Up Notif diblokir" else "Heads-Up Notif dipulihkan")
+if (backend.runShellCommand("settings put global heads_up_notifications_enabled $v")) {
+    headsUpBlocked = blocked
+    prefs.edit().putBoolean("vg_game_block_headsup", blocked).apply()
+    onNotify(gameText(effLang, if (blocked) "headsUpOn" else "headsUpOff"))
+} else {
+    onNotify(gameText(effLang, "applyFailed", targetPkg.trim()))
+}
 }
 )
 }

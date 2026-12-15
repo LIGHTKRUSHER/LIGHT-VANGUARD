@@ -42,6 +42,8 @@ fun LogsScreen(
         "es" -> "[INFO] Aún no hay registros de ejecución."
         "pt" -> "[INFO] Ainda não há logs de execução."
         "ru" -> "[INFO] Логов выполнения пока нет."
+        "fil" -> "[INFO] Wala pang mga execution log."
+        "vi" -> "[INFO] Chưa có nhật ký thực thi."
         else -> "[INFO] Belum ada log eksekusi."
     }
     AccentPanelCard {

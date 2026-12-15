@@ -235,6 +235,64 @@ private val SYS_NET_COPY = mapOf(
         "reverted" to "Display reverted to factory resolution.",
         "warning" to "Freezing an app connected to system services may stop dependent apps. You can restore it at any time using the Restore button."
     ),
+    "fil" to mapOf(
+        "banner" to "SYSTEM, NETWORK & AUDIO • Advanced na Kontrol",
+        "guide" to "May 15-segundong auto-revert timer ang mga pagbabago sa Resolution/DPI. Protektado ang mga core Android package laban sa Debloater upang maiwasan ang boot loop.",
+        "display" to "Custom Resolution at DPI (15s Auto-Revert)",
+        "displayHint" to "Baguhin ang laki at density ng screen na may awtomatikong pagbalik",
+        "invalid" to "Ang mga value ng Resolution/DPI ay lampas sa ligtas na saklaw!",
+        "apply" to "Ilapat ang DPI/Resolution",
+        "factory" to "Naibalik sa factory settings ang laki at density ng display.",
+        "reset" to "Factory Reset",
+        "debloat" to "Smart Debloater, Freezer at App Firewall",
+        "debloatHint" to "Pamahalaan ang bloatware, i-freeze ang mga app, at kontrolin ang internet ng bawat app",
+        "searchApp" to "Maghanap ng app o mag-type ng package...",
+        "protected" to "NAKA-BLOCK: Protektado ang core system package!",
+        "doze" to "Deep Doze, Cache Cleaner at Katayuan ng Baterya",
+        "dozeHint" to "Ipilit ang idle Doze, linisin ang mga app cache, at subukan ang katayuan ng baterya",
+        "cache" to "Nalinis na ang lahat ng app cache!",
+        "dns" to "Private DNS Ad Blocker at 5G/LTE Settings",
+        "dnsHint" to "I-block ang mga ad sa DNS nang walang VPN at buksan ang RadioInfo",
+        "radioOpening" to "Binubuksan ang nakatagong 5G/LTE RadioInfo menu...",
+        "radio" to "Buksan ang Nakatagong 5G/LTE RadioInfo",
+        "audio" to "SonicPulse EQ at Mga Kontrol sa Privacy ng Sensor",
+        "audioHint" to "Mga preset ng FPS footstep EQ at pandaigdigang kontrol ng camera/microphone",
+        "camera" to "I-disable ang Camera Sensor sa Buong System",
+        "microphone" to "I-disable ang Microphone Sensor sa Buong System",
+        "swapHint" to "Ayusin ang kernel swappiness at palayain ang malinis na memory pages",
+        "saved" to "Na-save ang configuration ng display: %s",
+        "reverted" to "Ibinalik ang display sa factory resolution.",
+        "warning" to "Ang pag-freeze ng app na nakakonekta sa mga system service ay maaaring makapagpatigil sa mga dependent app. Maaari mo itong ibalik anumang oras gamit ang button na Ibalik."
+    ),
+    "vi" to mapOf(
+        "banner" to "HỆ THỐNG, MẠNG & ÂM THANH • Điều khiển nâng cao",
+        "guide" to "Thay đổi Độ phân giải/DPI có bộ đếm tự hoàn tác sau 15 giây. Các gói lõi Android được bảo vệ khỏi Debloater để tránh lỗi khởi động.",
+        "display" to "Độ phân giải & DPI tùy chỉnh (Tự hoàn tác 15s)",
+        "displayHint" to "Thay đổi kích thước và mật độ màn hình có bảo vệ tự hoàn tác",
+        "invalid" to "Giá trị Độ phân giải/DPI nằm ngoài phạm vi an toàn!",
+        "apply" to "Áp dụng DPI/Độ phân giải",
+        "factory" to "Đã khôi phục kích thước và mật độ màn hình về mặc định.",
+        "reset" to "Khôi phục mặc định",
+        "debloat" to "Debloater thông minh, Đóng băng & Tường lửa ứng dụng",
+        "debloatHint" to "Quản lý bloatware, đóng băng ứng dụng và kiểm soát truy cập mạng từng ứng dụng",
+        "searchApp" to "Tìm ứng dụng hoặc nhập tên gói...",
+        "protected" to "ĐÃ CHẶN: Gói hệ thống cốt lõi được bảo vệ!",
+        "doze" to "Deep Doze, Dọn bộ nhớ đệm & Trạng thái pin",
+        "dozeHint" to "Ép chế độ nghỉ Doze, dọn bộ nhớ đệm và kiểm tra trạng thái pin",
+        "cache" to "Đã dọn toàn bộ bộ nhớ đệm ứng dụng!",
+        "dns" to "Chặn quảng cáo Private DNS & Cài đặt 5G/LTE",
+        "dnsHint" to "Chặn quảng cáo qua DNS không cần VPN và mở RadioInfo",
+        "radioOpening" to "Đang mở menu 5G/LTE RadioInfo ẩn...",
+        "radio" to "Mở 5G/LTE RadioInfo ẩn",
+        "audio" to "SonicPulse EQ & Kiểm soát quyền riêng tư cảm biến",
+        "audioHint" to "Cấu hình EQ tiếng bước chân FPS và tắt/bật camera/mic toàn hệ thống",
+        "camera" to "Tắt cảm biến Camera toàn hệ thống",
+        "microphone" to "Tắt cảm biến Micro toàn hệ thống",
+        "swapHint" to "Tinh chỉnh swappiness nhân và giải phóng trang bộ nhớ",
+        "saved" to "Đã lưu cấu hình màn hình: %s",
+        "reverted" to "Đã hoàn tác màn hình về độ phân giải gốc.",
+        "warning" to "Đóng băng ứng dụng liên kết với dịch vụ hệ thống có thể làm dừng các ứng dụng phụ thuộc. Bạn có thể khôi phục bất kỳ lúc nào bằng nút Khôi phục."
+    ),
     "id" to mapOf(
         "banner" to "SYSTEM, NETWORK & AUDIO • Kontrol Tingkat Lanjut",
         "guide" to "Perubahan Resolusi/DPI dilindungi timer Auto-Revert 15 detik agar layar tidak terkunci. Paket inti Android dikunci otomatis dari Smart Debloater demi mencegah bootloop.",
@@ -275,7 +333,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "バッテリー残量をテスト: %s%%", "spoofed" to "バッテリー残量をテスト設定: %s%%",
         "batteryReset" to "バッテリー情報を実機の値に戻しました。", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "ZRAM と仮想スワップ最適化 (Root UID 0)", "gamingZram" to "ゲーム用 ZRAM (20)", "default60" to "既定 (60)",
-        "zramApplied" to "ZRAM swappiness を 20 に設定し、キャッシュを削除しました (Root)。", "zramReset" to "ZRAM swappiness を 60 に戻しました。"
+        "zramApplied" to "ZRAM swappiness を 20 に設定し、キャッシュを削除しました (Root)。", "zramReset" to "ZRAM swappiness を 60 に戻しました。",
+        "dnsAuto" to "オフ / 自動", "eqFootstep" to "FPS 足音", "eqBass" to "重低音", "eqVocal" to "クリア音声",
+        "camOff" to "カメラセンサーを無効にしました", "camOn" to "カメラセンサーを有効にしました",
+        "micOff" to "マイクセンサーを無効にしました", "micOn" to "マイクセンサーを有効にしました",
+        "cmdFailed" to "コマンドに失敗しました。Shizuku 権限とログを確認してください。"
     ),
     "zh" to mapOf(
         "width" to "宽度", "height" to "高度", "protectedLabel" to "已保护",
@@ -285,7 +347,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "模拟电池电量：%s%%", "spoofed" to "已模拟电池电量：%s%%",
         "batteryReset" to "电池状态已恢复为硬件实际值。", "dnsSelected" to "Private DNS：%s", "eqSelected" to "SonicPulse 均衡器：%s",
         "zramTitle" to "ZRAM 与虚拟交换优化（Root UID 0）", "gamingZram" to "游戏 ZRAM (20)", "default60" to "默认 (60)",
-        "zramApplied" to "已设置 ZRAM swappiness=20 并清理缓存（Root）！", "zramReset" to "ZRAM swappiness 已恢复为 60。"
+        "zramApplied" to "已设置 ZRAM swappiness=20 并清理缓存（Root）！", "zramReset" to "ZRAM swappiness 已恢复为 60。",
+        "dnsAuto" to "关闭 / 自动", "eqFootstep" to "FPS 脚步声", "eqBass" to "重低音", "eqVocal" to "清晰人声",
+        "camOff" to "摄像头传感器已禁用", "camOn" to "摄像头传感器已启用",
+        "micOff" to "麦克风传感器已禁用", "micOn" to "麦克风传感器已启用",
+        "cmdFailed" to "命令执行失败。请检查 Shizuku 权限和日志。"
     ),
     "es" to mapOf(
         "width" to "Ancho", "height" to "Alto", "protectedLabel" to "PROTEGIDO",
@@ -295,7 +361,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "Nivel de batería simulado: %s%%", "spoofed" to "Nivel de batería simulado: %s%%",
         "batteryReset" to "Estado de batería restaurado al valor real del hardware.", "dnsSelected" to "DNS privado: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "Optimizador ZRAM y Swap virtual (Root UID 0)", "gamingZram" to "ZRAM para juegos (20)", "default60" to "Predeterminado (60)",
-        "zramApplied" to "Swappiness ZRAM=20 y caché limpiada (Root).", "zramReset" to "Swappiness ZRAM restaurado a 60."
+        "zramApplied" to "Swappiness ZRAM=20 y caché limpiada (Root).", "zramReset" to "Swappiness ZRAM restaurado a 60.",
+        "dnsAuto" to "Desactivado / Auto", "eqFootstep" to "Pasos FPS", "eqBass" to "Graves profundos", "eqVocal" to "Voz clara",
+        "camOff" to "Sensor de cámara DESACTIVADO", "camOn" to "Sensor de cámara ACTIVADO",
+        "micOff" to "Sensor de micrófono DESACTIVADO", "micOn" to "Sensor de micrófono ACTIVADO",
+        "cmdFailed" to "Error al ejecutar el comando. Comprueba Shizuku y los registros."
     ),
     "pt" to mapOf(
         "width" to "Largura", "height" to "Altura", "protectedLabel" to "PROTEGIDO",
@@ -305,7 +375,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "Nível de bateria simulado: %s%%", "spoofed" to "Nível de bateria simulado: %s%%",
         "batteryReset" to "Estado da bateria restaurado ao valor real do hardware.", "dnsSelected" to "DNS privado: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "Otimizador ZRAM e Swap virtual (Root UID 0)", "gamingZram" to "ZRAM para jogos (20)", "default60" to "Padrão (60)",
-        "zramApplied" to "Swappiness ZRAM=20 e cache limpo (Root).", "zramReset" to "Swappiness ZRAM restaurado para 60."
+        "zramApplied" to "Swappiness ZRAM=20 e cache limpo (Root).", "zramReset" to "Swappiness ZRAM restaurado para 60.",
+        "dnsAuto" to "Desligado / Auto", "eqFootstep" to "Passos FPS", "eqBass" to "Graves intensos", "eqVocal" to "Voz nítida",
+        "camOff" to "Sensor da câmera DESATIVADO", "camOn" to "Sensor da câmera ATIVADO",
+        "micOff" to "Sensor do microfone DESATIVADO", "micOn" to "Sensor do microfone ATIVADO",
+        "cmdFailed" to "Falha no comando. Verifique o acesso do Shizuku e os logs."
     ),
     "ru" to mapOf(
         "width" to "Ширина", "height" to "Высота", "protectedLabel" to "ЗАЩИЩЕНО",
@@ -315,7 +389,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "Тестовый уровень батареи: %s%%", "spoofed" to "Установлен тестовый уровень батареи: %s%%",
         "batteryReset" to "Данные батареи возвращены к показаниям оборудования.", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "Оптимизация ZRAM и виртуального Swap (Root UID 0)", "gamingZram" to "ZRAM для игр (20)", "default60" to "По умолчанию (60)",
-        "zramApplied" to "Swappiness ZRAM=20, кэш очищен (Root).", "zramReset" to "Swappiness ZRAM возвращён к 60."
+        "zramApplied" to "Swappiness ZRAM=20, кэш очищен (Root).", "zramReset" to "Swappiness ZRAM возвращён к 60.",
+        "dnsAuto" to "Выкл / Авто", "eqFootstep" to "Шаги FPS", "eqBass" to "Глубокий бас", "eqVocal" to "Чёткий голос",
+        "camOff" to "Датчик камеры ОТКЛЮЧЁН", "camOn" to "Датчик камеры ВКЛЮЧЁН",
+        "micOff" to "Датчик микрофона ОТКЛЮЧЁН", "micOn" to "Датчик микрофона ВКЛЮЧЁН",
+        "cmdFailed" to "Сбой команды. Проверьте доступ Shizuku и журнал."
     ),
     "en" to mapOf(
         "width" to "Width", "height" to "Height", "protectedLabel" to "PROTECTED",
@@ -325,7 +403,39 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "Fake Battery Level: %s%%", "spoofed" to "Battery level spoofed: %s%%",
         "batteryReset" to "Battery telemetry reset to real hardware.", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "ZRAM & Virtual Swap Optimizer (Root UID 0)", "gamingZram" to "Gaming ZRAM (20)", "default60" to "Default (60)",
-        "zramApplied" to "ZRAM swappiness set to 20 and cache cleared (Root).", "zramReset" to "ZRAM swappiness restored to 60."
+        "zramApplied" to "ZRAM swappiness set to 20 and cache cleared (Root).", "zramReset" to "ZRAM swappiness restored to 60.",
+        "dnsAuto" to "Off / Auto", "eqFootstep" to "FPS Footstep", "eqBass" to "Deep Bass", "eqVocal" to "Clear Voice",
+        "camOff" to "Camera Sensor DISABLED", "camOn" to "Camera Sensor ENABLED",
+        "micOff" to "Microphone Sensor DISABLED", "micOn" to "Microphone Sensor ENABLED",
+        "cmdFailed" to "Command failed. Check Shizuku access and Logs."
+    ),
+    "fil" to mapOf(
+        "width" to "Lapad", "height" to "Taas", "protectedLabel" to "PROTEKTADO",
+        "freeze" to "I-freeze", "restoreApp" to "Ibalik", "blockNet" to "I-block ang Net",
+        "frozen" to "Na-freeze: %s", "restoredApp" to "Naibalik: %s", "networkBlocked" to "Na-block ang network para sa: %s",
+        "forceDeep" to "Ipilit ang Deep Doze", "dozeOn" to "Naka-enable ang Deep Doze Force-Idle.", "trimAll" to "Linisin Lahat ng Cache",
+        "fakeBattery" to "Test na Antas ng Baterya: %s%%", "spoofed" to "Antas ng baterya itinakda sa: %s%%",
+        "batteryReset" to "Naibalik sa tunay na hardware ang telemetriya ng baterya.", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
+        "zramTitle" to "ZRAM at Virtual Swap Optimizer (Root UID 0)", "gamingZram" to "Gaming ZRAM (20)", "default60" to "Default (60)",
+        "zramApplied" to "Itinakda ang ZRAM swappiness sa 20 at nilinis ang cache (Root).", "zramReset" to "Ibinalik sa 60 ang ZRAM swappiness.",
+        "dnsAuto" to "Off / Auto", "eqFootstep" to "FPS Footstep", "eqBass" to "Malalim na Bass", "eqVocal" to "Malinaw na Boses",
+        "camOff" to "Naka-DISABLE ang Camera Sensor", "camOn" to "Naka-ENABLE ang Camera Sensor",
+        "micOff" to "Naka-DISABLE ang Microphone Sensor", "micOn" to "Naka-ENABLE ang Microphone Sensor",
+        "cmdFailed" to "Nabigo ang utos. Suriin ang access ng Shizuku at Logs."
+    ),
+    "vi" to mapOf(
+        "width" to "Rộng", "height" to "Cao", "protectedLabel" to "ĐƯỢC BẢO VỆ",
+        "freeze" to "Đóng băng", "restoreApp" to "Khôi phục", "blockNet" to "Chặn mạng",
+        "frozen" to "Đã đóng băng: %s", "restoredApp" to "Đã khôi phục: %s", "networkBlocked" to "Đã chặn mạng cho: %s",
+        "forceDeep" to "Ép Deep Doze", "dozeOn" to "Đã bật Deep Doze Force-Idle.", "trimAll" to "Dọn sạch Cache",
+        "fakeBattery" to "Mức pin thử nghiệm: %s%%", "spoofed" to "Đã đặt mức pin thử nghiệm: %s%%",
+        "batteryReset" to "Đã khôi phục dữ liệu pin về phần cứng thật.", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
+        "zramTitle" to "Tối ưu ZRAM & Swap ảo (Root UID 0)", "gamingZram" to "ZRAM Gaming (20)", "default60" to "Mặc định (60)",
+        "zramApplied" to "Đã đặt ZRAM swappiness=20 và dọn cache (Root).", "zramReset" to "Đã khôi phục ZRAM swappiness về 60.",
+        "dnsAuto" to "Tắt / Tự động", "eqFootstep" to "Bước chân FPS", "eqBass" to "Âm trầm sâu", "eqVocal" to "Giọng rõ nét",
+        "camOff" to "Đã TẮT cảm biến Camera", "camOn" to "Đã BẬT cảm biến Camera",
+        "micOff" to "Đã TẮT cảm biến Micro", "micOn" to "Đã BẬT cảm biến Micro",
+        "cmdFailed" to "Lệnh thất bại. Hãy kiểm tra quyền Shizuku và Nhật ký."
     ),
     "id" to mapOf(
         "width" to "Lebar", "height" to "Tinggi", "protectedLabel" to "DILINDUNGI",
@@ -335,7 +445,11 @@ private val SYS_NET_EXTRA = mapOf(
         "fakeBattery" to "Simulasi Level Baterai: %s%%", "spoofed" to "Level baterai disimulasikan: %s%%",
         "batteryReset" to "Telemetri baterai dikembalikan ke perangkat keras.", "dnsSelected" to "Private DNS: %s", "eqSelected" to "SonicPulse EQ: %s",
         "zramTitle" to "ZRAM & Virtual Swap Optimizer (Root UID 0)", "gamingZram" to "Gaming ZRAM (20)", "default60" to "Default (60)",
-        "zramApplied" to "ZRAM Swappiness=20 & Cache dibersihkan (Root)!", "zramReset" to "ZRAM Swappiness dikembalikan ke 60."
+        "zramApplied" to "ZRAM Swappiness=20 & Cache dibersihkan (Root)!", "zramReset" to "ZRAM Swappiness dikembalikan ke 60.",
+        "dnsAuto" to "Mati / Otomatis", "eqFootstep" to "FPS Footstep", "eqBass" to "Deep Bass", "eqVocal" to "Suara Jernih",
+        "camOff" to "Sensor Kamera DIMATIKAN", "camOn" to "Sensor Kamera DIAKTIFKAN",
+        "micOff" to "Sensor Mikrofon DIMATIKAN", "micOn" to "Sensor Mikrofon DIAKTIFKAN",
+        "cmdFailed" to "Perintah gagal. Periksa akses Shizuku dan tab Logs."
     )
 )
 
@@ -515,9 +629,13 @@ fun SystemNetScreen(
 onNotify(sysNetText(effLang, "invalid"))
 return@Button
 }
-backend.runShellCommand("wm size ${w}x${h}")
-backend.runShellCommand("wm density $d")
+val okSize = backend.runShellCommand("wm size ${w}x${h}")
+val okDensity = backend.runShellCommand("wm density $d")
+if (okSize || okDensity) {
 pendingAutoRevertSummary = "${w}x${h} @ ${d} DPI"
+} else {
+onNotify(sysNetText(effLang, "cmdFailed"))
+}
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -534,9 +652,12 @@ fontWeight = FontWeight.Bold
 }
 Button(
 onClick = {
-backend.runShellCommand("wm size reset")
-backend.runShellCommand("wm density reset")
+val ok = backend.runShellCommand("wm size reset") || backend.runShellCommand("wm density reset")
+if (ok) {
 onNotify(sysNetText(effLang, "factory"))
+} else {
+onNotify(sysNetText(effLang, "cmdFailed"))
+}
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -651,8 +772,8 @@ onNotify(sysNetText(effLang, "protected"))
 return@Button
 }
 pendingDebloatAction = "Freeze / Disable $activePkg" to {
-backend.runShellCommand("pm disable-user --user 0 $activePkg")
-onNotify(sysNetText(effLang, "frozen", activePkg))
+val ok = backend.runShellCommand("pm disable-user --user 0 $activePkg")
+onNotify(if (ok) sysNetText(effLang, "frozen", activePkg) else sysNetText(effLang, "cmdFailed"))
 }
 },
 modifier = Modifier.weight(1f),
@@ -667,9 +788,9 @@ Text(sysNetText(effLang, "freeze"), fontSize = 11.sp, fontWeight = FontWeight.Bo
 Button(
 onClick = {
 if (activePkg.isEmpty()) return@Button
-backend.runShellCommand("pm enable $activePkg")
+val ok = backend.runShellCommand("pm enable $activePkg") ||
 backend.runShellCommand("cmd package install-existing --user 0 $activePkg")
-onNotify(sysNetText(effLang, "restoredApp", activePkg))
+onNotify(if (ok) sysNetText(effLang, "restoredApp", activePkg) else sysNetText(effLang, "cmdFailed"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(10.dp),
@@ -683,8 +804,8 @@ Text(sysNetText(effLang, "restoreApp"), fontSize = 11.sp, fontWeight = FontWeigh
 Button(
 onClick = {
 if (activePkg.isEmpty()) return@Button
-backend.runShellCommand("cmd connectivity set-package-networking-enabled false $activePkg")
-onNotify(sysNetText(effLang, "networkBlocked", activePkg))
+val ok = backend.runShellCommand("cmd connectivity set-package-networking-enabled false $activePkg")
+onNotify(if (ok) sysNetText(effLang, "networkBlocked", activePkg) else sysNetText(effLang, "cmdFailed"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(10.dp),
@@ -709,8 +830,8 @@ horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 Button(
 onClick = {
-backend.runShellCommand("dumpsys deviceidle force-idle")
-onNotify(sysNetText(effLang, "dozeOn"))
+val ok = backend.runShellCommand("dumpsys deviceidle force-idle")
+onNotify(if (ok) sysNetText(effLang, "dozeOn") else sysNetText(effLang, "cmdFailed"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -723,8 +844,8 @@ Text(sysNetText(effLang, "forceDeep"), fontSize = 11.sp, fontWeight = FontWeight
 }
 Button(
 onClick = {
-backend.runShellCommand("pm trim-caches 999999999999")
-onNotify(sysNetText(effLang, "cache"))
+val ok = backend.runShellCommand("pm trim-caches 999999999999")
+onNotify(if (ok) sysNetText(effLang, "cache") else sysNetText(effLang, "cmdFailed"))
 },
 modifier = Modifier.weight(1f),
 shape = RoundedCornerShape(12.dp),
@@ -749,12 +870,12 @@ fontWeight = FontWeight.SemiBold
 )
 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
 MiniChipBtn("Set $spoofBatteryPct%") {
-backend.runShellCommand("dumpsys battery set level $spoofBatteryPct")
-onNotify(sysNetText(effLang, "spoofed", spoofBatteryPct))
+val ok = backend.runShellCommand("dumpsys battery set level $spoofBatteryPct")
+onNotify(if (ok) sysNetText(effLang, "spoofed", spoofBatteryPct) else sysNetText(effLang, "cmdFailed"))
 }
 MiniChipBtn("Reset") {
-backend.runShellCommand("dumpsys battery reset")
-onNotify(sysNetText(effLang, "batteryReset"))
+val ok = backend.runShellCommand("dumpsys battery reset")
+onNotify(if (ok) sysNetText(effLang, "batteryReset") else sysNetText(effLang, "cmdFailed"))
 }
 }
 }
@@ -779,7 +900,7 @@ horizontalArrangement = Arrangement.spacedBy(6.dp),
 verticalArrangement = Arrangement.spacedBy(6.dp)
 ) {
 listOf(
-"default" to "Off / Auto",
+"default" to sysNetText(effLang, "dnsAuto"),
 "adguard-dns.com" to "AdGuard DNS",
 "one.one.one.one" to "Cloudflare 1.1.1.1",
 "dns.quad9.net" to "Quad9 Security"
@@ -791,16 +912,20 @@ modifier = Modifier
 .background(if (picked) colors.accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.04f))
 .border(1.dp, if (picked) colors.accent else colors.cardBorder, RoundedCornerShape(8.dp))
 .clickable {
-activeDnsHost = host
-prefs.edit().putString("vg_net_dns", host).apply()
-if (host == "default") {
-backend.runShellCommand("settings put global private_dns_mode opportunistic")
+val ok = if (host == "default") {
+backend.runShellCommand("settings put global private_dns_mode opportunistic") &&
 backend.runShellCommand("settings delete global private_dns_specifier")
 } else {
-backend.runShellCommand("settings put global private_dns_mode hostname")
+backend.runShellCommand("settings put global private_dns_mode hostname") &&
 backend.runShellCommand("settings put global private_dns_specifier $host")
 }
+if (ok) {
+activeDnsHost = host
+prefs.edit().putString("vg_net_dns", host).apply()
 onNotify(sysNetText(effLang, "dnsSelected", label))
+} else {
+onNotify(sysNetText(effLang, "cmdFailed"))
+}
 }
 .padding(horizontal = 10.dp, vertical = 6.dp)
 ) {
@@ -815,9 +940,9 @@ fontWeight = FontWeight.Bold
 }
 Button(
 onClick = {
-backend.runShellCommand("am start -n com.android.phone/.settings.RadioInfo")
+val ok = backend.runShellCommand("am start -n com.android.phone/.settings.RadioInfo") ||
 backend.runShellCommand("am start -n com.android.settings/.RadioInfo")
-onNotify(sysNetText(effLang, "radioOpening"))
+onNotify(if (ok) sysNetText(effLang, "radioOpening") else sysNetText(effLang, "cmdFailed"))
 },
 modifier = Modifier.fillMaxWidth(),
 shape = RoundedCornerShape(12.dp),
@@ -844,9 +969,9 @@ modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(6.dp)
 ) {
 listOf(
-"FOOTSTEP" to "FPS Footstep",
-"BASS" to "Deep Bass",
-"VOCAL" to "Clear Voice"
+"FOOTSTEP" to sysNetText(effLang, "eqFootstep"),
+"BASS" to sysNetText(effLang, "eqBass"),
+"VOCAL" to sysNetText(effLang, "eqVocal")
 ).forEach { (preset, label) ->
 val picked = selectedAudioPreset == preset
 Box(
@@ -876,11 +1001,14 @@ title = sysNetText(effLang, "camera"),
 desc = "cmd sensor_privacy enable 0 camera",
 checked = camBlocked,
 onCheckedChange = { off ->
+val action = if (off) "enable" else "disable"
+if (backend.runShellCommand("cmd sensor_privacy $action 0 camera")) {
 camBlocked = off
 prefs.edit().putBoolean("vg_priv_cam_off", off).apply()
-val action = if (off) "enable" else "disable"
-backend.runShellCommand("cmd sensor_privacy $action 0 camera")
-onNotify(if (off) "Sensor Kamera DIMATIKAN" else "Sensor Kamera DIAKTIFKAN")
+onNotify(sysNetText(effLang, if (off) "camOff" else "camOn"))
+} else {
+onNotify(sysNetText(effLang, "cmdFailed"))
+}
 }
 )
 // Mic Kill Switch
@@ -889,11 +1017,14 @@ title = sysNetText(effLang, "microphone"),
 desc = "cmd sensor_privacy enable 0 microphone",
 checked = micBlocked,
 onCheckedChange = { off ->
+val action = if (off) "enable" else "disable"
+if (backend.runShellCommand("cmd sensor_privacy $action 0 microphone")) {
 micBlocked = off
 prefs.edit().putBoolean("vg_priv_mic_off", off).apply()
-val action = if (off) "enable" else "disable"
-backend.runShellCommand("cmd sensor_privacy $action 0 microphone")
-onNotify(if (off) "Sensor Mikrofon DIMATIKAN" else "Sensor Mikrofon DIAKTIFKAN")
+onNotify(sysNetText(effLang, if (off) "micOff" else "micOn"))
+} else {
+onNotify(sysNetText(effLang, "cmdFailed"))
+}
 }
 )
 }
@@ -909,9 +1040,9 @@ horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 Button(
 onClick = {
-backend.runShellCommand("sysctl -w vm.swappiness=20")
+val ok = backend.runShellCommand("sysctl -w vm.swappiness=20") &&
 backend.runShellCommand("sync && echo 3 > /proc/sys/vm/drop_caches")
-onNotify(sysNetText(effLang, "zramApplied"))
+onNotify(if (ok) sysNetText(effLang, "zramApplied") else sysNetText(effLang, "cmdFailed"))
 },
 enabled = isRootUid0,
 modifier = Modifier.weight(1f),
@@ -925,8 +1056,8 @@ Text(sysNetText(effLang, "gamingZram"), fontSize = 11.sp, fontWeight = FontWeigh
 }
 Button(
 onClick = {
-backend.runShellCommand("sysctl -w vm.swappiness=60")
-onNotify(sysNetText(effLang, "zramReset"))
+val ok = backend.runShellCommand("sysctl -w vm.swappiness=60")
+onNotify(if (ok) sysNetText(effLang, "zramReset") else sysNetText(effLang, "cmdFailed"))
 },
 enabled = isRootUid0,
 modifier = Modifier.weight(1f),

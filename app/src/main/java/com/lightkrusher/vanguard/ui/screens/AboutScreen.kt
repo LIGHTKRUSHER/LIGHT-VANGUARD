@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -29,7 +31,13 @@ import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 @Composable
 fun AboutScreen() {
     val colors = LocalVanguardColors.current
+    val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val versionName = remember(context) {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull()?.takeIf { it.isNotBlank() } ?: "1.0.3"
+    }
 
     AccentPanelCard {
         Column(
@@ -48,7 +56,7 @@ fun AboutScreen() {
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "LIGHT Vanguard v1.0.0",
+                text = "LIGHT Vanguard v$versionName",
                 fontSize = 14.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = colors.text

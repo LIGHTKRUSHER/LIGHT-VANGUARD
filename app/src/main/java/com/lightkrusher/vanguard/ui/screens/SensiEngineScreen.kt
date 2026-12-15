@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -119,7 +120,14 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "DNA プリセット「Snappy Flick」を適用しました。",
         "sniperPreset" to "DNA プリセット「Micro-Aim Sniper」を適用しました。",
         "balancedPreset" to "DNA プリセット「Balanced Pro」を適用しました。",
-        "defaults" to "調整を初期値に戻しました。"
+        "defaults" to "調整を初期値に戻しました。",
+        "verifiedBanner" to "確認済み • ポインタ: %s | タップ: %sms | Slop: %spx",
+        "failedBanner" to "失敗 • 一部のコマンドに失敗したか、ポインタ設定を確認できませんでした。",
+        "perGamePkg" to "ゲーム別: %s",
+        "presetDnaTitle" to "DNA プリセット（ワンタップ）",
+        "touchDotTitle" to "タッチ点の視覚フィードバック",
+        "intervalLabel" to "間隔",
+        "swipeLabel" to "スワイプ"
     ),
     "zh" to mapOf(
         "applied" to "触控和陀螺仪校准已验证。",
@@ -138,7 +146,14 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "已应用 DNA 预设“Snappy Flick”。",
         "sniperPreset" to "已应用 DNA 预设“Micro-Aim Sniper”。",
         "balancedPreset" to "已应用 DNA 预设“Balanced Pro”。",
-        "defaults" to "校准设置已恢复默认值。"
+        "defaults" to "校准设置已恢复默认值。",
+        "verifiedBanner" to "已验证 • 指针: %s | 点击: %sms | 阈值: %spx",
+        "failedBanner" to "失败 • 部分命令执行失败或指针设置未能验证。",
+        "perGamePkg" to "单游戏: %s",
+        "presetDnaTitle" to "DNA 预设（一键配置）",
+        "touchDotTitle" to "触控白点视觉反馈",
+        "intervalLabel" to "间隔",
+        "swipeLabel" to "滑动速度"
     ),
     "es" to mapOf(
         "applied" to "Calibración táctil y del giroscopio verificada.",
@@ -157,7 +172,14 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "Se aplicó el perfil DNA «Snappy Flick».",
         "sniperPreset" to "Se aplicó el perfil DNA «Micro-Aim Sniper».",
         "balancedPreset" to "Se aplicó el perfil DNA «Balanced Pro».",
-        "defaults" to "La calibración volvió a los valores predeterminados."
+        "defaults" to "La calibración volvió a los valores predeterminados.",
+        "verifiedBanner" to "VERIFICADO • Puntero: %s | Toque: %sms | Slop: %spx",
+        "failedBanner" to "ERROR • Algunos comandos fallaron o no se pudo verificar el ajuste del puntero.",
+        "perGamePkg" to "Por juego: %s",
+        "presetDnaTitle" to "Ajustes DNA (1 toque)",
+        "touchDotTitle" to "Punto visual al tocar",
+        "intervalLabel" to "Intervalo",
+        "swipeLabel" to "Deslize"
     ),
     "pt" to mapOf(
         "applied" to "Calibração de toque e giroscópio verificada.",
@@ -176,7 +198,14 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "Predefinição DNA «Snappy Flick» aplicada.",
         "sniperPreset" to "Predefinição DNA «Micro-Aim Sniper» aplicada.",
         "balancedPreset" to "Predefinição DNA «Balanced Pro» aplicada.",
-        "defaults" to "A calibração voltou aos valores padrão."
+        "defaults" to "A calibração voltou aos valores padrão.",
+        "verifiedBanner" to "VERIFICADO • Ponteiro: %s | Toque: %sms | Slop: %spx",
+        "failedBanner" to "FALHA • Alguns comandos falharam ou o ajuste do ponteiro não pôde ser verificado.",
+        "perGamePkg" to "Por jogo: %s",
+        "presetDnaTitle" to "Predefinições DNA (1 toque)",
+        "touchDotTitle" to "Ponto visual de toque",
+        "intervalLabel" to "Intervalo",
+        "swipeLabel" to "Deslize"
     ),
     "ru" to mapOf(
         "applied" to "Калибровка касания и гироскопа проверена.",
@@ -195,7 +224,66 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "Применён DNA-профиль «Snappy Flick».",
         "sniperPreset" to "Применён DNA-профиль «Micro-Aim Sniper».",
         "balancedPreset" to "Применён DNA-профиль «Balanced Pro».",
-        "defaults" to "Калибровка сброшена к значениям по умолчанию."
+        "defaults" to "Калибровка сброшена к значениям по умолчанию.",
+        "verifiedBanner" to "ПРОВЕРЕНО • Указатель: %s | Касание: %s мс | Порог: %s px",
+        "failedBanner" to "ОШИБКА • Часть команд не выполнена или параметр указателя не подтверждён.",
+        "perGamePkg" to "Для игры: %s",
+        "presetDnaTitle" to "Пресеты DNA (в 1 касание)",
+        "touchDotTitle" to "Визуальная точка касания",
+        "intervalLabel" to "Интервал",
+        "swipeLabel" to "Свайп"
+    ),
+    "fil" to mapOf(
+        "applied" to "Na-verify ang touch at gyro calibration.",
+        "title" to "SENSI ENGINE • Touch at Gyro Calibration",
+        "guide" to "Inaayos ng mga setting na ito ang mga ligtas na parameter ng OS input nang hindi hinahawakan ang memorya ng laro. Subukan ang bilis ng swipe sa touch area sa ibaba.",
+        "profile" to "Calibration Profile at DNA Presets",
+        "global" to "Global Scope (Lahat ng App)",
+        "scopeGlobal" to "Global Profile",
+        "scopeGame" to "Per-Game Profile",
+        "dot" to "Magpakita ng puting tuldok tuwing hinahawakan ang screen",
+        "save" to "I-save at Ilapat ang Calibration",
+        "tester" to "Live Touch at Swipe Tester",
+        "touches" to "Mga Daliri",
+        "hint" to "Pindutin at mag-swipe sa lugar na ito para subukan ang tugon.",
+        "failed" to "Hindi ganap na nailapat ang calibration. Tingnan ang access ng Shizuku at Logs.",
+        "snappyPreset" to "Nailapat ang DNA preset: Snappy Flick.",
+        "sniperPreset" to "Nailapat ang DNA preset: Micro-Aim Sniper.",
+        "balancedPreset" to "Nailapat ang DNA preset: Balanced Pro.",
+        "defaults" to "Naibalik sa default ang calibration.",
+        "verifiedBanner" to "NA-VERIFY • Pointer: %s | Tap: %sms | Slop: %spx",
+        "failedBanner" to "NABIGO • Nabigo ang ilang command o hindi ma-verify ang setting ng pointer.",
+        "perGamePkg" to "Per-Game: %s",
+        "presetDnaTitle" to "Preset DNA (1-Tap Recipe)",
+        "touchDotTitle" to "Touch Dot Visual Feedback",
+        "intervalLabel" to "Interval",
+        "swipeLabel" to "Swipe"
+    ),
+    "vi" to mapOf(
+        "applied" to "Đã xác minh hiệu chỉnh cảm ứng & con quay hồi chuyển.",
+        "title" to "SENSI ENGINE • Hiệu chỉnh Cảm ứng & Gyro",
+        "guide" to "Cài đặt này điều chỉnh ngưỡng nhập liệu an toàn của hệ điều hành mà không can thiệp bộ nhớ trò chơi. Hãy thử tốc độ vuốt ở vùng cảm ứng bên dưới.",
+        "profile" to "Hồ sơ hiệu chỉnh & Cài đặt DNA",
+        "global" to "Phạm vi toàn cục (Tất cả ứng dụng)",
+        "scopeGlobal" to "Hồ sơ toàn cục",
+        "scopeGame" to "Hồ sơ theo game",
+        "dot" to "Hiện chấm trắng mỗi khi chạm vào màn hình",
+        "save" to "Lưu & Áp dụng hiệu chỉnh",
+        "tester" to "Kiểm tra cảm ứng & tốc độ vuốt",
+        "touches" to "Điểm chạm",
+        "hint" to "Chạm và vuốt trong khung này để kiểm tra độ nhạy.",
+        "failed" to "Hiệu chỉnh chưa được áp dụng hoàn toàn. Kiểm tra quyền Shizuku và Logs.",
+        "snappyPreset" to "Đã áp dụng cấu hình DNA: Snappy Flick.",
+        "sniperPreset" to "Đã áp dụng cấu hình DNA: Micro-Aim Sniper.",
+        "balancedPreset" to "Đã áp dụng cấu hình DNA: Balanced Pro.",
+        "defaults" to "Đã khôi phục hiệu chỉnh mặc định.",
+        "verifiedBanner" to "ĐÃ XÁC MINH • Pointer: %s | Chạm: %sms | Slop: %spx",
+        "failedBanner" to "THẤT BẠI • Một số lệnh lỗi hoặc không xác minh được thông số con trỏ.",
+        "perGamePkg" to "Theo game: %s",
+        "presetDnaTitle" to "Preset DNA (1 chạm)",
+        "touchDotTitle" to "Hiển thị điểm chạm trực quan",
+        "intervalLabel" to "Chu kỳ",
+        "swipeLabel" to "Tốc độ vuốt"
     ),
     "en" to mapOf(
         "applied" to "Touch & Gyro calibration was verified.",
@@ -214,7 +302,14 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "DNA preset applied: Snappy Flick.",
         "sniperPreset" to "DNA preset applied: Micro-Aim Sniper.",
         "balancedPreset" to "DNA preset applied: Balanced Pro.",
-        "defaults" to "Calibration restored to defaults."
+        "defaults" to "Calibration restored to defaults.",
+        "verifiedBanner" to "VERIFIED • Pointer: %s | Tap: %sms | Slop: %spx",
+        "failedBanner" to "FAILED • Some commands failed or the pointer setting could not be verified.",
+        "perGamePkg" to "Per-Game: %s",
+        "presetDnaTitle" to "Preset DNA (1-Tap Recipe)",
+        "touchDotTitle" to "Touch Dot Visual Feedback",
+        "intervalLabel" to "Interval",
+        "swipeLabel" to "Swipe"
     ),
     "id" to mapOf(
         "applied" to "Kalibrasi sentuhan dan gyro berhasil diverifikasi.",
@@ -233,12 +328,21 @@ private val SENSI_COPY = mapOf(
         "snappyPreset" to "Preset DNA Snappy Flick diterapkan.",
         "sniperPreset" to "Preset DNA Micro-Aim Sniper diterapkan.",
         "balancedPreset" to "Preset DNA Balanced Pro diterapkan.",
-        "defaults" to "Kalibrasi dikembalikan ke setelan awal."
+        "defaults" to "Kalibrasi dikembalikan ke setelan awal.",
+        "verifiedBanner" to "TERVERIFIKASI • Pointer: %s | Tap: %sms | Slop: %spx",
+        "failedBanner" to "GAGAL • Sebagian perintah gagal atau setelan pointer tidak terverifikasi.",
+        "perGamePkg" to "Per-Game: %s",
+        "presetDnaTitle" to "Preset DNA (1-Tap Recipe)",
+        "touchDotTitle" to "Umpan Balik Titik Sentuh",
+        "intervalLabel" to "Interval",
+        "swipeLabel" to "Swipe"
     )
 )
 
-private fun sensiText(langCode: String, key: String): String =
-    SENSI_COPY[langCode]?.getValue(key) ?: SENSI_COPY.getValue("en").getValue(key)
+private fun sensiText(langCode: String, key: String, vararg args: Any): String {
+    val template = SENSI_COPY[langCode]?.get(key) ?: SENSI_COPY.getValue("en").getValue(key)
+    return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -273,6 +377,7 @@ fun SensiEngineScreen(
     var showTouchDot by remember(storageKey) { mutableStateOf(initialProfile.showTouchDot) }
 
     var verifiedMsg by remember { mutableStateOf<String?>(null) }
+    var verifiedOk by remember { mutableStateOf(true) }
 
     // State Kanvas Uji Sentuh Interaktif
     var activePoints by remember { mutableStateOf<List<Offset>>(emptyList()) }
@@ -306,10 +411,11 @@ fun SensiEngineScreen(
         val readBackValue = readBack.getOrNull()?.trim()
         val applied = commandsSucceeded && readBackValue == pointerSpeed.toString()
         if (applied) prefs.edit().putString(storageKey, data.toJson()).apply()
+        verifiedOk = applied
         verifiedMsg = if (applied) {
-            "VERIFIED • Pointer: $readBackValue | Tap: ${tapDurationMs}ms | Slop: ${touchSlopPx}px"
+            sensiText(effLang, "verifiedBanner", readBackValue ?: "", tapDurationMs, touchSlopPx)
         } else {
-            "FAILED • Some commands failed or the pointer setting could not be verified."
+            sensiText(effLang, "failedBanner")
         }
 
         val statusMessage = if (applied) {
@@ -369,7 +475,7 @@ Text(
 text = if (profileScope == "GLOBAL") {
 sensiText(effLang, "global")
 } else {
-"Per-Game: $activeGamePkg"
+sensiText(effLang, "perGamePkg", activeGamePkg)
 },
 color = colors.muted,
 fontSize = 11.sp
@@ -407,7 +513,7 @@ fontWeight = FontWeight.Bold
 }
 // Preset DNA sekali klik
 Text(
-text = "Preset DNA (1-Tap Recipe)",
+text = sensiText(effLang, "presetDnaTitle"),
 color = colors.muted,
 fontSize = 11.sp,
 fontWeight = FontWeight.SemiBold
@@ -529,7 +635,7 @@ verticalAlignment = Alignment.CenterVertically
 ) {
 Column(modifier = Modifier.weight(1f)) {
 Text(
-text = "Touch Dot Visual Feedback",
+text = sensiText(effLang, "touchDotTitle"),
 color = colors.text,
 fontSize = 12.sp,
 fontWeight = FontWeight.SemiBold
@@ -568,25 +674,26 @@ fontWeight = FontWeight.Bold
 )
 }
 verifiedMsg?.let { msg ->
+val bannerColor = if (verifiedOk) colors.ok else colors.warn
 Row(
 modifier = Modifier
 .fillMaxWidth()
 .clip(RoundedCornerShape(10.dp))
-.background(colors.ok.copy(alpha = 0.12f))
-.border(1.dp, colors.ok.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+.background(bannerColor.copy(alpha = 0.12f))
+.border(1.dp, bannerColor.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
 .padding(horizontal = 10.dp, vertical = 7.dp),
 verticalAlignment = Alignment.CenterVertically,
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 Icon(
-imageVector = Icons.Rounded.CheckCircle,
+imageVector = if (verifiedOk) Icons.Rounded.CheckCircle else Icons.Rounded.Warning,
 contentDescription = null,
-tint = colors.ok,
+tint = bannerColor,
 modifier = Modifier.size(16.dp)
 )
 Text(
 text = msg,
-color = colors.ok,
+color = bannerColor,
 fontSize = 11.sp,
 fontWeight = FontWeight.Bold
 )
@@ -652,12 +759,12 @@ value = "${activePoints.size}",
 modifier = Modifier.weight(1f)
 )
 TouchStatPill(
-label = "Interval",
+label = sensiText(effLang, "intervalLabel"),
 value = if (measuredIntervalMs > 0f) String.format(Locale.US, "%.1f ms", measuredIntervalMs) else "--",
 modifier = Modifier.weight(1f)
 )
 TouchStatPill(
-label = "Swipe",
+label = sensiText(effLang, "swipeLabel"),
 value = if (measuredSwipeSpeed > 0f) String.format(Locale.US, "%.1f px/ms", measuredSwipeSpeed) else "--",
 modifier = Modifier.weight(1f)
 )

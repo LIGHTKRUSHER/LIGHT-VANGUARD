@@ -8,13 +8,12 @@ internal val GAME_SESSION_SETTINGS = listOf(
     "dynamic_power_savings_enabled",
     "adaptive_battery_management_enabled",
     "automatic_power_save_mode",
-    "master_sync_enabled",
     "wifi_scan_always_enabled",
     "ble_scan_always_enabled"
 )
 
 internal fun restoreSettingCommand(namespace: String, key: String, value: String): String {
-    return if (value.matches(Regex("""\d+(\.\d+)?"""))) {
+    return if (value.matches(Regex("""-?\d+(\.\d+)?"""))) {
         "settings put $namespace $key $value"
     } else {
         "settings delete $namespace $key"
@@ -34,15 +33,17 @@ internal fun restoreSavedGameLabSettings(
     val sessionSnapshot = prefs.getString("vg_lab_session_snapshot", null)
     if (sessionSnapshot != null || prefs.getBoolean("vg_lab_session_active", false)) {
         val values = sessionSnapshot?.let { runCatching { JSONObject(it) }.getOrNull() }
-        val sessionCommands = GAME_SESSION_SETTINGS.map { key ->
+        val keysToRestore = values?.keys()?.asSequence()?.toList()?.takeIf { it.isNotEmpty() }
+            ?: GAME_SESSION_SETTINGS
+        val sessionCommands = keysToRestore.mapNotNull { key ->
             values?.let { restoreSettingCommand("global", key, it.optString(key, "null")) }
         }
         attempted += sessionCommands.size
         val sessionRestored = sessionCommands.count { command ->
-            command != null && backend.runShellCommand(command)
+            backend.runShellCommand(command)
         }
         restored += sessionRestored
-        if (sessionRestored == sessionCommands.size && sessionSnapshot != null) {
+        if (sessionRestored == sessionCommands.size) {
             prefs.edit()
                 .remove("vg_lab_session_snapshot")
                 .putBoolean("vg_lab_session_active", false)
@@ -53,15 +54,14 @@ internal fun restoreSavedGameLabSettings(
     val previousPeak = prefs.getString("vg_lab_previous_peak_refresh", null)
     val previousMin = prefs.getString("vg_lab_previous_min_refresh", null)
     if (previousPeak != null || previousMin != null || prefs.getBoolean("vg_lab_refresh_active", false)) {
-        val peakRestored = previousPeak?.let {
-            backend.runShellCommand(restoreSettingCommand("system", "peak_refresh_rate", it))
-        } ?: false
-        val minRestored = previousMin?.let {
-            backend.runShellCommand(restoreSettingCommand("system", "min_refresh_rate", it))
-        } ?: false
-        attempted += 2
-        restored += listOf(peakRestored, minRestored).count { it }
-        if (peakRestored && minRestored) {
+        val refreshCommands = buildList {
+            if (previousPeak != null) add(restoreSettingCommand("system", "peak_refresh_rate", previousPeak))
+            if (previousMin != null) add(restoreSettingCommand("system", "min_refresh_rate", previousMin))
+        }
+        attempted += refreshCommands.size
+        val refreshRestored = refreshCommands.count { backend.runShellCommand(it) }
+        restored += refreshRestored
+        if (refreshRestored == refreshCommands.size) {
             prefs.edit()
                 .remove("vg_lab_previous_peak_refresh")
                 .remove("vg_lab_previous_min_refresh")

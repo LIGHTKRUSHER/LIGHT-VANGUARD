@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.lightkrusher.vanguard.i18n.SUPPORTED_LANGS
 import com.lightkrusher.vanguard.i18n.UiStrings
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import com.lightkrusher.vanguard.model.GlowTheme
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.ui.components.AccentPanelCard
@@ -181,10 +182,16 @@ fun SystemScreen(
     }
 
     if (showRestoreConfirmation) {
-        val cancelLabel = when (langCode) {
+        val effLang = remember(langCode) { resolveEffectiveLang(langCode) }
+        val cancelLabel = when (effLang) {
             "id" -> "Batal"
             "fil" -> "Kanselahin"
             "vi" -> "Hủy"
+            "ja" -> "キャンセル"
+            "zh" -> "取消"
+            "es" -> "Cancelar"
+            "pt" -> "Cancelar"
+            "ru" -> "Отмена"
             else -> "Cancel"
         }
         AlertDialog(

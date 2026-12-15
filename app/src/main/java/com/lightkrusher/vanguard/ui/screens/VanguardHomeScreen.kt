@@ -146,136 +146,400 @@ private fun readBatteryTempC(context: Context): Float {
 }
 
 private val HOME_COPY_BY_LANG = mapOf(
-        "ja" to mapOf(
-            "gamePerformance" to "ゲームとパフォーマンス",
-            "searchResults" to "検索結果",
-            "display" to "画面",
-            "tapAuthorize" to "タップして許可",
-            "tapConnect" to "タップして Shizuku に接続",
-            "waiting" to "待機中",
-            "thermalActive" to "温度上限に接近",
-            "thermalOptimal" to "温度に余裕があります",
-            "throttling" to "性能制限中",
-            "optimal" to "最適",
-            "notAuthorized" to "Shizuku は起動していますが、LIGHT Vanguard はまだ許可されていません。",
-            "grant" to "許可",
-            "customProfile" to "個別の最適化項目を変更しました。上のプロファイルを選ぶと戻せます。",
-            "favorites" to "お気に入り",
-            "favoriteHint" to "最適化項目の詳細を開き、☆ をタップして追加します。",
-            "safetyGuide" to "各項目は自動バックアップで保護されます。緊急リセットですべて初期設定に戻せます。"
-        ),
-        "zh" to mapOf(
-            "gamePerformance" to "游戏与性能",
-            "searchResults" to "搜索结果",
-            "display" to "显示",
-            "tapAuthorize" to "点击授权",
-            "tapConnect" to "点击连接 Shizuku",
-            "waiting" to "等待中",
-            "thermalActive" to "温度较高，性能可能受限",
-            "thermalOptimal" to "温度状态良好",
-            "throttling" to "性能受限",
-            "optimal" to "最佳",
-            "notAuthorized" to "Shizuku 已运行，但 LIGHT Vanguard 尚未获得授权。",
-            "grant" to "授权",
-            "customProfile" to "你修改了单项优化设置。点击上方配置卡片即可切换回来。",
-            "favorites" to "收藏",
-            "favoriteHint" to "打开任意优化项详情，点击 ☆ 即可收藏。",
-            "safetyGuide" to "所有优化项均有自动快照备份。可随时使用紧急重置恢复默认设置。"
-        ),
-        "es" to mapOf(
-            "gamePerformance" to "Juegos y rendimiento",
-            "searchResults" to "Resultados de búsqueda",
-            "display" to "Pantalla",
-            "tapAuthorize" to "Toca para autorizar",
-            "tapConnect" to "Toca para conectar Shizuku",
-            "waiting" to "En espera",
-            "thermalActive" to "Límite térmico activo / temperatura alta",
-            "thermalOptimal" to "Temperatura dentro del margen óptimo",
-            "throttling" to "Rendimiento limitado",
-            "optimal" to "Óptimo",
-            "notAuthorized" to "Shizuku está activo, pero LIGHT Vanguard aún no tiene autorización.",
-            "grant" to "Autorizar",
-            "customProfile" to "Has modificado ajustes individuales. Toca un perfil arriba para volver a él.",
-            "favorites" to "Favoritos",
-            "favoriteHint" to "Abre el detalle de un ajuste y pulsa ☆ para guardarlo aquí.",
-            "safetyGuide" to "Los ajustes tienen una copia de seguridad automática. Usa el reinicio de emergencia para restaurar los valores predeterminados."
-        ),
-        "pt" to mapOf(
-            "gamePerformance" to "Jogos e desempenho",
-            "searchResults" to "Resultados da busca",
-            "display" to "Tela",
-            "tapAuthorize" to "Toque para autorizar",
-            "tapConnect" to "Toque para conectar ao Shizuku",
-            "waiting" to "Aguardando",
-            "thermalActive" to "Limite térmico ativo / aparelho quente",
-            "thermalOptimal" to "Temperatura dentro da faixa ideal",
-            "throttling" to "Desempenho limitado",
-            "optimal" to "Ideal",
-            "notAuthorized" to "O Shizuku está ativo, mas o LIGHT Vanguard ainda não foi autorizado.",
-            "grant" to "Autorizar",
-            "customProfile" to "Você alterou ajustes individuais. Toque em um perfil acima para voltar.",
-            "favorites" to "Favoritos",
-            "favoriteHint" to "Abra os detalhes de um ajuste e toque em ☆ para salvá-lo aqui.",
-            "safetyGuide" to "Os ajustes têm backup automático. Use a redefinição de emergência para restaurar os padrões."
-        ),
-        "ru" to mapOf(
-            "gamePerformance" to "Игры и производительность",
-            "searchResults" to "Результаты поиска",
-            "display" to "Экран",
-            "tapAuthorize" to "Нажмите, чтобы разрешить",
-            "tapConnect" to "Нажмите, чтобы подключить Shizuku",
-            "waiting" to "Ожидание",
-            "thermalActive" to "Высокая температура / ограничение производительности",
-            "thermalOptimal" to "Температурный запас в норме",
-            "throttling" to "Ограничение частоты",
-            "optimal" to "Оптимально",
-            "notAuthorized" to "Shizuku запущен, но LIGHT Vanguard ещё не получил разрешение.",
-            "grant" to "Разрешить",
-            "customProfile" to "Изменены отдельные настройки. Выберите профиль выше, чтобы вернуться.",
-            "favorites" to "Избранное",
-            "favoriteHint" to "Откройте настройки любого твика и нажмите ☆, чтобы добавить его сюда.",
-            "safetyGuide" to "Перед изменениями создаётся резервная копия. Для возврата к настройкам по умолчанию используйте аварийный сброс."
-        ),
-        "en" to mapOf(
-            "gamePerformance" to "Game & performance",
-            "searchResults" to "Quick Search Results",
-            "display" to "Display",
-            "tapAuthorize" to "Tap to authorize",
-            "tapConnect" to "Tap to connect Shizuku service",
-            "waiting" to "Waiting",
-            "thermalActive" to "Thermal limit active / warm",
-            "thermalOptimal" to "Optimal thermal headroom",
-            "throttling" to "Throttling",
-            "optimal" to "Optimal",
-            "notAuthorized" to "Shizuku is running, but LIGHT Vanguard is not authorized yet.",
-            "grant" to "Grant",
-            "customProfile" to "Custom: you modified individual tweaks. Tap a profile card above to switch back.",
-            "favorites" to "Favorites",
-            "favoriteHint" to "Open any tweak detail and tap ☆ to pin it here.",
-            "safetyGuide" to "Use Restore Defaults to revert supported Vanguard tweaks and settings. This is not a factory reset."
-        ),
-        "id" to mapOf(
-            "gamePerformance" to "Game & performa",
-            "searchResults" to "Hasil Pencarian Cepat",
-            "display" to "Layar",
-            "tapAuthorize" to "Ketuk untuk izinkan",
-            "tapConnect" to "Ketuk untuk menghubungkan Shizuku",
-            "waiting" to "Menunggu",
-            "thermalActive" to "Android mulai membatasi suhu",
-            "thermalOptimal" to "Suhu aman & stabil",
-            "throttling" to "Pembatasan",
-            "optimal" to "Optimal",
-            "notAuthorized" to "Shizuku menyala, tetapi LIGHT Vanguard belum diizinkan.",
-            "grant" to "Izinkan",
-            "customProfile" to "Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali.",
-            "favorites" to "Favorit",
-            "favoriteHint" to "Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan.",
-            "safetyGuide" to "Gunakan Pulihkan Default untuk mengembalikan tweak dan setelan Vanguard yang didukung. Ini bukan reset pabrik."
-        )
+    "ja" to mapOf(
+        "gamePerformance" to "ゲームとパフォーマンス",
+        "searchResults" to "検索結果",
+        "searchPlaceholder" to "検索: ラグ, 発熱, エイム...",
+        "filterAll" to "すべて",
+        "filterActive" to "有効",
+        "onLabel" to "ON",
+        "offLabel" to "OFF",
+        "detailLabel" to "詳細 ›",
+        "display" to "画面",
+        "catConnection" to "接続",
+        "catChip" to "チップ",
+        "catTemp" to "温度",
+        "catMode" to "モード",
+        "connFullPriv" to "カーネルとシェルの全権限が有効",
+        "connAdbPriv" to "ADB シェル権限が有効 (非Root)",
+        "activeTweaksCount" to "%s / %s 個の最適化が有効",
+        "tapAuthorize" to "タップして許可",
+        "tapConnect" to "タップして Shizuku に接続",
+        "waiting" to "待機中",
+        "thermalActive" to "温度上限に接近",
+        "thermalOptimal" to "温度に余裕があります",
+        "throttling" to "性能制限中",
+        "optimal" to "最適",
+        "notAuthorized" to "Shizuku は起動していますが、LIGHT Vanguard はまだ許可されていません。",
+        "grant" to "許可",
+        "readyProfiles" to "おすすめプロファイル",
+        "profileBattery" to "省電力",
+        "profileBatterySub" to "低温・低リフレッシュ",
+        "profileBalance" to "バランス",
+        "profileBalanceSub" to "FPS と電池を両立",
+        "profileMax" to "最大性能",
+        "profileMaxSub" to "最高 FPS・温度制御",
+        "customProfile" to "個別の最適化項目を変更しました。上のプロファイルを選ぶと戻せます。",
+        "favorites" to "お気に入り",
+        "favoriteHint" to "最適化項目の詳細を開き、☆ をタップして追加します。",
+        "engineReadyTitle" to "LIGHT Vanguard エンジン準備完了",
+        "connectShizukuTitle" to "Shizuku を接続",
+        "engineReadySub" to "準備完了 • %s 個の最適化を適用中",
+        "connectShizukuSub" to "Shizuku を接続して有効化 • タップして許可",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "各項目は自動バックアップで保護されます。緊急リセットですべて初期設定に戻せます。"
+    ),
+    "zh" to mapOf(
+        "gamePerformance" to "游戏与性能",
+        "searchResults" to "搜索结果",
+        "searchPlaceholder" to "搜索: 卡顿, 发热, 准星...",
+        "filterAll" to "全部",
+        "filterActive" to "已启用",
+        "onLabel" to "开",
+        "offLabel" to "关",
+        "detailLabel" to "详情 ›",
+        "display" to "显示",
+        "catConnection" to "连接",
+        "catChip" to "芯片",
+        "catTemp" to "温度",
+        "catMode" to "模式",
+        "connFullPriv" to "内核与 Shell 完整权限已启用",
+        "connAdbPriv" to "ADB Shell 权限已启用 (免Root)",
+        "activeTweaksCount" to "已启用 %s / %s 项优化",
+        "tapAuthorize" to "点击授权",
+        "tapConnect" to "点击连接 Shizuku",
+        "waiting" to "等待中",
+        "thermalActive" to "温度较高，性能可能受限",
+        "thermalOptimal" to "温度状态良好",
+        "throttling" to "性能受限",
+        "optimal" to "最佳",
+        "notAuthorized" to "Shizuku 已运行，但 LIGHT Vanguard 尚未获得授权。",
+        "grant" to "授权",
+        "readyProfiles" to "快捷性能配置",
+        "profileBattery" to "省电",
+        "profileBatterySub" to "更凉爽，较低刷新率",
+        "profileBalance" to "均衡",
+        "profileBalanceSub" to "兼顾 FPS 与续航",
+        "profileMax" to "极限",
+        "profileMaxSub" to "最高 FPS 与温控保护",
+        "customProfile" to "你修改了单项优化设置。点击上方配置卡片即可切换回来。",
+        "favorites" to "收藏",
+        "favoriteHint" to "打开任意优化项详情，点击 ☆ 即可收藏。",
+        "engineReadyTitle" to "LIGHT Vanguard 引擎已就绪",
+        "connectShizukuTitle" to "连接 Shizuku",
+        "engineReadySub" to "就绪 • 已应用 %s 项优化",
+        "connectShizukuSub" to "连接 Shizuku 以启用 • 点击授权",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "所有优化项均有自动快照备份。可随时使用紧急重置恢复默认设置。"
+    ),
+    "es" to mapOf(
+        "gamePerformance" to "Juegos y rendimiento",
+        "searchResults" to "Resultados de búsqueda",
+        "searchPlaceholder" to "Buscar: lag, calor, puntería...",
+        "filterAll" to "Todo",
+        "filterActive" to "Activos",
+        "onLabel" to "ON",
+        "offLabel" to "OFF",
+        "detailLabel" to "DETALLE ›",
+        "display" to "Pantalla",
+        "catConnection" to "Conexión",
+        "catChip" to "Procesador",
+        "catTemp" to "Temperatura",
+        "catMode" to "Modo",
+        "connFullPriv" to "Privilegios completos de Kernel y Shell activos",
+        "connAdbPriv" to "Privilegios ADB Shell activos (Sin Root)",
+        "activeTweaksCount" to "%s / %s ajustes activos",
+        "tapAuthorize" to "Toca para autorizar",
+        "tapConnect" to "Toca para conectar Shizuku",
+        "waiting" to "En espera",
+        "thermalActive" to "Límite térmico activo / temperatura alta",
+        "thermalOptimal" to "Temperatura dentro del margen óptimo",
+        "throttling" to "Rendimiento limitado",
+        "optimal" to "Óptimo",
+        "notAuthorized" to "Shizuku está activo, pero LIGHT Vanguard aún no tiene autorización.",
+        "grant" to "Autorizar",
+        "readyProfiles" to "Perfiles listos",
+        "profileBattery" to "Batería",
+        "profileBatterySub" to "Más fresco, menos Hz",
+        "profileBalance" to "Equilibrado",
+        "profileBalanceSub" to "FPS y batería juntos",
+        "profileMax" to "Máximo",
+        "profileMaxSub" to "Máximo FPS con control térmico",
+        "customProfile" to "Has modificado ajustes individuales. Toca un perfil arriba para volver a él.",
+        "favorites" to "Favoritos",
+        "favoriteHint" to "Abre el detalle de un ajuste y pulsa ☆ para guardarlo aquí.",
+        "engineReadyTitle" to "Motor LIGHT Vanguard listo",
+        "connectShizukuTitle" to "Conectar Shizuku",
+        "engineReadySub" to "Listo • %s ajustes aplicados",
+        "connectShizukuSub" to "Conecta Shizuku para activar • TOCA PARA AUTORIZAR",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Los ajustes tienen una copia de seguridad automática. Usa el reinicio de emergencia para restaurar los valores predeterminados."
+    ),
+    "pt" to mapOf(
+        "gamePerformance" to "Jogos e desempenho",
+        "searchResults" to "Resultados da busca",
+        "searchPlaceholder" to "Buscar: lag, calor, mira...",
+        "filterAll" to "Tudo",
+        "filterActive" to "Ativos",
+        "onLabel" to "ON",
+        "offLabel" to "OFF",
+        "detailLabel" to "DETALHE ›",
+        "display" to "Tela",
+        "catConnection" to "Conexão",
+        "catChip" to "Chip",
+        "catTemp" to "Temperatura",
+        "catMode" to "Modo",
+        "connFullPriv" to "Privilégios completos de Kernel e Shell ativos",
+        "connAdbPriv" to "Privilégios ADB Shell ativos (Sem Root)",
+        "activeTweaksCount" to "%s / %s ajustes ativos",
+        "tapAuthorize" to "Toque para autorizar",
+        "tapConnect" to "Toque para conectar ao Shizuku",
+        "waiting" to "Aguardando",
+        "thermalActive" to "Limite térmico ativo / aparelho quente",
+        "thermalOptimal" to "Temperatura dentro da faixa ideal",
+        "throttling" to "Desempenho limitado",
+        "optimal" to "Ideal",
+        "notAuthorized" to "O Shizuku está ativo, mas o LIGHT Vanguard ainda não foi autorizado.",
+        "grant" to "Autorizar",
+        "readyProfiles" to "Perfis prontos",
+        "profileBattery" to "Bateria",
+        "profileBatterySub" to "Mais frio, menos Hz",
+        "profileBalance" to "Equilíbrio",
+        "profileBalanceSub" to "FPS e bateria juntos",
+        "profileMax" to "Máximo",
+        "profileMaxSub" to "Mais FPS com controle térmico",
+        "customProfile" to "Você alterou ajustes individuais. Toque em um perfil acima para voltar.",
+        "favorites" to "Favoritos",
+        "favoriteHint" to "Abra os detalhes de um ajuste e toque em ☆ para salvá-lo aqui.",
+        "engineReadyTitle" to "Motor LIGHT Vanguard pronto",
+        "connectShizukuTitle" to "Conectar Shizuku",
+        "engineReadySub" to "Pronto • %s ajustes aplicados",
+        "connectShizukuSub" to "Conecte o Shizuku para ativar • TOQUE PARA AUTORIZAR",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Os ajustes têm backup automático. Use a redefinição de emergência para restaurar os padrões."
+    ),
+    "ru" to mapOf(
+        "gamePerformance" to "Игры и производительность",
+        "searchResults" to "Результаты поиска",
+        "searchPlaceholder" to "Поиск: лаги, нагрев, прицел...",
+        "filterAll" to "Все",
+        "filterActive" to "Актив.",
+        "onLabel" to "ВКЛ",
+        "offLabel" to "ВЫКЛ",
+        "detailLabel" to "ДЕТАЛИ ›",
+        "display" to "Экран",
+        "catConnection" to "Подключение",
+        "catChip" to "Чип",
+        "catTemp" to "Температура",
+        "catMode" to "Режим",
+        "connFullPriv" to "Полные права Kernel и Shell активны",
+        "connAdbPriv" to "Права ADB Shell активны (без Root)",
+        "activeTweaksCount" to "%s / %s активных твиков",
+        "tapAuthorize" to "Нажмите, чтобы разрешить",
+        "tapConnect" to "Нажмите, чтобы подключить Shizuku",
+        "waiting" to "Ожидание",
+        "thermalActive" to "Высокая температура / ограничение производительности",
+        "thermalOptimal" to "Температурный запас в норме",
+        "throttling" to "Ограничение частоты",
+        "optimal" to "Оптимально",
+        "notAuthorized" to "Shizuku запущен, но LIGHT Vanguard ещё не получил разрешение.",
+        "grant" to "Разрешить",
+        "readyProfiles" to "Готовые профили",
+        "profileBattery" to "Батарея",
+        "profileBatterySub" to "Меньше нагрев и Гц",
+        "profileBalance" to "Баланс",
+        "profileBalanceSub" to "FPS и заряд вместе",
+        "profileMax" to "Максимум",
+        "profileMaxSub" to "Максимум FPS с защитой от перегрева",
+        "customProfile" to "Изменены отдельные настройки. Выберите профиль выше, чтобы вернуться.",
+        "favorites" to "Избранное",
+        "favoriteHint" to "Откройте настройки любого твика и нажмите ☆, чтобы добавить его сюда.",
+        "engineReadyTitle" to "Движок LIGHT Vanguard готов",
+        "connectShizukuTitle" to "Подключить Shizuku",
+        "engineReadySub" to "Готово • применено твиков: %s",
+        "connectShizukuSub" to "Подключите Shizuku для активации • НАЖМИТЕ",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Перед изменениями создаётся резервная копия. Для возврата к настройкам по умолчанию используйте аварийный сброс."
+    ),
+    "fil" to mapOf(
+        "gamePerformance" to "Laro at performance",
+        "searchResults" to "Mabilisang Resulta ng Paghahanap",
+        "searchPlaceholder" to "Hanapin: lag, init, aim...",
+        "filterAll" to "Lahat",
+        "filterActive" to "Aktibo",
+        "onLabel" to "ON",
+        "offLabel" to "OFF",
+        "detailLabel" to "DETALYE ›",
+        "display" to "Display",
+        "catConnection" to "Koneksyon",
+        "catChip" to "Chip",
+        "catTemp" to "Temperatura",
+        "catMode" to "Mode",
+        "connFullPriv" to "Aktibo ang buong pribilehiyo ng Kernel at Shell",
+        "connAdbPriv" to "Aktibo ang pribilehiyo ng ADB Shell (Non-Root)",
+        "activeTweaksCount" to "%s / %s aktibong tweak",
+        "tapAuthorize" to "I-tap para payagan",
+        "tapConnect" to "I-tap para ikonekta ang Shizuku",
+        "waiting" to "Naghihintay",
+        "thermalActive" to "Aktibo ang thermal limit / mainit",
+        "thermalOptimal" to "Ligtas at maayos ang temperatura",
+        "throttling" to "Nililimitahan",
+        "optimal" to "Maayos",
+        "notAuthorized" to "Tumatakbo ang Shizuku, pero hindi pa awtorisado ang LIGHT Vanguard.",
+        "grant" to "Payagan",
+        "readyProfiles" to "Mga handang profile",
+        "profileBattery" to "Baterya",
+        "profileBatterySub" to "Mas malamig, mas mababang Hz",
+        "profileBalance" to "Balanse",
+        "profileBalanceSub" to "Magkasabay ang FPS at baterya",
+        "profileMax" to "Pinakamataas",
+        "profileMaxSub" to "Pinakamataas na FPS, bantay ang init",
+        "customProfile" to "Custom: binago mo ang ilang indibidwal na tweak. Pindutin ang profile sa itaas para bumalik.",
+        "favorites" to "Mga Paborito",
+        "favoriteHint" to "Buksan ang detalye ng alinmang tweak at i-tap ang ☆ para i-pin dito.",
+        "engineReadyTitle" to "Handa na ang LIGHT Vanguard Engine",
+        "connectShizukuTitle" to "Ikonekta ang Shizuku",
+        "engineReadySub" to "Handa • %s tweak ang nailapat",
+        "connectShizukuSub" to "Ikonekta ang Shizuku para paganahin • I-TAP PARA PAYAGAN",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Gamitin ang Ibalik sa Default para ibalik ang mga sinusuportahang tweak at setting ng Vanguard. Hindi ito factory reset."
+    ),
+    "vi" to mapOf(
+        "gamePerformance" to "Trò chơi & hiệu năng",
+        "searchResults" to "Kết quả tìm kiếm nhanh",
+        "searchPlaceholder" to "Tìm: lag, nóng máy, aim...",
+        "filterAll" to "Tất cả",
+        "filterActive" to "Đang bật",
+        "onLabel" to "BẬT",
+        "offLabel" to "TẮT",
+        "detailLabel" to "CHI TIẾT ›",
+        "display" to "Màn hình",
+        "catConnection" to "Kết nối",
+        "catChip" to "Chip",
+        "catTemp" to "Nhiệt độ",
+        "catMode" to "Chế độ",
+        "connFullPriv" to "Quyền Kernel & Shell đầy đủ đang bật",
+        "connAdbPriv" to "Quyền ADB Shell đang bật (Không Root)",
+        "activeTweaksCount" to "%s / %s tinh chỉnh đang bật",
+        "tapAuthorize" to "Chạm để cấp quyền",
+        "tapConnect" to "Chạm để kết nối Shizuku",
+        "waiting" to "Đang chờ",
+        "thermalActive" to "Đang giới hạn nhiệt / máy ấm",
+        "thermalOptimal" to "Nhiệt độ an toàn & ổn định",
+        "throttling" to "Giảm xung",
+        "optimal" to "Tối ưu",
+        "notAuthorized" to "Shizuku đang chạy nhưng LIGHT Vanguard chưa được cấp quyền.",
+        "grant" to "Cấp quyền",
+        "readyProfiles" to "Hồ sơ sẵn có",
+        "profileBattery" to "Pin",
+        "profileBatterySub" to "Mát hơn, giảm Hz",
+        "profileBalance" to "Cân bằng",
+        "profileBalanceSub" to "Cả FPS và thời lượng pin",
+        "profileMax" to "Tối đa",
+        "profileMaxSub" to "FPS cao nhất, kiểm soát nhiệt",
+        "customProfile" to "Tùy chỉnh: bạn đã sửa từng tinh chỉnh riêng. Chạm thẻ hồ sơ bên trên để quay lại.",
+        "favorites" to "Yêu thích",
+        "favoriteHint" to "Mở chi tiết tinh chỉnh bất kỳ và chạm ☆ để ghim tại đây.",
+        "engineReadyTitle" to "LIGHT Vanguard Engine sẵn sàng",
+        "connectShizukuTitle" to "Kết nối Shizuku",
+        "engineReadySub" to "Sẵn sàng • Đã áp dụng %s tinh chỉnh",
+        "connectShizukuSub" to "Kết nối Shizuku để kích hoạt • CHẠM ĐỂ CẤP QUYỀN",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Dùng Khôi phục mặc định để hoàn tác các tinh chỉnh và cài đặt được hỗ trợ. Đây không phải khôi phục cài đặt gốc."
+    ),
+    "en" to mapOf(
+        "gamePerformance" to "Game & performance",
+        "searchResults" to "Quick Search Results",
+        "searchPlaceholder" to "Search: lag, heat, aim...",
+        "filterAll" to "All",
+        "filterActive" to "Active",
+        "onLabel" to "ON",
+        "offLabel" to "OFF",
+        "detailLabel" to "DETAIL ›",
+        "display" to "Display",
+        "catConnection" to "Connection",
+        "catChip" to "Chip",
+        "catTemp" to "Temperature",
+        "catMode" to "Mode",
+        "connFullPriv" to "Kernel & Shell full privileges active",
+        "connAdbPriv" to "ADB Shell privileges active (Non-Root)",
+        "activeTweaksCount" to "%s / %s active tweaks",
+        "tapAuthorize" to "Tap to authorize",
+        "tapConnect" to "Tap to connect Shizuku service",
+        "waiting" to "Waiting",
+        "thermalActive" to "Thermal limit active / warm",
+        "thermalOptimal" to "Optimal thermal headroom",
+        "throttling" to "Throttling",
+        "optimal" to "Optimal",
+        "notAuthorized" to "Shizuku is running, but LIGHT Vanguard is not authorized yet.",
+        "grant" to "Grant",
+        "readyProfiles" to "Ready profiles",
+        "profileBattery" to "Battery",
+        "profileBatterySub" to "Cooler, lower Hz",
+        "profileBalance" to "Balance",
+        "profileBalanceSub" to "FPS and battery together",
+        "profileMax" to "Maximum",
+        "profileMaxSub" to "Most FPS, heat guarded",
+        "customProfile" to "Custom: you modified individual tweaks. Tap a profile card above to switch back.",
+        "favorites" to "Favorites",
+        "favoriteHint" to "Open any tweak detail and tap ☆ to pin it here.",
+        "engineReadyTitle" to "LIGHT Vanguard Engine Ready",
+        "connectShizukuTitle" to "Connect Shizuku",
+        "engineReadySub" to "Ready • %s tweaks applied",
+        "connectShizukuSub" to "Connect Shizuku to activate • TAP TO AUTHORIZE",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Use Restore Defaults to revert supported Vanguard tweaks and settings. This is not a factory reset."
+    ),
+    "id" to mapOf(
+        "gamePerformance" to "Game & performa",
+        "searchResults" to "Hasil Pencarian Cepat",
+        "searchPlaceholder" to "Cari: lag, panas, aim...",
+        "filterAll" to "Semua",
+        "filterActive" to "Aktif",
+        "onLabel" to "AKTIF",
+        "offLabel" to "MATI",
+        "detailLabel" to "DETAIL ›",
+        "display" to "Layar",
+        "catConnection" to "Koneksi",
+        "catChip" to "Chip",
+        "catTemp" to "Suhu",
+        "catMode" to "Mode",
+        "connFullPriv" to "Hak akses penuh Kernel & Shell aktif",
+        "connAdbPriv" to "Hak akses ADB Shell aktif (Non-Root)",
+        "activeTweaksCount" to "%s / %s tweak aktif",
+        "tapAuthorize" to "Ketuk untuk izinkan",
+        "tapConnect" to "Ketuk untuk menghubungkan Shizuku",
+        "waiting" to "Menunggu",
+        "thermalActive" to "Android mulai membatasi suhu",
+        "thermalOptimal" to "Suhu aman & stabil",
+        "throttling" to "Pembatasan",
+        "optimal" to "Optimal",
+        "notAuthorized" to "Shizuku menyala, tetapi LIGHT Vanguard belum diizinkan.",
+        "grant" to "Izinkan",
+        "readyProfiles" to "Profil siap pakai",
+        "profileBattery" to "Baterai",
+        "profileBatterySub" to "Lebih dingin, Hz hemat",
+        "profileBalance" to "Seimbang",
+        "profileBalanceSub" to "FPS & baterai seimbang",
+        "profileMax" to "Maksimal",
+        "profileMaxSub" to "FPS maksimal, suhu terjaga",
+        "customProfile" to "Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali.",
+        "favorites" to "Favorit",
+        "favoriteHint" to "Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan.",
+        "engineReadyTitle" to "LIGHT Vanguard Engine Siap",
+        "connectShizukuTitle" to "Hubungkan Shizuku",
+        "engineReadySub" to "Siap • %s tweak diterapkan",
+        "connectShizukuSub" to "Hubungkan Shizuku untuk mengaktifkan • KETUK UNTUK IZINKAN",
+        "footerVersion" to "LIGHT Vanguard v%s • LIGHT KRUSHER",
+        "safetyGuide" to "Gunakan Pulihkan Default untuk mengembalikan tweak dan setelan Vanguard yang didukung. Ini bukan reset pabrik."
+    )
 )
 
-private fun homeText(langCode: String, key: String): String =
-    HOME_COPY_BY_LANG[langCode]?.getValue(key) ?: HOME_COPY_BY_LANG.getValue("en").getValue(key)
+private fun homeText(langCode: String, key: String, vararg args: Any): String {
+    val template = HOME_COPY_BY_LANG[langCode]?.get(key)
+        ?: HOME_COPY_BY_LANG.getValue("en").getValue(key)
+    return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
+}
 
 @Composable
 fun VanguardUniverseHome(
@@ -290,6 +554,12 @@ fun VanguardUniverseHome(
     val strings = remember(langCode) { stringsFor(langCode) }
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
+    }
+
+    val appVersion = remember(context) {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.3"
+        }.getOrDefault("1.0.3")
     }
 
     val spec = remember { readDeviceSpec(context) }
@@ -467,7 +737,7 @@ modifier = Modifier
 },
   placeholder = {
 Text(
-text = "Search: lag, heat, aim...",
+text = homeText(langCode, "searchPlaceholder"),
 color = colors.muted,
 fontSize = 12.5.sp,
 maxLines = 1,
@@ -486,6 +756,11 @@ unfocusedTextColor = colors.text
 modifier = Modifier.weight(1f)
 )
 val filterOptions = listOf("All", "Active", "CPU", "GPU", "TOUCH", "RAM")
+val filterDisplay = when (filterTag) {
+    "All" -> homeText(langCode, "filterAll")
+    "Active" -> homeText(langCode, "filterActive")
+    else -> filterTag
+}
 Surface(
 shape = CircleShape,
 color = colors.accent.copy(alpha = 0.16f),
@@ -499,11 +774,12 @@ filterTag = filterOptions[nextIdx]
 ) {
 Box(contentAlignment = Alignment.Center) {
 Text(
-text = filterTag,
+text = filterDisplay,
 color = colors.accent,
-fontSize = 11.sp,
+fontSize = 10.5.sp,
 fontWeight = FontWeight.Bold,
-maxLines = 1
+maxLines = 1,
+overflow = TextOverflow.Ellipsis
 )
 }
 }
@@ -553,7 +829,7 @@ fontSize = 10.sp
 )
 }
 Text(
-text = if (item.active) "ON" else "DETAIL ›",
+text = if (item.active) homeText(langCode, "onLabel") else homeText(langCode, "detailLabel"),
 color = if (item.active) colors.ok else colors.accent,
 fontSize = 10.5.sp,
 fontWeight = FontWeight.Bold
@@ -664,8 +940,8 @@ isShizukuReady -> "Shizuku Shell (UID 2000)"
 else -> homeText(langCode, "tapAuthorize")
 }
 val connSub = if (isShizukuReady) {
-if (detectedUid == 0) "Kernel & Shell full privileges active"
-else "ADB Shell privileges active (Non-Root)"
+if (detectedUid == 0) homeText(langCode, "connFullPriv")
+else homeText(langCode, "connAdbPriv")
 } else {
 homeText(langCode, "tapConnect")
 }
@@ -676,7 +952,7 @@ else -> homeText(langCode, "waiting") to colors.warn
 }
 TelemetryStatusRow(
 icon = Icons.Rounded.Settings,
-category = "Connection",
+category = homeText(langCode, "catConnection"),
 title = connTitle,
 subtitle = connSub,
 badgeText = connBadge,
@@ -685,7 +961,7 @@ onClick = { backend.requestShizukuPermission() }
 )
 TelemetryStatusRow(
 icon = Icons.Rounded.Build,
-category = "Chip",
+category = homeText(langCode, "catChip"),
 title = spec.socName,
 subtitle = spec.gpuName,
 badgeText = null,
@@ -694,8 +970,8 @@ badgeColor = colors.accent
 val isThrottling = batteryTemp >= 38.0f
 TelemetryStatusRow(
 icon = Icons.Rounded.Notifications,
-category = "Temperature",
-title = String.format(Locale.US, "%.1f °C • battery", batteryTemp),
+category = homeText(langCode, "catTemp"),
+title = String.format(Locale.US, "%.1f °C", batteryTemp),
 subtitle = if (isThrottling) {
 homeText(langCode, "thermalActive")
 } else {
@@ -706,10 +982,10 @@ badgeColor = if (isThrottling) colors.danger else colors.ok
 )
 TelemetryStatusRow(
 icon = Icons.Rounded.Refresh,
-category = "Mode",
+category = homeText(langCode, "catMode"),
 title = activeProfile,
-subtitle = "$activeCount / ${catalog.size} active tweaks",
-badgeText = if (activeCount > 0) "Aktif" else "Mati",
+subtitle = homeText(langCode, "activeTweaksCount", activeCount, catalog.size),
+badgeText = if (activeCount > 0) homeText(langCode, "onLabel") else homeText(langCode, "offLabel"),
 badgeColor = if (activeCount > 0) colors.ok else colors.warn
 )
 // Banner Warning jika Shizuku belum diizinkan
@@ -756,7 +1032,7 @@ modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
 }
 // 5. READY PROFILES (3 KARTU SEJAJAR DENGAN SEGMENTED BAR)
 Text(
-text = "Ready profiles",
+text = homeText(langCode, "readyProfiles"),
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold,
@@ -767,8 +1043,10 @@ modifier = Modifier.fillMaxWidth(),
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 ReadyProfileCard(
-title = "Battery",
-subtitle = "Cooler, lower Hz",
+title = homeText(langCode, "profileBattery"),
+subtitle = homeText(langCode, "profileBatterySub"),
+batteryLabel = strings.batShort,
+coolLabel = strings.coolShort,
 fpsBars = 2,
 batteryBars = 5,
 coolBars = 5,
@@ -778,8 +1056,10 @@ onClick = { onSelectPreset("Battery") },
 modifier = Modifier.weight(1f)
 )
 ReadyProfileCard(
-title = "Balance",
-subtitle = "FPS and battery together",
+title = homeText(langCode, "profileBalance"),
+subtitle = homeText(langCode, "profileBalanceSub"),
+batteryLabel = strings.batShort,
+coolLabel = strings.coolShort,
 fpsBars = 4,
 batteryBars = 4,
 coolBars = 4,
@@ -789,8 +1069,10 @@ onClick = { onSelectPreset("Balanced") },
 modifier = Modifier.weight(1f)
 )
 ReadyProfileCard(
-title = "Maximum",
-subtitle = "Most FPS, heat guarded",
+title = homeText(langCode, "profileMax"),
+subtitle = homeText(langCode, "profileMaxSub"),
+batteryLabel = strings.batShort,
+coolLabel = strings.coolShort,
 fpsBars = 5,
 batteryBars = 2,
 coolBars = 2,
@@ -884,7 +1166,7 @@ overflow = TextOverflow.Ellipsis
 )
 }
 Text(
-text = if (fav.active) "ON" else "OFF",
+text = if (fav.active) homeText(langCode, "onLabel") else homeText(langCode, "offLabel"),
 color = if (fav.active) colors.ok else colors.muted,
 fontSize = 10.5.sp,
 fontWeight = FontWeight.Bold
@@ -927,16 +1209,16 @@ modifier = Modifier.size(22.dp)
 }
 Column(modifier = Modifier.weight(1f)) {
 Text(
-text = if (isShizukuReady) "LIGHT Vanguard Engine Ready" else "Hubungkan Shizuku",
+text = if (isShizukuReady) homeText(langCode, "engineReadyTitle") else homeText(langCode, "connectShizukuTitle"),
 color = colors.text,
 fontSize = 13.5.sp,
 fontWeight = FontWeight.Bold
 )
 Text(
 text = if (isShizukuReady) {
-"Siap • $activeCount tweak diterapkan"
+homeText(langCode, "engineReadySub", activeCount)
 } else {
-"Hubungkan Shizuku untuk mengaktifkan • KETUK UNTUK IZINKAN"
+homeText(langCode, "connectShizukuSub")
 },
 color = colors.accent,
 fontSize = 10.5.sp,
@@ -953,7 +1235,7 @@ modifier = Modifier.size(20.dp)
 }
 // Tombol Darurat Anti-Bootloop + Panduan Singkat
 TabSafetyBanner(
-title = "LIGHT Vanguard v1.0 • Developed by LIGHT KRUSHER",
+title = homeText(langCode, "footerVersion", appVersion),
 guideText = homeText(langCode, "safetyGuide")
 )
 }
@@ -1206,6 +1488,8 @@ modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
 private fun ReadyProfileCard(
 title: String,
 subtitle: String,
+batteryLabel: String,
+coolLabel: String,
 fpsBars: Int,
 batteryBars: Int,
 coolBars: Int,
@@ -1260,8 +1544,8 @@ overflow = TextOverflow.Ellipsis
 }
 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
 MiniSegmentedRow(label = "FPS", filled = fpsBars, accent = colors.accent)
-MiniSegmentedRow(label = "Baterai", filled = batteryBars, accent = colors.accent)
-MiniSegmentedRow(label = "Dingin", filled = coolBars, accent = colors.accent)
+MiniSegmentedRow(label = batteryLabel, filled = batteryBars, accent = colors.accent)
+MiniSegmentedRow(label = coolLabel, filled = coolBars, accent = colors.accent)
 }
 }
 }

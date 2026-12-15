@@ -188,6 +188,50 @@ private val SPECIAL_COPY = mapOf(
         "run" to "Execute Shell Command",
         "warning" to "This command runs directly under your Shizuku/Root privileges. Make sure the syntax is valid."
     ),
+    "fil" to mapOf(
+        "detected" to "Nakita (%s%)",
+        "banner" to "VANGUARD SPECIAL • Banco Mode, Baterya at Labs",
+        "guide" to "I-enable ang Banco Mode bago magbukas ng mga banking app upang pansamantalang ihinto ang mga overlay. Kinakansela ng Boot-Persist Guard ang pag-apply muli pagkatapos ng hindi inaasahang reboot.",
+        "bancoSubtitle" to "Pansamantalang i-disable ang lahat ng overlay bago gumamit ng mga banking app",
+        "safe" to "LIGTAS • Naka-disable ang lahat ng overlay; handa na para sa pagbabangko",
+        "bancoTitle" to "I-enable ang Ligtas na Banco Mode",
+        "bancoDesc" to "Agad na itigil ang Crosshair, Pill, HUD, at AssistiveTouch",
+        "batterySubtitle" to "Tinatayang kapasidad ng baterya, boltahe, at temperatura",
+        "health" to "Tinatayang Kalusugan",
+        "temp" to "Temp at Volt",
+        "refreshed" to "Na-refresh ang telemetriya ng baterya.",
+        "scan" to "I-scan Muli ang Kalusugan ng Baterya",
+        "settingsSubtitle" to "I-edit ang nakatagong system / secure / global settings",
+        "search" to "Maghanap ng setting (hal. refresh_rate, animator)...",
+        "bootSubtitle" to "Ligtas na pagbabalik pagkatapos mag-boot at interactive shell runner",
+        "restoreTitle" to "Ligtas na Auto-Restore sa Boot",
+        "abort" to "Awtomatikong hihinto kung may natukoy na abnormal na reboot",
+        "blocked" to "NAKA-BLOCK: Hindi pinapayagan ang mga mapanirang utos!",
+        "run" to "Patakbuhin ang Shell Command",
+        "warning" to "Direktang tumatakbo ang utos na ito sa ilalim ng iyong Shizuku/Root privileges. Tiyaking tama ang syntax."
+    ),
+    "vi" to mapOf(
+        "detected" to "Đã phát hiện (%s%)",
+        "banner" to "VANGUARD SPECIAL • Chế độ Banco, Pin & Labs",
+        "guide" to "Bật Chế độ Banco trước khi mở ứng dụng ngân hàng để tạm ngưng lớp phủ. Boot-Persist Guard sẽ hủy áp dụng lại sau khi khởi động lại bất thường.",
+        "bancoSubtitle" to "Tạm tắt tất cả lớp phủ trước khi dùng ứng dụng ngân hàng",
+        "safe" to "AN TOÀN • Đã tắt mọi lớp phủ; sẵn sàng cho ngân hàng",
+        "bancoTitle" to "Bật Chế độ Banco an toàn",
+        "bancoDesc" to "Dừng ngay Tâm ngắm, Pill, HUD và AssistiveTouch",
+        "batterySubtitle" to "Ước tính dung lượng pin thực tế, điện áp và nhiệt độ",
+        "health" to "Sức khỏe ước tính",
+        "temp" to "Nhiệt độ & Áp",
+        "refreshed" to "Đã làm mới dữ liệu pin.",
+        "scan" to "Quét lại sức khỏe pin",
+        "settingsSubtitle" to "Chỉnh sửa thông số ẩn system / secure / global",
+        "search" to "Tìm thông số (vd: refresh_rate, animator)...",
+        "bootSubtitle" to "Khôi phục an toàn sau khởi động và trình chạy lệnh shell",
+        "restoreTitle" to "Tự động khôi phục an toàn khi khởi động",
+        "abort" to "Tự động hủy nếu phát hiện khởi động lại bất thường",
+        "blocked" to "ĐÃ CHẶN: Không cho phép lệnh phá hoại!",
+        "run" to "Chạy lệnh Shell",
+        "warning" to "Lệnh này chạy trực tiếp dưới quyền Shizuku/Root của bạn. Hãy đảm bảo cú pháp hợp lệ."
+    ),
     "id" to mapOf(
         "detected" to "Terbaca (%s%)",
         "banner" to "VANGUARD SPECIAL • Mode Banco, Baterai & Labs",
@@ -217,43 +261,91 @@ private val SPECIAL_EXTRA = mapOf(
         "bankTitle" to "Banco モード（銀行・電子ウォレットの安全）", "bankOn" to "Banco モードを有効にしました！", "bankOff" to "Banco モードを無効にしました。",
         "batteryTitle" to "バッテリー状態とテレメトリー分析", "settingsTitle" to "Android 隠し設定エクスプローラー",
         "write" to "書き込む", "updated" to "更新しました: %s = %s", "terminalTitle" to "起動時保護とシェルターミナル",
-        "shellLabel" to "シェルコマンド (UID 2000 / UID 0)"
+        "shellLabel" to "シェルコマンド (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard を有効にしました",
+        "bootPersistOff" to "Boot-Persist Guard を無効にしました",
+        "cmdFailed" to "コマンドに失敗しました。Shizuku 権限とログを確認してください。",
+        "executedOk" to "実行完了: %s"
     ),
     "zh" to mapOf(
         "bankTitle" to "Banco 模式（银行与电子钱包安全）", "bankOn" to "Banco 模式已启用！", "bankOff" to "Banco 模式已关闭。",
         "batteryTitle" to "电池健康与遥测分析", "settingsTitle" to "Android 隐藏设置浏览器",
         "write" to "写入", "updated" to "已更新 %s = %s", "terminalTitle" to "启动持久保护与 Shell 终端",
-        "shellLabel" to "Shell 命令（UID 2000 / UID 0）"
+        "shellLabel" to "Shell 命令（UID 2000 / UID 0）",
+        "bootPersistOn" to "Boot-Persist Guard 已启用",
+        "bootPersistOff" to "Boot-Persist Guard 已关闭",
+        "cmdFailed" to "命令执行失败。请检查 Shizuku 权限和日志。",
+        "executedOk" to "执行完成：%s"
     ),
     "es" to mapOf(
         "bankTitle" to "Modo Banco (seguridad bancaria y de monederos)", "bankOn" to "¡Modo Banco activado!", "bankOff" to "Modo Banco desactivado.",
         "batteryTitle" to "Analizador de salud y telemetría de batería", "settingsTitle" to "Explorador de ajustes ocultos de Android",
         "write" to "Escribir", "updated" to "Actualizado: %s = %s", "terminalTitle" to "Protección de arranque y terminal Shell",
-        "shellLabel" to "Comando Shell (UID 2000 / UID 0)"
+        "shellLabel" to "Comando Shell (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard activado",
+        "bootPersistOff" to "Boot-Persist Guard desactivado",
+        "cmdFailed" to "Error al ejecutar el comando. Comprueba Shizuku y los registros.",
+        "executedOk" to "Ejecutado: %s"
     ),
     "pt" to mapOf(
         "bankTitle" to "Modo Banco (segurança para bancos e carteiras)", "bankOn" to "Modo Banco ativado!", "bankOff" to "Modo Banco desativado.",
         "batteryTitle" to "Analisador de saúde e telemetria da bateria", "settingsTitle" to "Explorador de configurações ocultas do Android",
         "write" to "Gravar", "updated" to "Atualizado: %s = %s", "terminalTitle" to "Proteção de inicialização e terminal Shell",
-        "shellLabel" to "Comando Shell (UID 2000 / UID 0)"
+        "shellLabel" to "Comando Shell (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard ativado",
+        "bootPersistOff" to "Boot-Persist Guard desativado",
+        "cmdFailed" to "Falha no comando. Verifique o acesso do Shizuku e os logs.",
+        "executedOk" to "Executado: %s"
     ),
     "ru" to mapOf(
         "bankTitle" to "Режим Banco (безопасность банков и кошельков)", "bankOn" to "Режим Banco включён!", "bankOff" to "Режим Banco выключен.",
         "batteryTitle" to "Анализ состояния и телеметрии батареи", "settingsTitle" to "Обозреватель скрытых настроек Android",
         "write" to "Записать", "updated" to "Обновлено: %s = %s", "terminalTitle" to "Защита загрузки и терминал Shell",
-        "shellLabel" to "Команда Shell (UID 2000 / UID 0)"
+        "shellLabel" to "Команда Shell (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard включён",
+        "bootPersistOff" to "Boot-Persist Guard выключен",
+        "cmdFailed" to "Сбой команды. Проверьте доступ Shizuku и журнал.",
+        "executedOk" to "Выполнено: %s"
     ),
     "en" to mapOf(
         "bankTitle" to "Banco Mode (Banking & E-Wallet Safety)", "bankOn" to "Banco Mode enabled!", "bankOff" to "Banco Mode disabled.",
         "batteryTitle" to "Battery Health & Telemetry Analyzer", "settingsTitle" to "Hidden Android Settings Explorer",
         "write" to "Write", "updated" to "Updated %s = %s", "terminalTitle" to "Boot-Persist Guard & Shell Terminal",
-        "shellLabel" to "Shell Command (UID 2000 / UID 0)"
+        "shellLabel" to "Shell Command (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard enabled",
+        "bootPersistOff" to "Boot-Persist Guard disabled",
+        "cmdFailed" to "Command failed. Check Shizuku access and Logs.",
+        "executedOk" to "Executed: %s"
+    ),
+    "fil" to mapOf(
+        "bankTitle" to "Banco Mode (Kaligtasan sa Banking at E-Wallet)", "bankOn" to "Naka-enable ang Banco Mode!", "bankOff" to "Naka-disable ang Banco Mode.",
+        "batteryTitle" to "Battery Health at Telemetry Analyzer", "settingsTitle" to "Hidden Android Settings Explorer",
+        "write" to "Isulat", "updated" to "Na-update ang %s = %s", "terminalTitle" to "Boot-Persist Guard at Shell Terminal",
+        "shellLabel" to "Shell Command (UID 2000 / UID 0)",
+        "bootPersistOn" to "Naka-enable ang Boot-Persist Guard",
+        "bootPersistOff" to "Naka-disable ang Boot-Persist Guard",
+        "cmdFailed" to "Nabigo ang utos. Suriin ang access ng Shizuku at Logs.",
+        "executedOk" to "Naipatupad: %s"
+    ),
+    "vi" to mapOf(
+        "bankTitle" to "Chế độ Banco (An toàn Ngân hàng & Ví điện tử)", "bankOn" to "Đã bật Chế độ Banco!", "bankOff" to "Đã tắt Chế độ Banco.",
+        "batteryTitle" to "Phân tích Sức khỏe & Dữ liệu Pin", "settingsTitle" to "Trình duyệt Cài đặt ẩn Android",
+        "write" to "Ghi", "updated" to "Đã cập nhật %s = %s", "terminalTitle" to "Boot-Persist Guard & Terminal Shell",
+        "shellLabel" to "Lệnh Shell (UID 2000 / UID 0)",
+        "bootPersistOn" to "Đã bật Boot-Persist Guard",
+        "bootPersistOff" to "Đã tắt Boot-Persist Guard",
+        "cmdFailed" to "Lệnh thất bại. Hãy kiểm tra quyền Shizuku và Nhật ký.",
+        "executedOk" to "Đã thực thi: %s"
     ),
     "id" to mapOf(
         "bankTitle" to "Mode Banco (Banking & E-Wallet Safety)", "bankOn" to "Mode Banco AKTIF!", "bankOff" to "Mode Banco dimatikan.",
         "batteryTitle" to "Battery Health & Telemetry Analyzer", "settingsTitle" to "Hidden Android Settings Explorer",
         "write" to "Write", "updated" to "Updated %s = %s", "terminalTitle" to "Boot-Persist Guard & Shell Terminal",
-        "shellLabel" to "Shell Command (UID 2000 / UID 0)"
+        "shellLabel" to "Shell Command (UID 2000 / UID 0)",
+        "bootPersistOn" to "Boot-Persist Guard AKTIF",
+        "bootPersistOff" to "Boot-Persist Guard nonaktif",
+        "cmdFailed" to "Perintah gagal. Periksa akses Shizuku dan tab Logs.",
+        "executedOk" to "Dijalankan: %s"
     )
 )
 
@@ -561,8 +653,11 @@ Button(
 onClick = {
 val v = settingValueInput.trim()
 if (v.isEmpty()) return@Button
-backend.runShellCommand("settings put ${selectedSetting.namespace} ${selectedSetting.key} $v")
-onNotify(specialText(effLang, "updated", selectedSetting.key, v))
+val ok = backend.runShellCommand("settings put ${selectedSetting.namespace} ${selectedSetting.key} $v")
+onNotify(
+if (ok) specialText(effLang, "updated", selectedSetting.key, v)
+else specialText(effLang, "cmdFailed")
+)
 },
 shape = RoundedCornerShape(10.dp),
 colors = ButtonDefaults.buttonColors(
@@ -587,7 +682,7 @@ modifier = Modifier
 .clickable {
 bootPersistEnabled = !bootPersistEnabled
 prefs.edit().putBoolean("vg_boot_persist_enabled", bootPersistEnabled).apply()
-onNotify(if (bootPersistEnabled) "Boot-Persist Guard AKTIF" else "Boot-Persist Guard nonaktif")
+onNotify(specialText(effLang, if (bootPersistEnabled) "bootPersistOn" else "bootPersistOff"))
 }
 .padding(horizontal = 10.dp, vertical = 7.dp),
 horizontalArrangement = Arrangement.SpaceBetween,
@@ -641,8 +736,11 @@ onNotify(specialText(effLang, "blocked"))
 return@Button
 }
 pendingShellConfirm = cmd to {
-backend.runShellCommand(cmd)
-shellCmdOutput = "Executed: $cmd"
+val result = backend.runShellCommandOutput(cmd)
+shellCmdOutput = result.fold(
+onSuccess = { out -> out.ifBlank { specialText(effLang, "executedOk", cmd) } },
+onFailure = { err -> "ERROR: ${err.message ?: specialText(effLang, "cmdFailed")}" }
+)
 }
 },
 modifier = Modifier.fillMaxWidth(),

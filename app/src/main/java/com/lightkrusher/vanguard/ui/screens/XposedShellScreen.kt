@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -171,6 +172,46 @@ private val XPOSED_COPY = mapOf(
         "mock" to "Authorize mock location through AppOps",
         "mockAllow" to "Authorize Mock Location"
     ),
+    "fil" to mapOf(
+        "missing" to "Ilagay o piliin muna ang package ng target app.",
+        "banner" to "XPOSED-STYLE SHELL • Walang Root (UID 2000)",
+        "guide" to "Nagpapatakbo ng mga feature na ala-Xposed gamit ang opisyal na ADB/Shizuku access nang hindi binabago ang system o Zygisk.",
+        "target" to "Target na Application",
+        "targetHint" to "Piliin ang app package na babaguhin",
+        "close" to "Isara ang Listahan ng App",
+        "choose" to "Pumili ng Naka-install na App",
+        "search" to "Maghanap ng pangalan ng app...",
+        "pick" to "PILIIN",
+        "restricted" to "I-unlock ang restricted settings ng Android 13–16 at awtomatikong ibigay ang AppOps",
+        "unlock" to "I-unlock ang Restricted",
+        "locale" to "Wika ng Bawat App, Secure Access at Cloner",
+        "localeHint" to "Magtakda ng wika ng bawat app, pahintulot sa screen-record, at clone profile",
+        "clone" to "I-clone ang App",
+        "apk" to "Mag-install ng mas lumang APK o i-downgrade ang bersyon ng app",
+        "install" to "I-install / I-downgrade ang APK",
+        "mock" to "Pahintulutan ang mock location sa pamamagitan ng AppOps",
+        "mockAllow" to "Pahintulutan ang Mock Location"
+    ),
+    "vi" to mapOf(
+        "missing" to "Vui lòng nhập hoặc chọn gói ứng dụng mục tiêu trước.",
+        "banner" to "XPOSED-STYLE SHELL • Không cần Root (UID 2000)",
+        "guide" to "Chạy các tính năng kiểu Xposed bằng quyền ADB/Shizuku chính thức mà không chỉnh sửa hệ thống hay Zygisk.",
+        "target" to "Ứng dụng mục tiêu",
+        "targetHint" to "Chọn gói ứng dụng cần chỉnh sửa",
+        "close" to "Đóng danh sách ứng dụng",
+        "choose" to "Chọn ứng dụng đã cài đặt",
+        "search" to "Tìm tên ứng dụng...",
+        "pick" to "CHỌN",
+        "restricted" to "Mở khóa cài đặt hạn chế Android 13–16 và tự động cấp quyền AppOps",
+        "unlock" to "Mở khóa hạn chế",
+        "locale" to "Ngôn ngữ từng ứng dụng, bảo mật & nhân bản",
+        "localeHint" to "Đặt ngôn ngữ riêng, quyền quay màn hình và hồ sơ nhân bản",
+        "clone" to "Nhân bản ứng dụng",
+        "apk" to "Cài đặt APK cũ hơn hoặc hạ cấp phiên bản ứng dụng",
+        "install" to "Cài đặt / Hạ cấp APK",
+        "mock" to "Cấp quyền vị trí giả qua AppOps",
+        "mockAllow" to "Cấp quyền Mock Location"
+    ),
     "id" to mapOf(
         "missing" to "Masukkan atau pilih package aplikasi target dulu!",
         "banner" to "XPOSED-STYLE SHELL • Tanpa Root (UID 2000)",
@@ -201,7 +242,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "APK インストールコマンド: %s", "grantButton" to "すべての権限を付与", "screenButton" to "画面録画を許可",
         "apkPath" to "APK ファイルのパス", "installerTitle" to "APK インストールとダウングレード",
         "restrictedTitle" to "制限付き設定の解除と権限の自動付与", "languagePrefix" to "言語: %s",
-        "actionFailed" to "コマンドに失敗しました: %s。Shizuku の権限とログを確認してください。"
+        "actionFailed" to "コマンドに失敗しました: %s。Shizuku の権限とログを確認してください。",
+        "mockTitle" to "擬似 GPS と位置情報スプーファー",
+        "mockSuccess" to "%s の仮の位置情報を許可しました (%s, %s)"
     ),
     "zh" to mapOf(
         "targetNotify" to "目标：%s", "restrictedResult" to "已解除受限设置：%s", "grantResult" to "权限批量授予结果：%s",
@@ -210,7 +253,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "APK 安装命令已发送：%s", "grantButton" to "授予所有权限", "screenButton" to "允许屏幕录制",
         "apkPath" to "APK 文件路径", "installerTitle" to "APK 安装与降级",
         "restrictedTitle" to "解除受限设置并自动授予权限", "languagePrefix" to "语言：%s",
-        "actionFailed" to "命令执行失败：%s。请检查 Shizuku 权限和日志。"
+        "actionFailed" to "命令执行失败：%s。请检查 Shizuku 权限和日志。",
+        "mockTitle" to "模拟 GPS 与位置伪装",
+        "mockSuccess" to "已为 %s 授权模拟位置 (%s, %s)"
     ),
     "es" to mapOf(
         "targetNotify" to "Objetivo: %s", "restrictedResult" to "Ajustes restringidos desbloqueados: %s", "grantResult" to "Resultado de permisos automáticos: %s",
@@ -219,7 +264,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "Comando de instalación APK enviado: %s", "grantButton" to "Conceder todos los permisos", "screenButton" to "Permitir grabación de pantalla",
         "apkPath" to "Ruta del archivo APK", "installerTitle" to "Instalador y downgrade de APK",
         "restrictedTitle" to "Desbloqueo de ajustes y permisos automáticos", "languagePrefix" to "Idioma: %s",
-        "actionFailed" to "Falló el comando para %s. Comprueba el acceso de Shizuku y los registros."
+        "actionFailed" to "Falló el comando para %s. Comprueba el acceso de Shizuku y los registros.",
+        "mockTitle" to "GPS simulado y suplantación de ubicación",
+        "mockSuccess" to "Ubicación simulada autorizada para %s (%s, %s)"
     ),
     "pt" to mapOf(
         "targetNotify" to "Alvo: %s", "restrictedResult" to "Configurações restritas liberadas: %s", "grantResult" to "Resultado da concessão automática: %s",
@@ -228,7 +275,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "Comando de instalação APK enviado: %s", "grantButton" to "Conceder todas as permissões", "screenButton" to "Permitir gravação de tela",
         "apkPath" to "Caminho do arquivo APK", "installerTitle" to "Instalador e downgrade de APK",
         "restrictedTitle" to "Desbloqueio de configurações e permissões", "languagePrefix" to "Idioma: %s",
-        "actionFailed" to "O comando falhou para %s. Verifique o acesso do Shizuku e os logs."
+        "actionFailed" to "O comando falhou para %s. Verifique o acesso do Shizuku e os logs.",
+        "mockTitle" to "GPS simulado e alteração de localização",
+        "mockSuccess" to "Localização simulada autorizada para %s (%s, %s)"
     ),
     "ru" to mapOf(
         "targetNotify" to "Цель: %s", "restrictedResult" to "Ограниченные настройки разблокированы: %s", "grantResult" to "Результат выдачи разрешений: %s",
@@ -237,7 +286,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "Команда установки APK отправлена: %s", "grantButton" to "Выдать все разрешения", "screenButton" to "Разрешить запись экрана",
         "apkPath" to "Путь к файлу APK", "installerTitle" to "Установка APK и откат версии",
         "restrictedTitle" to "Разблокировка настроек и выдача разрешений", "languagePrefix" to "Язык: %s",
-        "actionFailed" to "Команда для %s не выполнена. Проверьте доступ Shizuku и журнал."
+        "actionFailed" to "Команда для %s не выполнена. Проверьте доступ Shizuku и журнал.",
+        "mockTitle" to "Фиктивный GPS и подмена геолокации",
+        "mockSuccess" to "Фиктивное местоположение разрешено для %s (%s, %s)"
     ),
     "en" to mapOf(
         "targetNotify" to "Target: %s", "restrictedResult" to "Restricted settings unlocked: %s", "grantResult" to "Auto-grant result: %s",
@@ -246,7 +297,31 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "APK installation command sent: %s", "grantButton" to "Auto-Grant All", "screenButton" to "Allow Screen Record",
         "apkPath" to "APK File Path", "installerTitle" to "APK Installer & Downgrade",
         "restrictedTitle" to "Restricted Settings Unlocker & Auto-Grant", "languagePrefix" to "Lang: %s",
-        "actionFailed" to "Command failed for %s. Check Shizuku access and Logs."
+        "actionFailed" to "Command failed for %s. Check Shizuku access and Logs.",
+        "mockTitle" to "Mock GPS & Location Spoofer",
+        "mockSuccess" to "Mock Location authorized for %s (%s, %s)"
+    ),
+    "fil" to mapOf(
+        "targetNotify" to "Target: %s", "restrictedResult" to "Na-unlock ang restricted settings: %s", "grantResult" to "Resulta ng auto-grant: %s",
+        "localeResult" to "Wika ng app para sa %s: %s", "localeFailed" to "Hindi mabago ang wika. Suriin ang access ng Shizuku at bersyon ng Android.",
+        "screenResult" to "Pinayagan ang screen-recording AppOps: %s", "cloneResult" to "Utos sa app cloning: %s", "cloneDone" to "Naipadala ang utos sa app cloning.",
+        "installResult" to "Naipadala ang utos sa pag-install ng APK: %s", "grantButton" to "Auto-Grant Lahat", "screenButton" to "Payagan ang Screen Record",
+        "apkPath" to "Path ng APK File", "installerTitle" to "APK Installer at Downgrade",
+        "restrictedTitle" to "Restricted Settings Unlocker at Auto-Grant", "languagePrefix" to "Wika: %s",
+        "actionFailed" to "Nabigo ang utos para sa %s. Suriin ang access ng Shizuku at Logs.",
+        "mockTitle" to "Mock GPS at Location Spoofer",
+        "mockSuccess" to "Pinahintulutan ang Mock Location para sa %s (%s, %s)"
+    ),
+    "vi" to mapOf(
+        "targetNotify" to "Mục tiêu: %s", "restrictedResult" to "Đã mở khóa cài đặt hạn chế: %s", "grantResult" to "Kết quả cấp quyền tự động: %s",
+        "localeResult" to "Ngôn ngữ cho %s: %s", "localeFailed" to "Không thể đổi ngôn ngữ. Kiểm tra quyền Shizuku và phiên bản Android.",
+        "screenResult" to "Đã cấp AppOps quay màn hình: %s", "cloneResult" to "Lệnh nhân bản ứng dụng: %s", "cloneDone" to "Đã gửi lệnh nhân bản ứng dụng.",
+        "installResult" to "Đã gửi lệnh cài đặt APK: %s", "grantButton" to "Tự động cấp tất cả", "screenButton" to "Cho phép quay màn hình",
+        "apkPath" to "Đường dẫn tệp APK", "installerTitle" to "Trình cài đặt & hạ cấp APK",
+        "restrictedTitle" to "Mở khóa cài đặt hạn chế & Cấp quyền", "languagePrefix" to "Ngôn ngữ: %s",
+        "actionFailed" to "Lệnh thất bại cho %s. Kiểm tra quyền Shizuku và Nhật ký.",
+        "mockTitle" to "Mock GPS & Giả lập vị trí",
+        "mockSuccess" to "Đã cấp quyền Mock Location cho %s (%s, %s)"
     ),
     "id" to mapOf(
         "targetNotify" to "Target: %s", "restrictedResult" to "Restricted Settings dibuka -> %s", "grantResult" to "Auto-Grant Permissions OK -> %s",
@@ -255,7 +330,9 @@ private val XPOSED_EXTRA = mapOf(
         "installResult" to "Perintah instalasi APK dikirim: %s", "grantButton" to "Auto-Grant All", "screenButton" to "Allow Screen Record",
         "apkPath" to "Path File .apk", "installerTitle" to "Bypass APK Installer & Downgrade",
         "restrictedTitle" to "Restricted Settings Unlocker & Auto-Grant", "languagePrefix" to "Bahasa: %s",
-        "actionFailed" to "Perintah gagal untuk %s. Periksa izin Shizuku dan tab Logs."
+        "actionFailed" to "Perintah gagal untuk %s. Periksa izin Shizuku dan tab Logs.",
+        "mockTitle" to "Mock GPS & Location Spoofer",
+        "mockSuccess" to "Izin Mock Location diberikan untuk %s (%s, %s)"
     )
 )
 
@@ -301,6 +378,7 @@ fun XposedShellScreen(
     var mockLat by remember { mutableStateOf("-6.2088") }
     var mockLon by remember { mutableStateOf("106.8456") }
     var lastActionResult by remember { mutableStateOf<String?>(null) }
+    var lastActionOk by remember { mutableStateOf(true) }
 
     fun requirePkg(): String? {
         val pkg = targetPkg.trim()
@@ -432,6 +510,7 @@ val commandsSucceeded = listOf(
     "appops set $pkg BIND_ACCESSIBILITY_SERVICE allow",
     "appops set $pkg BIND_NOTIFICATION_LISTENER_SERVICE allow"
 ).map(backend::runShellCommand).all { it }
+lastActionOk = commandsSucceeded
 lastActionResult = if (commandsSucceeded) {
     xposedText(effLang, "restrictedResult", pkg)
 } else {
@@ -454,6 +533,7 @@ val commandsSucceeded = listOf(
 "appops set $pkg MANAGE_EXTERNAL_STORAGE allow",
 "pm grant $pkg android.permission.POST_NOTIFICATIONS"
 ).map(backend::runShellCommand).all { it }
+lastActionOk = commandsSucceeded
 lastActionResult = if (commandsSucceeded) {
 xposedText(effLang, "grantResult", pkg)
 } else {
@@ -477,6 +557,8 @@ subtitle = xposedText(effLang, "localeHint")
 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
 listOf(
     "id-ID" to "ID",
+    "fil-PH" to "FIL",
+    "vi-VN" to "VI",
     "en-US" to "EN",
     "ja-JP" to "JA",
     "zh-CN" to "ZH",
@@ -493,6 +575,7 @@ modifier = Modifier
 .clickable {
 val pkg = requirePkg() ?: return@clickable
 val applied = backend.runShellCommand("cmd locale set-app-locales $pkg --locales $loc")
+lastActionOk = applied
 lastActionResult = if (applied) {
     selectedAppLocale = loc
     xposedText(effLang, "localeResult", pkg, loc)
@@ -515,6 +598,7 @@ val commandsSucceeded = listOf(
     "appops set $pkg PROJECT_MEDIA allow",
     "appops set $pkg TAKE_SCREENSHOT allow"
 ).map(backend::runShellCommand).all { it }
+lastActionOk = commandsSucceeded
 lastActionResult = if (commandsSucceeded) {
     xposedText(effLang, "screenResult", pkg)
 } else {
@@ -536,6 +620,7 @@ val commandsSucceeded = listOf(
     "am start-user 10",
     "pm install-existing --user 10 $pkg"
 ).map(backend::runShellCommand).all { it }
+lastActionOk = commandsSucceeded
 lastActionResult = if (commandsSucceeded) {
     xposedText(effLang, "cloneResult", pkg)
 } else {
@@ -576,9 +661,9 @@ Button(
 onClick = {
 val path = apkPath.trim()
 if (path.isEmpty()) return@Button
-lastActionResult = if (
-    backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block '$path'")
-) {
+val ok = backend.runShellCommand("pm install -r -d -t --bypass-low-target-sdk-block '$path'")
+lastActionOk = ok
+lastActionResult = if (ok) {
     xposedText(effLang, "installResult", path)
 } else {
     xposedText(effLang, "actionFailed", path)
@@ -594,7 +679,7 @@ Text(xposedText(effLang, "install"), fontSize = 12.sp, fontWeight = FontWeight.B
 }
 XposedCard(
 icon = Icons.Rounded.Info,
-title = "Mock GPS & Location Spoofer",
+title = xposedText(effLang, "mockTitle"),
 subtitle = xposedText(effLang, "mock")
 ) {
 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -656,9 +741,14 @@ Text(city, color = colors.text, fontSize = 10.5.sp, fontWeight = FontWeight.Semi
 Button(
 onClick = {
 val pkg = targetPkg.trim().ifEmpty { context.packageName }
-backend.runShellCommand("appops set $pkg android:mock_location allow")
+val ok = backend.runShellCommand("appops set $pkg android:mock_location allow")
+lastActionOk = ok
+if (ok) {
 prefs.edit().putString("vg_mock_lat", mockLat).putString("vg_mock_lon", mockLon).apply()
-lastActionResult = "Mock Location authorized for $pkg ($mockLat, $mockLon)"
+lastActionResult = xposedText(effLang, "mockSuccess", pkg, mockLat, mockLon)
+} else {
+lastActionResult = xposedText(effLang, "actionFailed", pkg)
+}
 onNotify(lastActionResult!!)
 },
 modifier = Modifier.fillMaxWidth(),
@@ -669,18 +759,24 @@ Text(xposedText(effLang, "mockAllow"), fontSize = 12.sp, fontWeight = FontWeight
 }
 }
 lastActionResult?.let { res ->
+val statusColor = if (lastActionOk) colors.ok else colors.warn
 Row(
 modifier = Modifier
 .fillMaxWidth()
 .clip(RoundedCornerShape(12.dp))
-.background(colors.ok.copy(alpha = 0.12f))
-.border(1.dp, colors.ok.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+.background(statusColor.copy(alpha = 0.12f))
+.border(1.dp, statusColor.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
 .padding(horizontal = 12.dp, vertical = 9.dp),
 verticalAlignment = Alignment.CenterVertically,
 horizontalArrangement = Arrangement.spacedBy(8.dp)
 ) {
-Icon(imageVector = Icons.Rounded.CheckCircle, contentDescription = null, tint = colors.ok, modifier = Modifier.size(16.dp))
-Text(text = res, color = colors.ok, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+Icon(
+imageVector = if (lastActionOk) Icons.Rounded.CheckCircle else Icons.Rounded.Warning,
+contentDescription = null,
+tint = statusColor,
+modifier = Modifier.size(16.dp)
+)
+Text(text = res, color = statusColor, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
 }
 }
 }
