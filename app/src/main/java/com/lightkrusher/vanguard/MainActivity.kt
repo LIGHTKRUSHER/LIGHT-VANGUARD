@@ -83,13 +83,15 @@ import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
+import com.lightkrusher.vanguard.update.EXTRA_OPEN_UPDATE_VERSION
 import com.lightkrusher.vanguard.update.ReleaseUpdate
 import com.lightkrusher.vanguard.update.checkLatestRelease
 import com.lightkrusher.vanguard.update.isNewerVersion
 import com.lightkrusher.vanguard.update.logUpdateCheckFailure
 import com.lightkrusher.vanguard.update.releaseNotesFor
 import com.lightkrusher.vanguard.update.saveUpdateCheckTime
-import com.lightkrusher.vanguard.update.shouldCheckForUpdate
+import com.lightkrusher.vanguard.update.schedulePeriodicUpdateCheck
+import com.lightkrusher.vanguard.update.shouldCheckOnResume
 import com.lightkrusher.vanguard.update.updateDialogCopy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -101,22 +103,46 @@ import kotlin.math.asin
 import kotlin.math.sin
 
 class MainActivity : ComponentActivity() {
+    private val resumeTick = mutableIntStateOf(0)
+    private val forceUpdateTick = mutableIntStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        schedulePeriodicUpdateCheck(this)
+        if (intent?.hasExtra(EXTRA_OPEN_UPDATE_VERSION) == true) {
+            forceUpdateTick.intValue += 1
+        }
         val backend: VanguardBackend = ShizukuVanguardBackend(this)
         setContent {
-            VanguardApp(backend = backend)
+            VanguardApp(
+                backend = backend,
+                resumeTick = resumeTick.intValue,
+                forceUpdateTick = forceUpdateTick.intValue
+            )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.hasExtra(EXTRA_OPEN_UPDATE_VERSION)) {
+            forceUpdateTick.intValue += 1
         }
     }
 
     override fun onResume() {
         super.onResume()
         VanguardOverlayController.syncAll(this)
+        resumeTick.intValue += 1
     }
 }
 
 @Composable
-fun VanguardApp(backend: VanguardBackend) {
+fun VanguardApp(
+    backend: VanguardBackend,
+    resumeTick: Int = 0,
+    forceUpdateTick: Int = 0
+) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val prefs = remember(context) {
@@ -157,16 +183,34 @@ fun VanguardApp(backend: VanguardBackend) {
                 .getPackageInfo(context.packageName, 0)
                 .versionName ?: return@LaunchedEffect
             val seenVersion = prefs.getString("vg_seen_release_notes", null)
-            if (shouldCheckForUpdate(context) || seenVersion != installedVersion) {
-                val release = withContext(Dispatchers.IO) {
-                    checkLatestRelease(installedVersion)
-                }
-                saveUpdateCheckTime(context)
-                if (release != null &&
-                    (release.updateAvailable || (seenVersion != installedVersion && !isNewerVersion(installedVersion, release.version)))
-                ) {
-                    availableUpdate = release
-                }
+            val release = withContext(Dispatchers.IO) {
+                checkLatestRelease(installedVersion)
+            }
+            saveUpdateCheckTime(context)
+            if (release != null &&
+                (release.updateAvailable || (seenVersion != installedVersion && !isNewerVersion(installedVersion, release.version)))
+            ) {
+                availableUpdate = release
+            }
+        } catch (error: Exception) {
+            logUpdateCheckFailure(error)
+        }
+    }
+
+    LaunchedEffect(resumeTick, forceUpdateTick) {
+        val triggeredByNotification = forceUpdateTick > 0
+        val triggeredByResume = resumeTick > 1 && shouldCheckOnResume(context)
+        if (!triggeredByNotification && !triggeredByResume) return@LaunchedEffect
+        try {
+            val installedVersion = context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName ?: return@LaunchedEffect
+            val release = withContext(Dispatchers.IO) {
+                checkLatestRelease(installedVersion)
+            }
+            saveUpdateCheckTime(context)
+            if (release != null && release.updateAvailable) {
+                availableUpdate = release
             }
         } catch (error: Exception) {
             logUpdateCheckFailure(error)
@@ -423,7 +467,11 @@ logs = backend.getLogs()
 }
 )
 10 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-AboutScreen()
+AboutScreen(
+    langCode = effectiveLegacyLang,
+    resumeTick = resumeTick,
+    onUpdateFound = { availableUpdate = it }
+)
 AboutCommunityCard(langCode = effectiveLegacyLang)
 CompatibilityNoticeCard(langCode = effectiveLegacyLang)
 }

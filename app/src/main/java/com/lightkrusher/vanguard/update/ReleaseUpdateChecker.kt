@@ -1,13 +1,28 @@
 package com.lightkrusher.vanguard.update
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import com.lightkrusher.vanguard.MainActivity
+import com.lightkrusher.vanguard.R
+import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-internal data class ReleaseUpdate(
+data class ReleaseUpdate(
     val version: String,
     val pageUrl: String,
     val apkUrl: String,
@@ -25,6 +40,21 @@ internal data class UpdateDialogCopy(
     val close: String,
     val fallbackNotes: String,
     val openFailed: String
+)
+
+internal data class UpdateCheckUiCopy(
+    val sectionTitle: String,
+    val installedLabel: String,
+    val checkNow: String,
+    val checking: String,
+    val upToDate: String,
+    val checkFailed: String,
+    val alertsActive: String,
+    val alertsPrompt: String,
+    val enableAlertsBtn: String,
+    val notifChannelName: String,
+    val notifTitle: String,
+    val notifBody: String
 )
 
 internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (language) {
@@ -129,6 +159,135 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
     )
 }
 
+internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (language) {
+    "id" -> UpdateCheckUiCopy(
+        sectionTitle = "Pembaruan GitHub Release",
+        installedLabel = "Versi terpasang: v%s",
+        checkNow = "Cek Pembaruan",
+        checking = "Memeriksa...",
+        upToDate = "Sudah versi terbaru (v%s)",
+        checkFailed = "Gagal memeriksa pembaruan. Pastikan internet aktif.",
+        alertsActive = "Notifikasi rilis latar belakang aktif",
+        alertsPrompt = "Aktifkan izin notifikasi agar HP langsung memberi tahu saat rilis GitHub baru tersedia",
+        enableAlertsBtn = "Aktifkan",
+        notifChannelName = "Pembaruan Aplikasi",
+        notifTitle = "LIGHT Vanguard v%s tersedia",
+        notifBody = "Ketuk untuk melihat catatan rilis dan mengunduh APK terbaru."
+    )
+    "fil" -> UpdateCheckUiCopy(
+        sectionTitle = "Mga Update sa GitHub Release",
+        installedLabel = "Naka-install na bersyon: v%s",
+        checkNow = "I-check ang Update",
+        checking = "Sinusuri...",
+        upToDate = "Pinakabago na ang bersyon (v%s)",
+        checkFailed = "Hindi masuri ang mga update. Tingnan ang koneksyon sa internet.",
+        alertsActive = "Naka-enable ang background update alerts",
+        alertsPrompt = "I-enable ang notifications para maabisuhan agad kapag may bagong GitHub release",
+        enableAlertsBtn = "I-enable",
+        notifChannelName = "Mga Update ng App",
+        notifTitle = "May LIGHT Vanguard v%s na",
+        notifBody = "I-tap para makita ang release notes at ma-download ang bagong APK."
+    )
+    "vi" -> UpdateCheckUiCopy(
+        sectionTitle = "Cập nhật GitHub Release",
+        installedLabel = "Phiên bản đã cài: v%s",
+        checkNow = "Kiểm tra cập nhật",
+        checking = "Đang kiểm tra...",
+        upToDate = "Đang ở phiên bản mới nhất (v%s)",
+        checkFailed = "Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối mạng.",
+        alertsActive = "Thông báo cập nhật nền đang bật",
+        alertsPrompt = "Bật thông báo để nhận cảnh báo ngay khi có bản phát hành GitHub mới",
+        enableAlertsBtn = "Bật",
+        notifChannelName = "Cập nhật ứng dụng",
+        notifTitle = "Đã có LIGHT Vanguard v%s",
+        notifBody = "Nhấn để xem ghi chú phát hành và tải APK mới nhất."
+    )
+    "ja" -> UpdateCheckUiCopy(
+        sectionTitle = "GitHub リリース更新",
+        installedLabel = "現在のバージョン: v%s",
+        checkNow = "更新を確認",
+        checking = "確認中...",
+        upToDate = "最新バージョンです (v%s)",
+        checkFailed = "更新を確認できませんでした。通信環境をご確認ください。",
+        alertsActive = "バックグラウンド更新通知が有効です",
+        alertsPrompt = "新しい GitHub リリース公開時に通知を受け取るには権限を許可してください",
+        enableAlertsBtn = "許可する",
+        notifChannelName = "アプリの更新",
+        notifTitle = "LIGHT Vanguard v%s が利用可能",
+        notifBody = "タップして更新内容を確認し、最新 APK をダウンロードします。"
+    )
+    "zh" -> UpdateCheckUiCopy(
+        sectionTitle = "GitHub 版本更新",
+        installedLabel = "当前版本：v%s",
+        checkNow = "检查更新",
+        checking = "检查中...",
+        upToDate = "已是最新版本 (v%s)",
+        checkFailed = "无法检查更新，请检查网络连接。",
+        alertsActive = "后台更新通知已开启",
+        alertsPrompt = "允许通知权限，以便在 GitHub 发布新版本时及时提醒您",
+        enableAlertsBtn = "开启通知",
+        notifChannelName = "应用更新",
+        notifTitle = "LIGHT Vanguard v%s 已发布",
+        notifBody = "点击查看更新说明并下载最新 APK。"
+    )
+    "es" -> UpdateCheckUiCopy(
+        sectionTitle = "Actualizaciones de GitHub",
+        installedLabel = "Versión instalada: v%s",
+        checkNow = "Buscar actualizaciones",
+        checking = "Comprobando...",
+        upToDate = "Ya tienes la última versión (v%s)",
+        checkFailed = "No se pudo comprobar si hay actualizaciones. Revisa tu conexión.",
+        alertsActive = "Alertas en segundo plano activas",
+        alertsPrompt = "Activa las notificaciones para recibir avisos cuando salga un nuevo release en GitHub",
+        enableAlertsBtn = "Activar",
+        notifChannelName = "Actualizaciones",
+        notifTitle = "LIGHT Vanguard v%s disponible",
+        notifBody = "Toca para ver las novedades y descargar el último APK."
+    )
+    "pt" -> UpdateCheckUiCopy(
+        sectionTitle = "Atualizações do GitHub",
+        installedLabel = "Versão instalada: v%s",
+        checkNow = "Verificar atualizações",
+        checking = "Verificando...",
+        upToDate = "Já está na versão mais recente (v%s)",
+        checkFailed = "Não foi possível verificar atualizações. Confira sua conexão.",
+        alertsActive = "Alertas em segundo plano ativos",
+        alertsPrompt = "Ative as notificações para receber aviso quando houver um novo release no GitHub",
+        enableAlertsBtn = "Ativar",
+        notifChannelName = "Atualizações do app",
+        notifTitle = "LIGHT Vanguard v%s disponível",
+        notifBody = "Toque para ver as novidades e baixar o APK mais recente."
+    )
+    "ru" -> UpdateCheckUiCopy(
+        sectionTitle = "Обновления GitHub Release",
+        installedLabel = "Установленная версия: v%s",
+        checkNow = "Проверить обновления",
+        checking = "Проверка...",
+        upToDate = "Установлена последняя версия (v%s)",
+        checkFailed = "Не удалось проверить обновления. Проверьте интернет-соединение.",
+        alertsActive = "Фоновые уведомления об обновлениях включены",
+        alertsPrompt = "Включите уведомления, чтобы сразу узнавать о новых релизах на GitHub",
+        enableAlertsBtn = "Включить",
+        notifChannelName = "Обновления приложения",
+        notifTitle = "Доступен LIGHT Vanguard v%s",
+        notifBody = "Нажмите, чтобы посмотреть список изменений и скачать новый APK."
+    )
+    else -> UpdateCheckUiCopy(
+        sectionTitle = "GitHub Release Updates",
+        installedLabel = "Installed version: v%s",
+        checkNow = "Check for Updates",
+        checking = "Checking...",
+        upToDate = "Already up to date (v%s)",
+        checkFailed = "Could not check for updates. Check your internet connection.",
+        alertsActive = "Background update notifications enabled",
+        alertsPrompt = "Enable notifications to be alerted when a new GitHub release is published",
+        enableAlertsBtn = "Enable",
+        notifChannelName = "App Updates",
+        notifTitle = "LIGHT Vanguard v%s available",
+        notifBody = "Tap to view release notes and download the latest APK."
+    )
+}
+
 internal fun releaseNotesFor(body: String, language: String, fallback: String): String {
     val escapedLanguage = Regex.escape(language)
     val section = Regex(
@@ -162,8 +321,10 @@ internal fun checkLatestRelease(
     val connection = (URL("https://api.github.com/repos/LIGHTKRUSHER/LIGHT-VANGUARD/releases/latest")
         .openConnection() as HttpURLConnection).apply {
         requestMethod = "GET"
+        useCaches = false
         connectTimeout = 8_000
         readTimeout = 8_000
+        setRequestProperty("Cache-Control", "no-cache")
         setRequestProperty("Accept", "application/vnd.github+json")
         setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
         setRequestProperty("User-Agent", "LIGHT-Vanguard-Android")
@@ -224,12 +385,17 @@ internal fun logUpdateCheckFailure(error: Exception) {
     Log.w("VanguardUpdate", "Could not check for app updates", error)
 }
 
-internal const val UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
+internal const val RESUME_RECHECK_INTERVAL_MS = 5 * 60 * 1000L
+private const val BACKGROUND_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000L
+private const val JOB_ID_UPDATE_CHECK = 1040
+private const val UPDATE_CHANNEL_ID = "vanguard_updates"
+private const val UPDATE_NOTIFICATION_ID = 1041
+internal const val EXTRA_OPEN_UPDATE_VERSION = "vg_open_update_version"
 
-internal fun shouldCheckForUpdate(context: Context, now: Long = System.currentTimeMillis()): Boolean {
+internal fun shouldCheckOnResume(context: Context, now: Long = System.currentTimeMillis()): Boolean {
     val prefs = context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     val lastCheck = prefs.getLong("vg_last_update_check", 0L)
-    return now - lastCheck >= UPDATE_CHECK_INTERVAL_MS
+    return now - lastCheck >= RESUME_RECHECK_INTERVAL_MS
 }
 
 internal fun saveUpdateCheckTime(context: Context, now: Long = System.currentTimeMillis()) {
@@ -237,4 +403,81 @@ internal fun saveUpdateCheckTime(context: Context, now: Long = System.currentTim
         .edit()
         .putLong("vg_last_update_check", now)
         .apply()
+}
+
+internal fun canPostUpdateNotifications(context: Context): Boolean {
+    val permissionGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    } else {
+        true
+    }
+    if (!permissionGranted) return false
+    val manager = context.getSystemService(NotificationManager::class.java) ?: return false
+    return manager.areNotificationsEnabled()
+}
+
+internal fun showUpdateNotificationIfPermitted(
+    context: Context,
+    release: ReleaseUpdate,
+    language: String? = null
+) {
+    if (!release.updateAvailable) return
+    if (!canPostUpdateNotifications(context)) return
+
+    val prefs = context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
+    val lastNotified = prefs.getString("vg_notified_update_version", null)
+    if (lastNotified == release.version) return
+
+    val resolvedLang = language ?: resolveEffectiveLang(prefs.getString("vg_lang", "auto") ?: "auto")
+    val copy = updateCheckUiCopy(resolvedLang)
+
+    val manager = context.getSystemService(NotificationManager::class.java) ?: return
+    val channel = NotificationChannel(
+        UPDATE_CHANNEL_ID,
+        copy.notifChannelName,
+        NotificationManager.IMPORTANCE_DEFAULT
+    )
+    manager.createNotificationChannel(channel)
+
+    val launchIntent = Intent(context, MainActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+            Intent.FLAG_ACTIVITY_CLEAR_TOP or
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
+        putExtra(EXTRA_OPEN_UPDATE_VERSION, release.version)
+    }
+    val pendingIntent = PendingIntent.getActivity(
+        context,
+        UPDATE_NOTIFICATION_ID,
+        launchIntent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    val notification = NotificationCompat.Builder(context, UPDATE_CHANNEL_ID)
+        .setSmallIcon(R.drawable.ic_update_notif)
+        .setContentTitle(copy.notifTitle.replace("%s", release.version))
+        .setContentText(copy.notifBody)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(copy.notifBody))
+        .setAutoCancel(true)
+        .setContentIntent(pendingIntent)
+        .build()
+
+    manager.notify(UPDATE_NOTIFICATION_ID, notification)
+    prefs.edit().putString("vg_notified_update_version", release.version).apply()
+}
+
+internal fun schedulePeriodicUpdateCheck(context: Context) {
+    val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
+    if (scheduler.getPendingJob(JOB_ID_UPDATE_CHECK) != null) return
+
+    val component = ComponentName(context, UpdateCheckJobService::class.java)
+    val job = JobInfo.Builder(JOB_ID_UPDATE_CHECK, component)
+        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+        .setPeriodic(BACKGROUND_CHECK_INTERVAL_MS)
+        .setRequiresBatteryNotLow(true)
+        .setPersisted(false)
+        .build()
+
+    runCatching { scheduler.schedule(job) }
+        .onFailure { Log.w("VanguardUpdate", "Could not schedule update job", it) }
 }
