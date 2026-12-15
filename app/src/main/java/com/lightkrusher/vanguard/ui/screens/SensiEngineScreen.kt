@@ -238,7 +238,7 @@ private val SENSI_COPY = mapOf(
 )
 
 private fun sensiText(langCode: String, key: String): String =
-    SENSI_COPY[langCode]?.getValue(key) ?: SENSI_COPY.getValue("id").getValue(key)
+    SENSI_COPY[langCode]?.getValue(key) ?: SENSI_COPY.getValue("en").getValue(key)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

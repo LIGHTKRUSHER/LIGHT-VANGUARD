@@ -409,7 +409,7 @@ private val VISUAL_EXTRA = mapOf(
 
 private fun visualText(langCode: String, key: String, vararg args: Any): String {
     val template = VISUAL_COPY[langCode]?.get(key) ?: VISUAL_EXTRA[langCode]?.getValue(key)
-        ?: VISUAL_COPY.getValue("id").getValue(key)
+        ?: VISUAL_COPY.getValue("en").getValue(key)
     return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
 }
 

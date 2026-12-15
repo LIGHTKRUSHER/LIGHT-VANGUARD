@@ -38,7 +38,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lightkrusher.vanguard.R
+import com.lightkrusher.vanguard.data.GAME_SESSION_SETTINGS
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.data.restoreSavedGameLabSettings
+import com.lightkrusher.vanguard.data.restoreSettingCommand
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardColors
@@ -53,16 +56,6 @@ private data class WifiSnapshot(
     val linkSpeedMbps: Int
 )
 
-private val GAME_SESSION_SETTINGS = listOf(
-    "low_power_trigger_level",
-    "dynamic_power_savings_enabled",
-    "adaptive_battery_management_enabled",
-    "automatic_power_save_mode",
-    "master_sync_enabled",
-    "wifi_scan_always_enabled",
-    "ble_scan_always_enabled"
-)
-
 @Suppress("DEPRECATION")
 private fun readWifiSnapshot(context: Context): WifiSnapshot? {
     val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
@@ -74,14 +67,6 @@ private fun readWifiSnapshot(context: Context): WifiSnapshot? {
         frequencyMhz = info.frequency,
         linkSpeedMbps = info.linkSpeed
     )
-}
-
-private fun restoreSettingCommand(namespace: String, key: String, value: String): String {
-    return if (value.matches(Regex("""\d+(\.\d+)?"""))) {
-        "settings put $namespace $key $value"
-    } else {
-        "settings delete $namespace $key"
-    }
 }
 
 private fun readThermalStatus(context: Context): Int? {

@@ -252,7 +252,7 @@ private val HOME_COPY_BY_LANG = mapOf(
             "customProfile" to "Custom: you modified individual tweaks. Tap a profile card above to switch back.",
             "favorites" to "Favorites",
             "favoriteHint" to "Open any tweak detail and tap ☆ to pin it here.",
-            "safetyGuide" to "All tweaks run with automatic snapshot backup. Use Emergency Reset All anytime to restore factory defaults."
+            "safetyGuide" to "Use Restore Defaults to revert supported Vanguard tweaks and settings. This is not a factory reset."
         ),
         "id" to mapOf(
             "gamePerformance" to "Game & performa",
@@ -270,12 +270,12 @@ private val HOME_COPY_BY_LANG = mapOf(
             "customProfile" to "Kustom: kamu mengubah fungsi sendiri. Pilih profil di atas untuk kembali.",
             "favorites" to "Favorit",
             "favoriteHint" to "Buka detail kartu mana pun lalu ketuk ☆ untuk menyematkan.",
-            "safetyGuide" to "Semua tweak dilindungi cadangan otomatis. Gunakan Emergency Reset All untuk mengembalikan setelan awal."
+            "safetyGuide" to "Gunakan Pulihkan Default untuk mengembalikan tweak dan setelan Vanguard yang didukung. Ini bukan reset pabrik."
         )
 )
 
 private fun homeText(langCode: String, key: String): String =
-    HOME_COPY_BY_LANG[langCode]?.getValue(key) ?: HOME_COPY_BY_LANG.getValue("id").getValue(key)
+    HOME_COPY_BY_LANG[langCode]?.getValue(key) ?: HOME_COPY_BY_LANG.getValue("en").getValue(key)
 
 @Composable
 fun VanguardUniverseHome(

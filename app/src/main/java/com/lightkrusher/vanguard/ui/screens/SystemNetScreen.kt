@@ -341,7 +341,7 @@ private val SYS_NET_EXTRA = mapOf(
 
 private fun sysNetText(langCode: String, key: String, vararg args: Any): String {
     val template = SYS_NET_COPY[langCode]?.get(key) ?: SYS_NET_EXTRA[langCode]?.getValue(key)
-        ?: SYS_NET_COPY.getValue("id").getValue(key)
+        ?: SYS_NET_COPY.getValue("en").getValue(key)
     return args.fold(template.replace("%s%%", "%s%")) { text, arg ->
         text.replaceFirst("%s", arg.toString())
     }

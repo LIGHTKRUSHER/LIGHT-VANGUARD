@@ -349,7 +349,7 @@ private val GAME_EXTRA = mapOf(
 
 private fun gameText(langCode: String, key: String, vararg args: Any): String {
     val template = GAME_COPY[langCode]?.get(key) ?: GAME_EXTRA[langCode]?.getValue(key)
-        ?: GAME_COPY.getValue("id").getValue(key)
+        ?: GAME_COPY.getValue("en").getValue(key)
     return args.fold(template) { text, arg -> text.replaceFirst("%s", arg.toString()) }
 }
 

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -57,6 +58,7 @@ fun SystemScreen(
 ) {
     val colors = LocalVanguardColors.current
     var pickerMode by remember { mutableStateOf<String?>(null) }
+    var showRestoreConfirmation by remember { mutableStateOf(false) }
     val languageOptions = remember(strings) {
         SUPPORTED_LANGS.map { (code, label) ->
             if (code == "auto") code to strings.autoLanguage else code to label
@@ -70,7 +72,7 @@ fun SystemScreen(
             Text(strings.backupDesc, fontSize = 12.sp, color = colors.muted)
             Spacer(Modifier.height(8.dp))
             Button(
-                onClick = onRestoreAll,
+                onClick = { showRestoreConfirmation = true },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
@@ -176,6 +178,42 @@ fun SystemScreen(
                     .padding(10.dp)
             )
         }
+    }
+
+    if (showRestoreConfirmation) {
+        val cancelLabel = when (langCode) {
+            "id" -> "Batal"
+            "fil" -> "Kanselahin"
+            "vi" -> "Hủy"
+            else -> "Cancel"
+        }
+        AlertDialog(
+            onDismissRequest = { showRestoreConfirmation = false },
+            title = { Text(strings.backupTitle) },
+            text = { Text(strings.backupDesc) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showRestoreConfirmation = false
+                        onRestoreAll()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.danger,
+                        contentColor = Color.White
+                    )
+                ) {
+                    Text(strings.restoreAll)
+                }
+            },
+            dismissButton = {
+                OutlinedButton(onClick = { showRestoreConfirmation = false }) {
+                    Text(cancelLabel)
+                }
+            },
+            containerColor = colors.card,
+            titleContentColor = colors.text,
+            textContentColor = colors.muted
+        )
     }
 
     pickerMode?.let { mode ->

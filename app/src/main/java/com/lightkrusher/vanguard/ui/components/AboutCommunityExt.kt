@@ -58,6 +58,8 @@ fun AboutCommunityCard(langCode: String) {
         "es" -> "Comunidad y apoyo al desarrollador"
         "pt" -> "Comunidade e apoio ao desenvolvedor"
         "ru" -> "Сообщество и поддержка разработчика"
+        "fil" -> "Komunidad at Suporta sa Developer"
+        "vi" -> "Cộng đồng & Hỗ trợ nhà phát triển"
         "en" -> "Community & Developer Support"
         else -> "Komunitas & Dukungan Developer"
     }
@@ -67,6 +69,8 @@ fun AboutCommunityCard(langCode: String) {
         "es" -> "Sigue los canales oficiales de LIGHTKrusher y apoya el desarrollo"
         "pt" -> "Siga os canais oficiais do LIGHTKrusher e apoie o desenvolvimento"
         "ru" -> "Подписывайтесь на каналы LIGHTKrusher и поддерживайте разработку"
+        "fil" -> "Sundan ang mga opisyal na channel ng LIGHTKrusher at suportahan ang pagbuo"
+        "vi" -> "Theo dõi các kênh chính thức của LIGHTKrusher và ủng hộ phát triển"
         "en" -> "Follow official LIGHTKrusher channels & support development"
         else -> "Ikuti kanal resmi LIGHTKrusher & dukung pengembangan"
     }
@@ -75,7 +79,7 @@ fun AboutCommunityCard(langCode: String) {
         listOf(
             CommunityLinkItem("YouTube • @LIGHTKrusher", "Tutorial, Update & Showcase", "https://youtube.com", Color(0xFFEF4444)),
             CommunityLinkItem("TikTok • @lightkrusher", "Short Tips & Tweaks", "https://tiktok.com", Color(0xFFEC4899)),
-            CommunityLinkItem("Telegram • @LIGHTKrusher", "Komunitas & Diskusi Langsung", "https://t.me", Color(0xFF38BDF8)),
+            CommunityLinkItem("Telegram • @LIGHTKrusher", "Komunitas & Diskusi Langsung", "https://t.me/lightkrushercommunity", Color(0xFF38BDF8)),
             CommunityLinkItem("Saweria • Dukung Developer", "Donasi Lokal (ID)", "https://saweria.co", Color(0xFFF59E0B)),
             CommunityLinkItem("PayPal • Global Support", "International Donation", "https://paypal.me", Color(0xFF6366F1))
         )
@@ -176,6 +180,8 @@ fun CompatibilityNoticeCard(langCode: String) {
         "es" -> "Aviso de compatibilidad y límites del sistema"
         "pt" -> "Aviso de compatibilidade e limites do sistema"
         "ru" -> "Совместимость и системные ограничения"
+        "fil" -> "Paunawa sa Compatibility at Mga Limitasyon ng System"
+        "vi" -> "Lưu ý về khả năng tương thích và giới hạn hệ thống"
         "en" -> "Compatibility & System Limits Notice"
         else -> "Catatan Kompatibilitas & Batasan Sistem"
     }
@@ -204,6 +210,16 @@ fun CompatibilityNoticeCard(langCode: String) {
             "Некоторые команды настройки и оптимизации (например, bg-dexopt-job или отдельные параметры ядра) ограничены политиками безопасности ROM (MIUI, HyperOS, ColorOS, OneUI и др.) в режиме Shizuku без root (UID 2000).",
             "Если на вкладке Logs отображается exit=255 или (Failure), это не ошибка приложения и не его поломка: система устройства разрешает эту команду только с Root-доступом (UID 0).",
             "Используйте альтернативные настройки для отдельных приложений на вкладке Game Engine или пропустите твики, не поддерживаемые ROM вашего устройства."
+        )
+        "fil" -> listOf(
+            "May ilang tweak o optimization command (gaya ng bg-dexopt-job o ilang kernel parameter) na nililimitahan ng security policy ng bawat ROM (MIUI, HyperOS, ColorOS, OneUI, atbp.) sa non-root Shizuku mode (UID 2000).",
+            "Kung makita ang exit=255 o (Failure) sa tab na Logs, hindi ito bug o sira ng app; nililimitahan ng system ng device ang command na iyon para sa Root access lang (UID 0).",
+            "Gamitin ang per-app na alternatibo sa tab na Game Engine o huwag gamitin ang tweak na hindi suportado ng ROM ng iyong device."
+        )
+        "vi" -> listOf(
+            "Một số lệnh tinh chỉnh hoặc tối ưu hóa (như bg-dexopt-job hay một số tham số kernel) bị chính sách bảo mật của từng ROM (MIUI, HyperOS, ColorOS, OneUI, v.v.) giới hạn khi dùng Shizuku không root (UID 2000).",
+            "Nếu tab Logs hiển thị exit=255 hoặc (Failure), đây không phải lỗi hay hỏng ứng dụng; hệ thống thiết bị chỉ cho phép lệnh đó với quyền Root (UID 0).",
+            "Hãy dùng tính năng thay thế theo từng ứng dụng trong tab Game Engine hoặc bỏ qua tinh chỉnh không được ROM của thiết bị hỗ trợ."
         )
         "en" -> listOf(
             "Some tweak or optimization commands (such as bg-dexopt-job or certain kernel parameters) are restricted by each ROM's security policies (MIUI, HyperOS, ColorOS, OneUI, etc.) in non-root Shizuku mode (UID 2000).",

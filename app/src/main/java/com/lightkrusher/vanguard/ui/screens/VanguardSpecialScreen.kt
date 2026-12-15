@@ -259,7 +259,7 @@ private val SPECIAL_EXTRA = mapOf(
 
 private fun specialText(langCode: String, key: String, vararg args: Any): String {
     val template = SPECIAL_COPY[langCode]?.get(key) ?: SPECIAL_EXTRA[langCode]?.getValue(key)
-        ?: SPECIAL_COPY.getValue("id").getValue(key)
+        ?: SPECIAL_COPY.getValue("en").getValue(key)
     return args.fold(template) { result, arg -> result.replaceFirst("%s", arg.toString()) }
 }
 

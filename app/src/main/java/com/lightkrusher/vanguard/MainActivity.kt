@@ -60,6 +60,7 @@ import com.lightkrusher.vanguard.service.VanguardOverlayController
 import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
 import com.lightkrusher.vanguard.ui.components.CompatibilityNoticeCard
 import com.lightkrusher.vanguard.ui.components.LearnMoreDialog
+import com.lightkrusher.vanguard.ui.components.VanguardSafetyWhitelist
 import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
 import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
@@ -330,9 +331,9 @@ presetJson = presetJson,
 installedApps = installedApps,
 onPresetJsonChange = { presetJson = it },
 onRestoreAll = {
-val count = backend.restoreAll()
+val result = VanguardSafetyWhitelist.executeEmergencyResetAll(context, backend)
 catalog = backend.getCatalog()
-if (count == catalog.size) {
+if (result.complete) {
     activeProfile = "Default"
     toastText = strings.restoreComplete
 } else {

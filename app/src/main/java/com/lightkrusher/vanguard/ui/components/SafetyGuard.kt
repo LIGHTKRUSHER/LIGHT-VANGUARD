@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.lightkrusher.vanguard.data.VanguardBackend
+import com.lightkrusher.vanguard.data.restoreSavedGameLabSettings
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import kotlinx.coroutines.delay
 
@@ -89,7 +90,11 @@ object VanguardSafetyWhitelist {
             pkg.contains("launcher")
     }
 
-    fun executeEmergencyResetAll(backend: VanguardBackend): Int {
+    data class RestoreOutcome(val restored: Int, val attempted: Int) {
+        val complete: Boolean get() = restored == attempted
+    }
+
+    fun executeEmergencyResetAll(context: Context, backend: VanguardBackend): RestoreOutcome {
         val resetCommands = listOf(
             "wm size reset",
             "wm density reset",
@@ -104,18 +109,30 @@ object VanguardSafetyWhitelist {
             "settings put global heads_up_notifications_enabled 1",
             "settings delete global policy_control",
             "settings delete secure icon_blacklist",
+            "settings delete secure theme_customization_overlay_packages",
             "settings put system show_touches 0",
             "settings put system pointer_location 0",
             "cmd sensor_privacy disable 0 camera",
             "cmd sensor_privacy disable 0 microphone",
+            "cmd uimode night auto",
+            "dumpsys deviceidle unforce",
             "cmd power set-fixed-performance-mode-enabled false",
             "cmd thermalservice reset",
+            "sysctl -w vm.swappiness=60",
             "dumpsys battery reset"
         )
+        var restored = 0
         resetCommands.forEach { cmd ->
-            runCatching { backend.runShellCommand(cmd) }
+            if (backend.runShellCommand(cmd)) restored += 1
         }
-        return backend.restoreAll()
+        val catalogSize = backend.getCatalog().size
+        restored += backend.restoreAll()
+        val attempted = resetCommands.size + catalogSize
+        val gameLabResult = restoreSavedGameLabSettings(context, backend)
+        return RestoreOutcome(
+            restored = restored + gameLabResult.restored,
+            attempted = attempted + gameLabResult.attempted
+        )
     }
 }
 

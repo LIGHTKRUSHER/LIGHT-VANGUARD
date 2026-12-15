@@ -95,7 +95,9 @@ val SUPPORTED_LANGS = listOf(
     "zh" to "中文",
     "es" to "Español",
     "pt" to "Português",
-    "ru" to "Русский"
+    "ru" to "Русский",
+    "fil" to "Filipino",
+    "vi" to "Tiếng Việt"
 )
 
 fun resolveEffectiveLang(
@@ -104,7 +106,11 @@ fun resolveEffectiveLang(
 ): String {
     fun normalizeLanguage(language: String): String {
         val code = Locale.forLanguageTag(language.trim()).language.lowercase(Locale.ROOT)
-        return if (code == "in") "id" else code
+        return when (code) {
+            "in" -> "id"
+            "tl" -> "fil"
+            else -> code
+        }
     }
 
     val normalizedPreference = normalizeLanguage(preference)
@@ -119,10 +125,66 @@ fun resolveEffectiveLang(
 }
 
 fun stringsFor(code: String): UiStrings = when (code) {
+    "fil" -> stringsFor("en").copy(
+        subtitle = "Kontrol ng Performance sa Shizuku",
+        activeProfile = "Aktibong Profile",
+        batteryTemp = "Temperatura ng Baterya",
+        ramUsage = "Paggamit ng RAM",
+        searchHint = "Maghanap ng performance tweak...",
+        backupTitle = "I-backup at Ibalik",
+        backupDesc = "Ibalik sa default ang mga tweak at suportadong setting na binago ng app. Hindi ito factory reset at hindi magbubura ng data o mag-aalis ng mga feature.",
+        restoreAll = "Ibalik ang lahat sa default",
+        settingsTitle = "Display, Wika at Access",
+        languageLabel = "Wika",
+        navHome = "Home",
+        navTweaks = "Tweaks",
+        navSystem = "System",
+        navLogs = "Logs",
+        navAbout = "Tungkol",
+        allCategories = "Lahat",
+        apply = "Ilapat",
+        close = "Isara",
+        applied = "Naipatupad: ",
+        navGame = "Laro",
+        navSensi = "Sensitivity",
+        navVisualUi = "Visual UI",
+        navSystemNet = "System/Network",
+        navSpecial = "Espesyal",
+        grantAccess = "Ibigay ang Access",
+        autoLanguage = "Wika ng System (Auto)"
+    )
+    "vi" -> stringsFor("en").copy(
+        subtitle = "Điều khiển hiệu năng Shizuku",
+        activeProfile = "Cấu hình đang dùng",
+        batteryTemp = "Nhiệt độ pin",
+        ramUsage = "Mức sử dụng RAM",
+        searchHint = "Tìm tinh chỉnh hiệu năng...",
+        backupTitle = "Sao lưu và khôi phục",
+        backupDesc = "Khôi phục các tinh chỉnh và cài đặt được ứng dụng hỗ trợ về mặc định. Đây không phải khôi phục cài đặt gốc, không xóa dữ liệu hay gỡ tính năng.",
+        restoreAll = "Khôi phục tất cả",
+        settingsTitle = "Giao diện, ngôn ngữ và quyền truy cập",
+        languageLabel = "Ngôn ngữ",
+        navHome = "Trang chủ",
+        navTweaks = "Tinh chỉnh",
+        navSystem = "Hệ thống",
+        navLogs = "Nhật ký",
+        navAbout = "Giới thiệu",
+        allCategories = "Tất cả",
+        apply = "Áp dụng",
+        close = "Đóng",
+        applied = "Đã áp dụng: ",
+        navGame = "Trò chơi",
+        navSensi = "Độ nhạy",
+        navVisualUi = "Giao diện",
+        navSystemNet = "Hệ thống/Mạng",
+        navSpecial = "Khác",
+        grantAccess = "Cấp quyền",
+        autoLanguage = "Ngôn ngữ hệ thống (Tự động)"
+    )
     "en" -> UiStrings(
         "Shizuku Performance Control", "Active Profile", "Battery Temp", "RAM Usage",
         "Kernel permission dependent", "Search performance tweaks...", "Instant Backup & Rollback",
-        "Restore all settings and runtime commands back to initial values.", "Restore Defaults",
+        "Restore Vanguard tweaks and supported settings changed by this app. This is not a factory reset and does not erase app data or remove features.", "Restore Defaults",
         "Export / Import Preset & Logs", "Export JSON", "Import JSON", "Shizuku Execution Logs",
         "Clear", "Display, Language & Access", "Language", "Glow Theme", "2.5D 60fps Motion",
         "Home", "Tweaks", "System", "Logs", "About", "All", "Battery", "Cool",
@@ -153,7 +215,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
     "ja" -> UiStrings(
         "Shizuku パフォーマンス制御", "有効プロファイル", "バッテリー温度", "RAM 使用率",
         "カーネル権限に依存", "最適化項目を検索...", "バックアップと復元",
-        "すべての設定とコマンドを初期状態に戻します。", "初期設定に戻す",
+        "アプリが変更したVanguardの調整項目と対応設定を初期値に戻します。端末の初期化やアプリデータ・機能の削除は行いません。", "初期設定に戻す",
         "プリセット入出力", "JSON 書き出し", "JSON 読み込み", "Shizuku 実行ログ",
         "消去", "表示・言語・権限", "言語", "テーマカラー", "2.5D アニメ",
         "ホーム", "最適化", "復元", "ログ", "情報", "すべて", "電池", "冷却",
@@ -184,7 +246,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
     "zh" -> UiStrings(
         "Shizuku 性能控制", "当前配置", "电池温度", "内存占用",
         "取决于内核权限", "搜索优化项目...", "备份与一键还原",
-        "将所有系统设置和运行命令恢复为初始状态。", "恢复默认设置",
+        "将应用修改的 Vanguard 调整项和支持的设置恢复为默认值。这不是恢复出厂设置，也不会删除应用数据或功能。", "恢复默认设置",
         "导入 / 导出配置", "导出 JSON", "导入 JSON", "Shizuku 执行日志",
         "清空", "外观、语言与权限", "语言", "主题光效", "2.5D 动画",
         "主页", "优化", "系统", "日志", "关于", "全部", "续航", "温控",
@@ -215,7 +277,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
     "es" -> UiStrings(
         "Control Shizuku", "Perfil activo", "Temp. batería", "Uso de RAM",
         "Según permiso del kernel", "Buscar ajustes...", "Respaldo y reversión",
-        "Restaura todos los ajustes y comandos al estado inicial.", "Restaurar valores",
+        "Restaura los ajustes de Vanguard modificados por la app y compatibles. No restablece el teléfono de fábrica ni borra datos o funciones.", "Restaurar valores",
         "Exportar / Importar JSON", "Exportar JSON", "Importar JSON", "Registros de Shizuku",
         "Limpiar", "Tema, idioma y acceso", "Idioma", "Tema Glow", "Animación 2.5D",
         "Inicio", "Ajustes", "Sistema", "Logs", "Acerca", "Todo", "Batería", "Frío",
@@ -246,7 +308,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
     "pt" -> UiStrings(
         "Controle Shizuku", "Perfil ativo", "Temp. bateria", "Uso de RAM",
         "Depende do kernel", "Buscar ajustes...", "Backup e reversão",
-        "Restaura todas as configurações e comandos ao padrão.", "Restaurar padrão",
+        "Restaura os ajustes do Vanguard modificados pelo app e compatíveis. Não redefine o aparelho de fábrica nem apaga dados ou funções.", "Restaurar padrão",
         "Exportar / Importar JSON", "Exportar JSON", "Importar JSON", "Logs do Shizuku",
         "Limpar", "Tema, idioma e acesso", "Idioma", "Tema Glow", "Animação 2.5D",
         "Início", "Ajustes", "Sistema", "Logs", "Sobre", "Todos", "Bateria", "Frio",
@@ -277,7 +339,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
     "ru" -> UiStrings(
         "Управление Shizuku", "Активный профиль", "Темп. батареи", "Загрузка ОЗУ",
         "Зависит от ядра", "Поиск твиков...", "Откат и резерв",
-        "Возвращает все параметры и команды в исходное состояние.", "Сбросить всё",
+        "Возвращает изменённые приложением настройки Vanguard к значениям по умолчанию. Это не сброс устройства и не удаление данных или функций.", "Сбросить всё",
         "Экспорт / Импорт JSON", "Экспорт JSON", "Импорт JSON", "Журнал Shizuku",
         "Очистить", "Тема, язык и доступ", "Язык", "Тема Glow", "Анимация 2.5D",
         "Главная", "Твики", "Система", "Логи", "О нас", "Все", "Батарея", "Охлажд.",
@@ -308,7 +370,7 @@ fun stringsFor(code: String): UiStrings = when (code) {
 else -> UiStrings(
 "Kontrol Performa Shizuku", "Profil Aktif", "Suhu Baterai", "Pemakaian RAM",
 "Sesuai izin kernel", "Cari fitur performa...", "Backup & Rollback Instan",
-"Pulihkan seluruh nilai settings dan perintah runtime ke kondisi awal.",
+"Pulihkan tweak Vanguard dan setelan yang didukung oleh aplikasi ini ke nilai default. Ini bukan reset pabrik dan tidak menghapus data atau fitur aplikasi.",
 "Restore Setelan Awal", "Export / Import Preset & Log", "Export JSON", "Import JSON",
 "Log Eksekusi Shizuku", "Bersihkan", "Tampilan, Bahasa & Akses", "Bahasa",
 "Tema Glow", "Animasi 2.5D 60fps", "Home", "Tweaks", "System", "Logs", "About",
