@@ -65,6 +65,7 @@ import com.lightkrusher.vanguard.model.DEFAULT_GAME_PACKAGE
 import com.lightkrusher.vanguard.ui.components.HighRiskConfirmDialog
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
