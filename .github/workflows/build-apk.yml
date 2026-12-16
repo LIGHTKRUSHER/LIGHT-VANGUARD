@@ -19,6 +19,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,14 +36,20 @@ jobs:
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Read app version
+        id: ver
+        run: |
+          VERSION=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.3.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.3
-          path: LIGHT-Vanguard-v1.0.3.apk
+          name: LIGHT-Vanguard-apk
+          path: LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
 
   publish:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
@@ -53,69 +61,90 @@ jobs:
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.3
+          name: LIGHT-Vanguard-apk
           path: release
 
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
-          name: LIGHT Vanguard v1.0.3
+          tag_name: v${{ needs.build.outputs.version }}
+          name: LIGHT Vanguard v${{ needs.build.outputs.version }}
           body: |
-            ## LIGHT Vanguard 1.0.3
+            ## LIGHT Vanguard ${{ needs.build.outputs.version }}
 
             ### English
             <!-- update-notes:en -->
-            - Completed full 9-language localization across all screens and dialogs, including Filipino and Vietnamese.
-            - Fixed Game Lab Wi-Fi diagnostics on Android 10–15+, added async execution for refresh and session controls, and gracefully handled ROM-restricted session keys.
-            - Improved Shizuku command error feedback across feature screens and added live command output in the Shell Terminal.
+            - Added instant GitHub release checks, background notification alerts, and FCM release update triggers.
+            - Added in-app APK downloader with live progress and Shizuku / Android package installer support.
             <!-- /update-notes:en -->
             ### Indonesia
             <!-- update-notes:id -->
-            - Melengkapi terjemahan penuh 9 bahasa di seluruh layar dan dialog, termasuk Bahasa Filipina dan Vietnam.
-            - Memperbaiki diagnostik Wi-Fi di tab Lab pada Android 10–15+, menjalankan kontrol refresh dan sesi secara asinkron, serta menangani pengaturan sesi yang ditolak ROM dengan aman.
-            - Memperbaiki umpan balik status perintah Shizuku di berbagai layar serta menampilkan output perintah langsung di Terminal Shell.
+            - Menambahkan pengecekan rilis GitHub instan, notifikasi pembaruan latar belakang, dan pemicu update FCM.
+            - Menambahkan pengunduh APK di dalam aplikasi dengan progres langsung dan dukungan instalasi Shizuku / installer Android.
             <!-- /update-notes:id -->
             ### Filipino
             <!-- update-notes:fil -->
-            - Kinumpleto ang buong pagsasalin sa 9 na wika sa lahat ng screen at dialog, kabilang ang Filipino at Vietnamese.
-            - Inayos ang Wi-Fi diagnostics ng Game Lab sa Android 10–15+, ginawang async ang mga kontrol sa refresh at session, at maayos na pinangasiwaan ang mga setting na tinanggihan ng ROM.
-            - Pinahusay ang feedback kapag nabigo ang command ng Shizuku at nagdagdag ng live na output sa Shell Terminal.
+            - Nagdagdag ng agarang pag-check ng GitHub release, mga abiso sa background, at FCM update trigger.
+            - Nagdagdag ng in-app APK downloader na may live na progreso at suporta sa pag-install gamit ang Shizuku o Android installer.
             <!-- /update-notes:fil -->
             ### Tiếng Việt
             <!-- update-notes:vi -->
-            - Hoàn thiện bản dịch đầy đủ cho 9 ngôn ngữ trên mọi màn hình và hộp thoại, bao gồm tiếng Philippines và tiếng Việt.
-            - Sửa lỗi chẩn đoán Wi-Fi trong Phòng Lab trên Android 10–15+, xử lý bất đồng bộ cho tần số quét và phiên chơi, đồng thời xử lý an toàn các mục bị ROM từ chối.
-            - Cải thiện thông báo lỗi lệnh Shizuku trên các màn hình tính năng và hiển thị kết quả lệnh trực tiếp trong Terminal Shell.
+            - Bổ sung kiểm tra bản phát hành GitHub tức thì, thông báo nền và kích hoạt cập nhật qua FCM.
+            - Bổ sung trình tải APK trong ứng dụng kèm tiến trình trực tiếp và hỗ trợ cài đặt qua Shizuku / trình cài đặt Android.
             <!-- /update-notes:vi -->
             ### 日本語
             <!-- update-notes:ja -->
-            - フィリピン語とベトナム語を含む全9言語の翻訳をすべての画面とダイアログで完備しました。
-            - Android 10～15+ におけるラボの Wi-Fi 診断を修正し、リフレッシュ・セッション操作を非同期化して ROM 非対応項目を安全に処理します。
-            - 各機能画面の Shizuku コマンド失敗時の表示を改善し、シェルターミナルで実際の実行結果を表示するようにしました。
+            - GitHub リリースの即時チェック、バックグラウンド通知、および FCM 更新トリガーを追加しました。
+            - アプリ内 APK ダウンローダー（進捗表示・Shizuku / Android インストーラー対応）を追加しました。
             <!-- /update-notes:ja -->
             ### 中文
             <!-- update-notes:zh -->
-            - 补全所有页面与弹窗的 9 种语言完整本地化，包括菲律宾语和越南语。
-            - 修复 Android 10–15+ 上实验室的 Wi-Fi 诊断问题，将刷新率与会话控制改为异步执行，并妥善处理被 ROM 拒绝的会话项。
-            - 改进各功能页面中 Shizuku 命令失败的反馈提示，并在 Shell 终端显示实际输出内容。
+            - 新增即时检查 GitHub 版本、后台更新通知以及 FCM 发布更新触发机制。
+            - 新增应用内 APK 下载器，支持实时进度显示及 Shizuku / Android 官方安装器安装。
             <!-- /update-notes:zh -->
             ### Español
             <!-- update-notes:es -->
-            - Se completó la localización en los 9 idiomas en todas las pantallas y cuadros de diálogo, incluidos filipino y vietnamita.
-            - Se corrigió el diagnóstico Wi-Fi de Game Lab en Android 10–15+, se ejecutaron de forma asíncrona los controles de refresco y sesión, y se gestionaron de forma segura los ajustes rechazados por la ROM.
-            - Se mejoró la notificación de errores en comandos Shizuku y se mostró la salida real en el terminal Shell.
+            - Se añadió comprobación instantánea de versiones en GitHub, alertas en segundo plano y disparador de actualización por FCM.
+            - Se añadió descargador APK integrado en la app con progreso en vivo e instalación mediante Shizuku o instalador de Android.
             <!-- /update-notes:es -->
             ### Português
             <!-- update-notes:pt -->
-            - Localização completa nos 9 idiomas concluída em todas as telas e diálogos, incluindo filipino e vietnamita.
-            - Corrigido o diagnóstico Wi-Fi do Game Lab no Android 10–15+, com execução assíncrona nos controles de atualização e sessão e tratamento seguro de ajustes rejeitados pela ROM.
-            - Melhorado o feedback de erros em comandos Shizuku nas telas de recursos e adicionada saída real no terminal Shell.
+            - Adicionada verificação instantânea no GitHub Releases, alertas em segundo plano e gatilho de atualização via FCM.
+            - Adicionado downloader de APK no app com progresso em tempo real e suporte ao instalador via Shizuku ou Android.
             <!-- /update-notes:pt -->
             ### Русский
             <!-- update-notes:ru -->
-            - Завершён полный перевод всех экранов и диалогов на 9 языков, включая филиппинский и вьетнамский.
-            - Исправлена диагностика Wi-Fi в Лаборатории на Android 10–15+, управление частотой и сессией переведено в асинхронный режим с безопасной обработкой ограничений ROM.
-            - Улучшены уведомления об ошибках команд Shizuku на всех экранах и добавлен вывод результата в терминал Shell.
+            - Добавлена мгновенная проверка релизов GitHub, фоновые уведомления и триггер обновлений через FCM.
+            - Добавлен встроенный загрузчик APK с отображением прогресса и установкой через Shizuku или системный установщик Android.
             <!-- /update-notes:ru -->
-          files: release/LIGHT-Vanguard-v1.0.3.apk
+          files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
+
+      - name: Authenticate to Google Cloud for FCM
+        id: fcm_auth
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
+
+      - name: Send FCM release notification
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' && steps.fcm_auth.outputs.access_token != '' }}
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FCM_ACCESS_TOKEN: ${{ steps.fcm_auth.outputs.access_token }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          PROJECT_ID=$(printf '%s' "$FIREBASE_SA" | jq -r .project_id)
+          PAYLOAD=$(jq -n --arg ver "$RELEASE_VERSION" '{
+            message: {
+              topic: "vanguard_releases",
+              android: { priority: "HIGH" },
+              data: { version: $ver, type: "release_update" }
+            }
+          }')
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $FCM_ACCESS_TOKEN" \
+            -H "Content-Type: application/json; charset=UTF-8" \
+            -d "$PAYLOAD" \
+            "https://fcm.googleapis.com/v1/projects/$PROJECT_ID/messages:send"

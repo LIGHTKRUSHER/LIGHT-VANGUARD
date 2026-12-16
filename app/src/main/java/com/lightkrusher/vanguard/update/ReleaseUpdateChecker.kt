@@ -14,10 +14,16 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import com.lightkrusher.vanguard.MainActivity
 import com.lightkrusher.vanguard.R
 import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import rikka.shizuku.Shizuku
+import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -36,6 +42,7 @@ internal data class UpdateDialogCopy(
     val available: String,
     val whatsNew: String,
     val download: String,
+    val downloading: String,
     val later: String,
     val close: String,
     val fallbackNotes: String,
@@ -63,7 +70,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Yang baru di LIGHT Vanguard",
         "LIGHT Vanguard versi %s sudah tersedia.",
         "Catatan pembaruan versi %s:",
-        "Unduh APK",
+        "Unduh & Pasang",
+        "Mengunduh... %d%",
         "Nanti",
         "Tutup",
         "Belum ada catatan pembaruan.",
@@ -74,7 +82,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Mga bago sa LIGHT Vanguard",
         "Available na ang LIGHT Vanguard version %s.",
         "Mga tala para sa bersyong %s:",
-        "I-download ang APK",
+        "I-download at I-install",
+        "Dina-download... %d%",
         "Mamaya na",
         "Isara",
         "Wala pang tala ng mga pagbabago.",
@@ -85,7 +94,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Có gì mới trong LIGHT Vanguard",
         "LIGHT Vanguard phiên bản %s đã có sẵn.",
         "Ghi chú cập nhật phiên bản %s:",
-        "Tải APK",
+        "Tải & Cài đặt",
+        "Đang tải... %d%",
         "Để sau",
         "Đóng",
         "Chưa có ghi chú cập nhật.",
@@ -96,7 +106,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "LIGHT Vanguard の新機能",
         "LIGHT Vanguard バージョン %s が利用可能です。",
         "バージョン %s の更新内容:",
-        "APK をダウンロード",
+        "ダウンロードして導入",
+        "ダウンロード中... %d%",
         "後で",
         "閉じる",
         "更新内容はありません。",
@@ -107,7 +118,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "LIGHT Vanguard 更新内容",
         "LIGHT Vanguard %s 现已推出。",
         "版本 %s 的更新说明：",
-        "下载 APK",
+        "下载并安装",
+        "正在下载... %d%",
         "稍后",
         "关闭",
         "暂无更新说明。",
@@ -118,7 +130,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Novedades de LIGHT Vanguard",
         "LIGHT Vanguard versión %s ya está disponible.",
         "Novedades de la versión %s:",
-        "Descargar APK",
+        "Descargar e instalar",
+        "Descargando... %d%",
         "Más tarde",
         "Cerrar",
         "Aún no hay notas de actualización.",
@@ -129,7 +142,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Novidades do LIGHT Vanguard",
         "LIGHT Vanguard versão %s já está disponível.",
         "Novidades da versão %s:",
-        "Baixar APK",
+        "Baixar e instalar",
+        "Baixando... %d%",
         "Depois",
         "Fechar",
         "Ainda não há notas da atualização.",
@@ -140,7 +154,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "Что нового в LIGHT Vanguard",
         "Доступна версия LIGHT Vanguard %s.",
         "Изменения в версии %s:",
-        "Скачать APK",
+        "Скачать и установить",
+        "Загрузка... %d%",
         "Позже",
         "Закрыть",
         "Примечания к обновлению пока отсутствуют.",
@@ -151,7 +166,8 @@ internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (langua
         "What's new in LIGHT Vanguard",
         "LIGHT Vanguard version %s is available.",
         "Release notes for version %s:",
-        "Download APK",
+        "Download & Install",
+        "Downloading... %d%",
         "Later",
         "Close",
         "No release notes are available yet.",
@@ -385,8 +401,8 @@ internal fun logUpdateCheckFailure(error: Exception) {
     Log.w("VanguardUpdate", "Could not check for app updates", error)
 }
 
-internal const val RESUME_RECHECK_INTERVAL_MS = 5 * 60 * 1000L
-private const val BACKGROUND_CHECK_INTERVAL_MS = 2 * 60 * 60 * 1000L
+internal const val RESUME_RECHECK_INTERVAL_MS = 15_000L
+private const val BACKGROUND_CHECK_INTERVAL_MS = 15 * 60 * 1000L
 private const val JOB_ID_UPDATE_CHECK = 1040
 private const val UPDATE_CHANNEL_ID = "vanguard_updates"
 private const val UPDATE_NOTIFICATION_ID = 1041
@@ -468,7 +484,11 @@ internal fun showUpdateNotificationIfPermitted(
 
 internal fun schedulePeriodicUpdateCheck(context: Context) {
     val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
-    if (scheduler.getPendingJob(JOB_ID_UPDATE_CHECK) != null) return
+    val existingJob = scheduler.getPendingJob(JOB_ID_UPDATE_CHECK)
+    if (existingJob != null) {
+        if (existingJob.intervalMillis == BACKGROUND_CHECK_INTERVAL_MS) return
+        scheduler.cancel(JOB_ID_UPDATE_CHECK)
+    }
 
     val component = ComponentName(context, UpdateCheckJobService::class.java)
     val job = JobInfo.Builder(JOB_ID_UPDATE_CHECK, component)
@@ -480,4 +500,137 @@ internal fun schedulePeriodicUpdateCheck(context: Context) {
 
     runCatching { scheduler.schedule(job) }
         .onFailure { Log.w("VanguardUpdate", "Could not schedule update job", it) }
+}
+
+suspend fun downloadAndInstallApk(
+    context: Context,
+    apkUrl: String,
+    onProgress: (Int) -> Unit
+): Result<Unit> = withContext(Dispatchers.IO) {
+    runCatching {
+        if (!apkUrl.startsWith("https://github.com/LIGHTKRUSHER/LIGHT-VANGUARD/releases/download/")) {
+            throw IOException("Unexpected APK download URL")
+        }
+
+        val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
+        val tempFile = File(updatesDir, "vanguard-update.apk.part")
+        val apkFile = File(updatesDir, "vanguard-update.apk")
+
+        var currentUrl = apkUrl
+        var connection: HttpURLConnection? = null
+        var redirects = 0
+        try {
+            while (true) {
+                val conn = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    useCaches = false
+                    instanceFollowRedirects = true
+                    connectTimeout = 15_000
+                    readTimeout = 30_000
+                    setRequestProperty("User-Agent", "LIGHT-Vanguard-Android")
+                }
+                val code = conn.responseCode
+                if (code in 300..399) {
+                    val location = conn.getHeaderField("Location")
+                    conn.disconnect()
+                    if (location.isNullOrBlank() || redirects >= 5) {
+                        throw IOException("Too many redirects while downloading APK")
+                    }
+                    currentUrl = URL(URL(currentUrl), location).toString()
+                    redirects += 1
+                    continue
+                }
+                if (code !in 200..299) {
+                    conn.disconnect()
+                    throw IOException("APK download failed with HTTP $code")
+                }
+                connection = conn
+                break
+            }
+
+            val totalBytes = connection!!.contentLengthLong
+            var downloaded = 0L
+            var lastReported = -1
+            withContext(Dispatchers.Main) { onProgress(0) }
+
+            connection.inputStream.use { input ->
+                FileOutputStream(tempFile).use { output ->
+                    val buffer = ByteArray(8 * 1024)
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read == -1) break
+                        output.write(buffer, 0, read)
+                        downloaded += read
+                        if (totalBytes > 0L) {
+                            val pct = ((downloaded * 100L) / totalBytes).toInt().coerceIn(0, 100)
+                            if (pct != lastReported) {
+                                lastReported = pct
+                                withContext(Dispatchers.Main) { onProgress(pct) }
+                            }
+                        }
+                    }
+                    output.flush()
+                }
+            }
+        } finally {
+            connection?.disconnect()
+        }
+
+        if (apkFile.exists()) apkFile.delete()
+        if (!tempFile.renameTo(apkFile)) {
+            tempFile.copyTo(apkFile, overwrite = true)
+            tempFile.delete()
+        }
+        withContext(Dispatchers.Main) { onProgress(100) }
+
+        val installedViaShizuku = tryInstallViaShizuku(apkFile)
+        if (!installedViaShizuku) {
+            val apkUri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                apkFile
+            )
+            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            withContext(Dispatchers.Main) {
+                context.startActivity(installIntent)
+            }
+        }
+    }
+}
+
+private fun tryInstallViaShizuku(apkFile: File): Boolean {
+    return try {
+        if (!Shizuku.pingBinder() || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
+            return false
+        }
+        val method = Shizuku::class.java.getDeclaredMethod(
+            "newProcess",
+            Array<String>::class.java,
+            Array<String>::class.java,
+            String::class.java
+        )
+        method.isAccessible = true
+        val size = apkFile.length()
+        val proc = method.invoke(
+            null,
+            arrayOf("sh", "-c", "pm install -r -d -S $size"),
+            null,
+            null
+        ) as Process
+        apkFile.inputStream().use { input ->
+            proc.outputStream.use { output ->
+                input.copyTo(output)
+                output.flush()
+            }
+        }
+        val out = proc.inputStream.bufferedReader().readText().trim()
+        val exitCode = proc.waitFor()
+        exitCode == 0 && out.contains("Success", ignoreCase = true)
+    } catch (error: Throwable) {
+        Log.w("VanguardUpdate", "Shizuku install failed, falling back to Android installer", error)
+        false
+    }
 }

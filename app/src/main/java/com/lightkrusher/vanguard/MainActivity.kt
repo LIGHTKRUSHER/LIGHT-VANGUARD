@@ -13,6 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,9 +85,11 @@ import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
+import com.google.firebase.messaging.FirebaseMessaging
 import com.lightkrusher.vanguard.update.EXTRA_OPEN_UPDATE_VERSION
 import com.lightkrusher.vanguard.update.ReleaseUpdate
 import com.lightkrusher.vanguard.update.checkLatestRelease
+import com.lightkrusher.vanguard.update.downloadAndInstallApk
 import com.lightkrusher.vanguard.update.isNewerVersion
 import com.lightkrusher.vanguard.update.logUpdateCheckFailure
 import com.lightkrusher.vanguard.update.releaseNotesFor
@@ -94,6 +98,7 @@ import com.lightkrusher.vanguard.update.schedulePeriodicUpdateCheck
 import com.lightkrusher.vanguard.update.shouldCheckOnResume
 import com.lightkrusher.vanguard.update.updateDialogCopy
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicBoolean
@@ -109,6 +114,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         schedulePeriodicUpdateCheck(this)
+        runCatching { FirebaseMessaging.getInstance().subscribeToTopic("vanguard_releases") }
         if (intent?.hasExtra(EXTRA_OPEN_UPDATE_VERSION) == true) {
             forceUpdateTick.intValue += 1
         }
@@ -145,6 +151,7 @@ fun VanguardApp(
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
+    val coroutineScope = rememberCoroutineScope()
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
@@ -505,11 +512,15 @@ modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 availableUpdate?.let { release ->
     val copy = updateDialogCopy(effectiveLegacyLang)
     val notes = releaseNotesFor(release.notesBody, effectiveLegacyLang, copy.fallbackNotes)
+    var isDownloadingApk by remember(release.version) { mutableStateOf(false) }
+    var downloadProgress by remember(release.version) { mutableIntStateOf(0) }
     val dismissReleaseNotice = {
-        if (!release.updateAvailable) {
-            prefs.edit().putString("vg_seen_release_notes", release.version).apply()
+        if (!isDownloadingApk) {
+            if (!release.updateAvailable) {
+                prefs.edit().putString("vg_seen_release_notes", release.version).apply()
+            }
+            availableUpdate = null
         }
-        availableUpdate = null
     }
     AlertDialog(
         onDismissRequest = dismissReleaseNotice,
@@ -521,17 +532,47 @@ availableUpdate?.let { release ->
                         .replace("%s", release.version)
                 )
                 Text(notes)
+                if (isDownloadingApk) {
+                    LinearProgressIndicator(
+                        progress = { downloadProgress / 100f },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = colors.accent,
+                        trackColor = colors.cardBorder
+                    )
+                    Text(
+                        text = copy.downloading.replace("%d", "$downloadProgress"),
+                        fontSize = 12.sp,
+                        color = colors.accent,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
         },
         confirmButton = {
             if (release.updateAvailable) {
                 Button(
+                    enabled = !isDownloadingApk,
                     onClick = {
-                        try {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl)))
-                            availableUpdate = null
-                        } catch (_: ActivityNotFoundException) {
-                            toastText = copy.openFailed
+                        if (isDownloadingApk) return@Button
+                        isDownloadingApk = true
+                        downloadProgress = 0
+                        coroutineScope.launch {
+                            val result = downloadAndInstallApk(context, release.apkUrl) { pct ->
+                                downloadProgress = pct
+                            }
+                            isDownloadingApk = false
+                            if (result.isSuccess) {
+                                availableUpdate = null
+                            } else {
+                                try {
+                                    context.startActivity(
+                                        Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl))
+                                    )
+                                    availableUpdate = null
+                                } catch (_: ActivityNotFoundException) {
+                                    toastText = copy.openFailed
+                                }
+                            }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -539,7 +580,10 @@ availableUpdate?.let { release ->
                         contentColor = Color(0xFF041018)
                     )
                 ) {
-                    Text(copy.download)
+                    Text(
+                        if (isDownloadingApk) copy.downloading.replace("%d", "$downloadProgress")
+                        else copy.download
+                    )
                 }
             } else {
                 Button(
@@ -554,7 +598,7 @@ availableUpdate?.let { release ->
             }
         },
         dismissButton = {
-            if (release.updateAvailable) {
+            if (release.updateAvailable && !isDownloadingApk) {
                 Button(
                     onClick = { availableUpdate = null },
                     colors = ButtonDefaults.buttonColors(
