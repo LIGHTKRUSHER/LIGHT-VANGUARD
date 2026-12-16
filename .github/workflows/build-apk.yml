@@ -119,9 +119,20 @@ jobs:
             <!-- /update-notes:ru -->
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
+      - name: Check FCM configuration
+        id: fcm_check
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$FIREBASE_SA" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Authenticate to Google Cloud for FCM
         id: fcm_auth
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        if: steps.fcm_check.outputs.enabled == 'true'
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -129,7 +140,7 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
 
       - name: Send FCM release notification
-        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' && steps.fcm_auth.outputs.access_token != '' }}
+        if: steps.fcm_check.outputs.enabled == 'true' && steps.fcm_auth.outputs.access_token != ''
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FCM_ACCESS_TOKEN: ${{ steps.fcm_auth.outputs.access_token }}
