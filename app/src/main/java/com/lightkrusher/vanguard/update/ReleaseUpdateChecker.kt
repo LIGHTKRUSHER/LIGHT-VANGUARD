@@ -478,8 +478,12 @@ internal fun showUpdateNotificationIfPermitted(
         .setContentIntent(pendingIntent)
         .build()
 
-    manager.notify(UPDATE_NOTIFICATION_ID, notification)
-    prefs.edit().putString("vg_notified_update_version", release.version).apply()
+    runCatching {
+        manager.notify(UPDATE_NOTIFICATION_ID, notification)
+        prefs.edit().putString("vg_notified_update_version", release.version).apply()
+    }.onFailure {
+        Log.w("VanguardUpdate", "Could not post update notification", it)
+    }
 }
 
 internal fun schedulePeriodicUpdateCheck(context: Context) {
