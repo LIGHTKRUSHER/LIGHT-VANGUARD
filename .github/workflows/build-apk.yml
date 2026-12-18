@@ -45,9 +45,6 @@ jobs:
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Decode release keystore from secret (base64)
         env:
           RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
