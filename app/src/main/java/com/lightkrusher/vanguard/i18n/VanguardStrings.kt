@@ -65,7 +65,26 @@ data class UiStrings(
     val favOn: String,
     val apply: String,
     val close: String,
-    val applied: String
+    val applied: String,
+    val applyFailed: String,
+    val commandUnavailable: String,
+    val presetApplied: String,
+    val presetFailed: String,
+    val shizukuRequired: String,
+    val restoreComplete: String,
+    val restorePartial: String,
+    val navGame: String,
+    val navSensi: String,
+    val navVisualUi: String,
+    val navXposed: String,
+    val navSystemNet: String,
+    val navSpecial: String,
+    val shizukuReady: String,
+    val grantAccess: String,
+    val offline: String,
+    val autoLanguage: String,
+    val motionFull: String,
+    val motionReduced: String
 )
 
 val SUPPORTED_LANGS = listOf(
@@ -76,7 +95,9 @@ val SUPPORTED_LANGS = listOf(
     "zh" to "中文",
     "es" to "Español",
     "pt" to "Português",
-    "ru" to "Русский"
+    "ru" to "Русский",
+    "fil" to "Filipino",
+    "vi" to "Tiếng Việt"
 )
 
 fun resolveEffectiveLang(
@@ -84,26 +105,28 @@ fun resolveEffectiveLang(
     systemLanguage: String = Locale.getDefault().language
 ): String {
     fun normalizeLanguage(language: String): String {
-        val code = Locale.forLanguageTag(language).language.lowercase(Locale.ROOT)
-        return if (code == "in") "id" else code
+        val code = Locale.forLanguageTag(language.trim()).language.lowercase(Locale.ROOT)
+        return when (code) {
+            "in" -> "id"
+            "tl" -> "fil"
+            else -> code
+        }
     }
 
     val normalizedPreference = normalizeLanguage(preference)
-    if (preference != "auto") {
+    if (!preference.trim().equals("auto", ignoreCase = true)) {
         return SUPPORTED_LANGS.firstOrNull { it.first == normalizedPreference }?.first ?: "en"
     }
 
     val normalizedSystemLanguage = normalizeLanguage(systemLanguage)
-    return SUPPORTED_LANGS.firstOrNull {
-        it.first != "auto" && it.first == normalizedSystemLanguage
-    }?.first ?: "en"
+    return SUPPORTED_LANGS.firstOrNull { it.first == normalizedSystemLanguage }?.first ?: "en"
 }
 
-fun stringsFor(code: String): UiStrings = when (code) {
+fun stringsFor(langCode: String): UiStrings = when (langCode) {
     "en" -> UiStrings(
         "Shizuku Performance Control", "Active Profile", "Battery Temp", "RAM Usage",
-        "Kernel permission dependent", "Search performance tweaks...", "Instant Backup & Rollback",
-        "Restore all settings and runtime commands back to initial values.", "Restore Defaults",
+        "Sensor note", "Search performance tweaks...", "Instant Backup & Rollback",
+        "Restore Vanguard tweaks and supported settings changed by this app. This is not a factory reset and does not erase app data or remove features.", "Restore Defaults",
         "Export / Import Preset & Logs", "Export JSON", "Import JSON", "Shizuku Execution Logs",
         "Clear", "Display, Language & Access", "Language", "Glow Theme", "2.5D 60fps Motion",
         "Home", "Tweaks", "System", "Logs", "About", "All", "Battery", "Cool",
@@ -119,12 +142,22 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Select the default value or use Restore in the System tab.",
         "▲ Faster response", "▲ Steady pacing",
         "Pick a manual value below and press Apply to send it straight to Shizuku.",
-        "☆ Add to favorites", "★ Saved in favorites", "Apply", "Close", "Applied: "
+        "☆ Add to favorites", "★ Saved in favorites", "Apply", "Close", "Applied: ",
+        "Could not apply the value. Check Shizuku access and the Logs tab.",
+        "No command is available for this value.",
+        "Preset applied: ",
+        "The preset could not be fully applied. Check Shizuku access and Logs.",
+        "Grant Shizuku access before applying a preset.",
+        "Restore completed.",
+        "Restore was partial. Check Shizuku access and Logs.",
+        "Game", "Sensi", "Visual UI", "Xposed", "System/Network", "Special",
+        "Shizuku Ready", "Grant Access", "Offline", "System default (Auto)",
+        "Full Glow 60fps", "Reduced Motion"
     )
     "ja" -> UiStrings(
         "Shizuku パフォーマンス制御", "有効プロファイル", "バッテリー温度", "RAM 使用率",
-        "カーネル権限に依存", "最適化項目を検索...", "バックアップと復元",
-        "すべての設定とコマンドを初期状態に戻します。", "初期設定に戻す",
+        "センサーノート", "最適化項目を検索...", "バックアップと復元",
+        "アプリが変更したVanguardの調整項目と対応設定を初期値に戻します。端末の初期化やアプリデータ・機能の削除は行いません。", "初期設定に戻す",
         "プリセット入出力", "JSON 書き出し", "JSON 読み込み", "Shizuku 実行ログ",
         "消去", "表示・言語・権限", "言語", "テーマカラー", "2.5D アニメ",
         "ホーム", "最適化", "復元", "ログ", "情報", "すべて", "電池", "冷却",
@@ -140,12 +173,22 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "初期値を選んで適用するか、復元タブを実行してください。",
         "▲ 応答向上", "▲ フレーム安定",
         "下の手動値を選んで適用すると Shizuku へ直接送信されます。",
-        "☆ お気に入りに追加", "★ お気に入り済み", "適用", "閉じる", "適用完了: "
+        "☆ お気に入りに追加", "★ お気に入り済み", "適用", "閉じる", "適用完了: ",
+        "値を適用できませんでした。Shizuku の権限とログを確認してください。",
+        "この値に対応するコマンドはありません。",
+        "適用したプリセット: ",
+        "プリセットを完全に適用できませんでした。Shizuku の権限とログを確認してください。",
+        "プリセットを適用するには Shizuku の権限が必要です。",
+        "復元が完了しました。",
+        "一部のみ復元されました。Shizuku の権限とログを確認してください。",
+        "ゲーム", "感度", "画面", "Xposed", "システム/ネット", "特別",
+        "Shizuku 準備完了", "アクセスを許可", "オフライン", "システム設定に従う（自動）",
+        "フル発光 60fps", "省電力"
     )
     "zh" -> UiStrings(
         "Shizuku 性能控制", "当前配置", "电池温度", "内存占用",
-        "取决于内核权限", "搜索优化项目...", "备份与一键还原",
-        "将所有系统设置和运行命令恢复为初始状态。", "恢复默认设置",
+        "传感器说明", "搜索优化项目...", "备份与一键还原",
+        "将应用修改的 Vanguard 调整项和支持的设置恢复为默认值。这不是恢复出厂设置，也不会删除应用数据或功能。", "恢复默认设置",
         "导入 / 导出配置", "导出 JSON", "导入 JSON", "Shizuku 执行日志",
         "清空", "外观、语言与权限", "语言", "主题光效", "2.5D 动画",
         "主页", "优化", "系统", "日志", "关于", "全部", "续航", "温控",
@@ -161,56 +204,86 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "选择默认值并应用，或在系统页点击恢复默认设置。",
         "▲ 响应更快", "▲ 帧率平稳",
         "在下方选择手动数值并点击应用即可直接发送到 Shizuku。",
-        "☆ 加入收藏", "★ 已收藏", "应用", "关闭", "已应用: "
+        "☆ 加入收藏", "★ 已收藏", "应用", "关闭", "已应用: ",
+        "应用失败。请检查 Shizuku 权限和日志。",
+        "此数值没有可用命令。",
+        "已应用配置: ",
+        "配置未能完全应用。请检查 Shizuku 权限和日志。",
+        "请先授予 Shizuku 权限，再应用配置。",
+        "还原已完成。",
+        "仅部分完成还原。请检查 Shizuku 权限和日志。",
+        "游戏", "敏感度", "界面", "Xposed", "系统/网络", "特别",
+        "Shizuku 准备就绪", "授予访问权限", "离线", "遵循系统设置（自动）",
+        "全屏光效 60fps", "省电模式"
     )
     "es" -> UiStrings(
-        "Control Shizuku", "Perfil activo", "Temp. batería", "Uso de RAM",
-        "Según permiso del kernel", "Buscar ajustes...", "Respaldo y reversión",
-        "Restaura todos los ajustes y comandos al estado inicial.", "Restaurar valores",
-        "Exportar / Importar JSON", "Exportar JSON", "Importar JSON", "Registros de Shizuku",
-        "Limpiar", "Tema, idioma y acceso", "Idioma", "Tema Glow", "Animación 2.5D",
-        "Inicio", "Ajustes", "Sistema", "Logs", "Acerca", "Todo", "Batería", "Frío",
-        "ADN LIGHT Vanguard", "Sistema", "Pantalla", "Módulos LIGHT Vanguard",
-        "Energía y Game Manager", "Hz, animación y blur", "Driver, HWUI y GLES",
-        "Phantom y congelador", "Térmico, ART y espera", "Música y sesión",
-        "Reproducir", "Detener", "Synth Lo-Fi: Detenido", "Synth Lo-Fi: Activo", "Sesión",
-        "Autodetección de equipo y apps", "Escanear", "Ver más", "Qué cambia en el equipo",
-        "Qué notarás", "Cuándo actúa", "Atención", "Cómo revertir", "Efectos",
-        "Ajuste manual", "Prioriza la respuesta y estabilidad de cuadros en la app activa.",
-        "Funciona con permiso de Shizuku activo al aplicar el comando.",
-        "Algunas ROM limitan ciertos valores; revisa la pestaña Logs.",
-        "Elige el valor inicial o usa Restaurar en Sistema.",
-        "▲ Respuesta ágil", "▲ Ritmo estable",
-        "Elige un valor manual abajo y pulsa Aplicar para enviarlo a Shizuku.",
-        "☆ Añadir a favoritos", "★ En favoritos", "Aplicar", "Cerrar", "Aplicado: "
+        "Control de rendimiento Shizuku", "Perfil activo", "Temp. de batería", "Uso de RAM",
+        "Nota del sensor", "Buscar ajustes de rendimiento...", "Backup & Rollback Instantáneo",
+        "Restaura los ajustes de Vanguard modificados por la app y compatibles. No es restablecimiento de fábrica y no elimina datos ni funciones de la aplicación.", "Restaurar predeterminados",
+        "Exportar / Importar Preestablecimiento y Registro", "Exportar JSON", "Importar JSON", "Registros de ejecución de Shizuku",
+        "Limpiar", "Pantalla, Idioma y Acceso", "Idioma", "Tema Glow", "Animación 2.5D 60fps",
+        "Inicio", "Ajustes", "Sistema", "Logs", "Acerca de", "Todos", "Batería", "Frío",
+        "DNA LIGHT Vanguard", "Sistema", "Pantalla", "Módulos LIGHT Vanguard",
+        "Gestor de Energía y Juegos", "Hz, Animación y Desenfoque", "Controlador, HWUI y GLES",
+        "Fantom y Congelador", "Térmico, ART y Espera", "Música y Sesión",
+        "Música", "Música", "Sintetizador Lo-Fi: Detenido", "Sintetizador Lo-Fi: Reproduciéndose", "Sesión",
+        "Detección automática de dispositivo y aplicaciones", "Vuelva a escanear", "Más información", "Lo que cambia en el dispositivo",
+        "Notará qué", "Cuando actúa", "Cuidado", "Cómo revertir", "Efectos",
+        "Ajuste manual", "Prioriza la respuesta y el ritmo de cuadros de la aplicación activa.",
+        "Activo mientras el permiso Shizuku esté concedido y se apliquen los comandos.",
+        "Algunas ROMs restringen ciertas claves; verifique en la pestaña de Logs.",
+        "Seleccione el valor predeterminado o use Restore en la pestaña Sistema.",
+        "▲ Respuesta más rápida", "▲ Ritmo estable",
+        "Elija un valor manual abajo y toque Aplicar para enviarlo directamente a Shizuku.",
+        "☆ Agregar a favoritos", "★ En favoritos", "Aplicar", "Cerrar", "Aplicado: ",
+        "No se pudo aplicar el valor. Verifique la permisión de Shizuku y la pestaña de Logs.",
+        "No hay comando disponible para este valor.",
+        "Aplicado un perfil: ",
+        "No se pudo aplicar el perfil completamente. Verifique Shizuku y los Logs.",
+        "Conceda acceso a Shizuku antes de aplicar un perfil.",
+        "Restauración completada.",
+        "La restauración fue parcial. Verifique Shizuku y los Logs.",
+        "Juego", "Sensibilidad", "Interfaz visual", "Xposed", "Sist./Red", "Especial",
+        "Shizuku listo", "Conceda acceso", "Sin conexión", "Idioma del sistema (automático)",
+        "Brillo completo a 60 fps", "Movimiento reducido"
     )
     "pt" -> UiStrings(
-        "Controle Shizuku", "Perfil ativo", "Temp. bateria", "Uso de RAM",
-        "Depende do kernel", "Buscar ajustes...", "Backup e reversão",
-        "Restaura todas as configurações e comandos ao padrão.", "Restaurar padrão",
-        "Exportar / Importar JSON", "Exportar JSON", "Importar JSON", "Logs do Shizuku",
-        "Limpar", "Tema, idioma e acesso", "Idioma", "Tema Glow", "Animação 2.5D",
+        "Controle de Desempenho Shizuku", "Perfil Ativo", "Temp. da Bateria", "Uso de RAM",
+        "Nota do sensor", "Buscar ajustes...", "Backup e Restauro",
+        "Restaura os ajustes de Vanguard modificados pelo app e compatíveis. Não é reset de fábrica e não apaga dados ou funções.", "Restaurar padrões",
+        "Exportar / Importar Predefinição e Logs", "Exportar JSON", "Importar JSON", "Logs de Execução do Shizuku",
+        "Limpar", "Tema, Idioma e Acesso", "Idioma", "Tema Glow", "Animação 2.5D 60fps",
         "Início", "Ajustes", "Sistema", "Logs", "Sobre", "Todos", "Bateria", "Frio",
         "DNA LIGHT Vanguard", "Sistema", "Tela", "Módulos LIGHT Vanguard",
-        "Energia e Game Manager", "Hz, animação e blur", "Driver, HWUI e GLES",
-        "Phantom e congelador", "Térmico, ART e espera", "Música e sessão",
-        "Tocar música", "Parar música", "Synth Lo-Fi: Parado", "Synth Lo-Fi: Ativo", "Sessão",
-        "Autodetecção de aparelho e apps", "Escanear", "Saiba mais", "O que muda no aparelho",
+        "Gestor de Energia e Jogos", "Hz, Animação e Desfoque", "Controlador, HWUI e GLES",
+        "Fantasma e Congelador", "Térmico, ART e Espera", "Música e Sessão",
+        "Tocar Música", "Parar Música", "Sintetizador Lo-Fi: Parado", "Sintetizador Lo-Fi: Ativo", "Sessão",
+        "Detecção automática de dispositivo e aplicativos", "Varrer novamente", "Saiba mais", "O que muda no aparelho",
         "O que você vai notar", "Quando atua", "Atenção", "Como reverter", "Efeitos",
-        "Ajuste manual", "Prioriza resposta e estabilidade de quadros no app ativo.",
-        "Funciona com Shizuku autorizado ao aplicar o comando.",
-        "Algumas ROMs limitam certos valores; confira na aba Logs.",
+        "Ajuste manual", "Prioriza a resposta e a estabilidade de quadros do aplicativo ativo.",
+        "Ativo enquanto a permissão Shizuku estiver concedida e os comandos forem aplicados.",
+        "Algumas ROMs restringem certos valores; confira na aba Logs.",
         "Escolha o valor padrão ou use Restaurar em Sistema.",
         "▲ Resposta rápida", "▲ Ritmo estável",
-        "Escolha um valor manual abaixo e toque em Aplicar para enviar ao Shizuku.",
-        "☆ Adicionar aos favoritos", "★ Nos favoritos", "Aplicar", "Fechar", "Aplicado: "
+        "Escolha um valor manual abaixo e toque em Aplicar para enviar diretamente ao Shizuku.",
+        "☆ Adicionar aos favoritos", "★ Nos favoritos", "Aplicar", "Fechar", "Aplicado: ",
+        "Não foi possível aplicar. Verifique a permissão do Shizuku e os logs.",
+        "Não há comando disponível para este valor.",
+        "Perfil aplicado: ",
+        "Não foi possível aplicar o perfil completamente. Verifique Shizuku e os logs.",
+        "Conceda permissão Shizuku antes de aplicar um perfil.",
+        "Restauração concluída.",
+        "A restauração foi parcial. Verifique Shizuku e os logs.",
+        "Jogo", "Sensibilidade", "Interface Visual", "Xposed", "Sist./Rede", "Especial",
+        "Shizuku Pronto", "Conceder Acesso", "Offline", "Idioma do Sistema (Auto)",
+        "Brilho Completo a 60fps", "Movimento Reduzido"
     )
     "ru" -> UiStrings(
-        "Управление Shizuku", "Активный профиль", "Темп. батареи", "Загрузка ОЗУ",
-        "Зависит от ядра", "Поиск твиков...", "Откат и резерв",
-        "Возвращает все параметры и команды в исходное состояние.", "Сбросить всё",
-        "Экспорт / Импорт JSON", "Экспорт JSON", "Импорт JSON", "Журнал Shizuku",
-        "Очистить", "Тема, язык и доступ", "Язык", "Тема Glow", "Анимация 2.5D",
+        "Управление производительностью Shizuku", "Активный профиль", "Темп. батарей", "Загрузка ОЗУ",
+        "Заметка датчика", "Поиск настроек производительности...", "Откат и резерв",
+        "Возвращает изменённые приложением настройки Vanguard к значениям по умолчанию. Это не сброс устройства и не удаление данных или функций.", "Сброс всех настроек",
+        "Экспорт / Импорт Преднастроек и Журнала", "Экспорт JSON", "Импорт JSON", "Журнал выполнения Shizuku",
+        "Очистить", "Тема, язык и доступ", "Язык", "Тема Glow", "Анимация 2.5D 60fps",
         "Главная", "Твики", "Система", "Логи", "О нас", "Все", "Батарея", "Охлажд.",
         "DNA LIGHT Vanguard", "Система", "Экран", "Модули LIGHT Vanguard",
         "Питание и Game Manager", "Гц, анимация и размытие", "Драйвер, HWUI и GLES",
@@ -224,28 +297,110 @@ fun stringsFor(code: String): UiStrings = when (code) {
         "Выберите значение по умолчанию или нажмите Сбросить всё.",
         "▲ Быстрый отклик", "▲ Ровный FPS",
         "Выберите значение ниже и нажмите Применить для отправки в Shizuku.",
-"☆ В избранное", "★ В избранном", "Применить", "Закрыть", "Применено: "
-)
-else -> UiStrings(
-"Kontrol Performa Shizuku", "Profil Aktif", "Suhu Baterai", "Pemakaian RAM",
-"Sesuai izin kernel", "Cari fitur performa...", "Backup & Rollback Instan",
-"Pulihkan seluruh nilai settings dan perintah runtime ke kondisi awal.",
-"Restore Setelan Awal", "Export / Import Preset & Log", "Export JSON", "Import JSON",
-"Log Eksekusi Shizuku", "Bersihkan", "Tampilan, Bahasa & Akses", "Bahasa",
-"Tema Glow", "Animasi 2.5D 60fps", "Home", "Tweaks", "System", "Logs", "About",
-"Semua", "Baterai", "Dingin", "DNA LIGHT Vanguard", "Sistem", "Layar",
-"Modul LIGHT Vanguard", "Daya & Game Manager", "Hz, Animasi & Blur",
-"Driver, HWUI & GLES", "Phantom & Freezer", "Termal, ART Dexopt & Standby",
-"Musik & HUD Sesi", "Putar Musik", "Hentikan Musik", "Synth Lo-Fi: Berhenti",
-"Synth Lo-Fi: Aktif", "Sesi", "Auto-Detect Perangkat & App", "Pindai Ulang",
-"Learn More", "Yang diubah di ponsel", "Yang akan kamu rasakan", "Kapan bekerja",
-"Perhatian", "Cara membatalkan", "Efek", "Pengaturan manual",
-"Respons sistem dan kestabilan frame diarahkan ke aplikasi yang sedang aktif.",
-"Berjalan selama izin Shizuku aktif dan perintah diterapkan.",
-"Sebagian ROM membatasi nilai tertentu; cek hasil eksekusi di tab Logs.",
-"Pilih nilai default atau tekan Restore di tab System.",
-"▲ Respons cepat", "▲ Stabilitas terjaga",
-"Ubah nilai manual di bawah lalu tekan Terapkan agar langsung dikirim ke Shizuku.",
-"☆ Tambah ke favorit", "★ Tersimpan di favorit", "Terapkan", "Tutup", "Diterapkan: "
-)
+        "☆ В избранное", "★ В избранном", "Применить", "Закрыть", "Применено: ",
+        "Не удалось применить значение. Проверьте разрешение Shizuku и журнал.",
+        "Для этого значения нет доступной команды.",
+        "Профиль применён: ",
+        "Не удалось применить профиль полностью. Проверьте доступ Shizuku и журнал.",
+        "Предоставьте доступ Shizuku перед применением профиля.",
+        "Восстановление завершено.",
+        "Восстановление выполнено частично. Проверьте доступ Shizuku и журнал.",
+        "Игра", "Чувствительность", "Визуальный интерфейс", "Xposed", "Система/сеть", "Особое",
+        "Shizuku готов", "Дать доступ", "Не в сети", "Язык системы (автоматически)",
+        "Полное свечение 60 кадр/с", "Экономия энергии"
+    )
+    "fil" -> UiStrings(
+        "Shizuku Performance Control", "Active Profile", "Battery Temp", "RAM Usage",
+        "Sensor note", "Hahanapin ang mga tweak ng performans...", "I-backup at Ibalik",
+        "Ibalik sa mga tweak at suportadong setting na binago ng app. Hindi ito factory reset at hindi magbubura ng data o mag-aalis ng mga feature.", "Ibalik sa default",
+        "Export / Import Preset & Log", "Export JSON", "Import JSON", "Shizuku Execution Log",
+        "Bersihkan", "Tampilan, Wika at Akses", "Wika", "Glow Theme", "2.5D 60fps Motion",
+        "Bahay", "Mga Tweaks", "Sistema", "Logs", "Tungkol", "Lahat", "Baterya", "Lamig",
+        "DNA LIGHT Vanguard", "Sistema", "Ibigay", "Módulos LIGHT Vanguard",
+        "Kakayanan sa Daya at Laro", "Hz, Animasyon at Blur", "Driver, HWUI at GLES",
+        "Phantom at Freezer", "Termal at Standby", "Musika at Session",
+        "Magpakawika ng Musika", "Hentikan ang Musika", "Synth Lo-Fi: Nistop", "Synth Lo-Fi: Naganap", "Session",
+        "Auto-Detect ng Device at App", "Uliang Muli", "Malamig", "Ubah ang Konteksto ng Device",
+        "Aangarap mo ang ito", "Naramdaman mo iyan", "Ingat", "Ang Kongsabihin", "Epekto",
+        "Tunay na Pag-set", "Nararanasan ang respons at pagkakapangan ng frame sa naaktibong application.",
+        "Nang may Shizuku permission na ibinibigay at pinapapatupad ang mga command.",
+        "Kapag may ROM na nagkakaspecific keys; mag-check ng output sa tab ng Logs.",
+        "Piliin ang default na value o gumamit ng Restore sa tab ng Sistema.",
+        "▲ Faster response", "▲ Steady pacing",
+        "Piliin ang manual value ng unit at ipatupad upang direktang ipadala sa Shizuku.",
+        "☆ Mag-add sa Favorites", "★ Naka-Favorites", "Ipatupad", "Isara", "Naipatupad: ",
+        "Hindi makapag-apply ang value. Mag-check ng permission ng Shizuku at ng Logs tab.",
+        "Walang available command para sa value na ito.",
+        "Preset na inapply: ",
+        "Hindi makakuha ng buong aplicacion ang preset. Mag-check ng permission ng Shizuku at ng Logs.",
+        "Bigyan ang access ng Shizuku bago mag-apply ng preset.",
+        "I-complete ang pagbabalik-loob.",
+        "Hindi kumuha ng buong reporma. Mag-check ng permission ng Shizuku at ng Logs tab.",
+        "Laro", "Sensitibo", "Visual UI", "Xposed", "Sys/Net", "Espesyal",
+        "Shizuku Ready", "Bigyan ng Access", "Offline", "Wika ng System (Auto)",
+        "Full Glow 60fps", "Reduced Motion"
+    )
+    "vi" -> UiStrings(
+        "Kiểm soát hiệu suất Shizuku", "Dự án đang hoạt động", "Nhiệt độ pin", "Sử dụng RAM",
+        "Lưu ý cảm biến", "Tìm tweak hiệu năng...", "Khôi phục ngay lập tức",
+        "Khôi phục các cài đặt tweak Vanguard do ứng dụng thay đổi và được hỗ trợ. Đây không phải khôi phục cài đặt gốc, không xóa dữ liệu hay gỡ tính năng.", "Khôi phục tất cả",
+        "Xuất / Nhập Preset & Nhật ký", "Xuất JSON", "Nhập JSON", "Nhật ký thực thi Shizuku",
+        "Xóa", "Giao diện, Ngôn ngữ và Quyền truy cập", "Ngôn ngữ", "Chủ đề Glow", "Động 2.5D 60fps",
+        "Trang chủ", "Tinh chỉnh", "Hệ thống", "Nhật ký", "Giới thiệu", "Tất cả", "Nhật cái", "Mát mẻ",
+        "DNA LIGHT Vanguard", "Hệ thống", "Màn hình", "Mô-đun LIGHT Vanguard",
+        "Quản lý Dòng điện và Game", "Tần số, Điều tiết & Mờ", "Linh hoạt, HWUI & GLES",
+        "Phantom và đông lạnh", "Nhiệt, ART và Tạm dừng", "Âm nhạc & Phiên",
+        "Phát nhạc", "Dừng nhạc", "Synth Lo-Fi: Dừng", "Synth Lo-Fi: Phát", "Phiên",
+        "Phát hiện tự động thiết bị và ứng dụng", "Quét lại", "Tìm hiểu thêm", "Thay đổi trên thiết bị",
+        "Bạn sẽ nhận biết", "Thời điểm hoạt động", "Chú ý", "Cách khôi phục", "Hiệu ứng",
+        "Tuning thủ công", "Phản ứng nhanh chóng và định tốc khung hình tập trung vào ứng dụng đang hoạt động.",
+        "Hoạt động trong khi có quyền Shizuku được cấp và các lệnh được áp dụng.",
+        "Một số ROM có hạn chế các khóa nhất định; kiểm tra kết quả trong tab Nhật ký.",
+        "Chọn giá trị mặc định hoặc thực hiện khôi phục mặc định trong tab Hệ thống.",
+        "Nhan nháp nhanh", "Nhịp trơn steady",
+        "Chọn giá trị thủ công dưới đây và nhấn Áp dụng để gửi ngay cho Shizuku.",
+        "☆ Thêm vào yêu thích", "★ Đã lưu trong yêu thích", "Áp dụng", "Đóng", "Đã áp dụng: ",
+        "Không thể áp dụng giá trị. Kiểm tra quyền Shizuku và tab Nhật ký.",
+        "Không có lệnh có sẵn cho giá trị này.",
+        "Đã áp dụng preset: ",
+        "Không thể áp dụng đầy đủ preset. Kiểm tra quyền Shizuku và tab Nhật ký.",
+        "Cấp quyền Shizuku trước khi áp dụng preset.",
+        "Khôi phục hoàn tất.",
+        "Khôi phục chỉ hoàn thành một phần. Kiểm tra quyền Shizuku và tab Nhật ký.",
+        "Trò chơi", "Cảm nhận", "Thị giác", "Xposed", "Hệ thống/Mạng", "Khác",
+        "Shizuku sẵn có", "Cấp quyền", "Không kết nối", "Ngôn ngữ hệ thống (Tự động)",
+        "Hiệu ứng pựng 60fps", "Chế độ tiết kiệm năng lượng"
+    )
+    else -> UiStrings(
+        "Kontrol Performa Shizuku", "Profil Aktif", "Suhu Baterai", "Pemakaian RAM",
+        "Sesuai izin kernel", "Cari fitur performa...", "Backup & Rollback Instan",
+        "Pulihkan tweak Vanguard dan setelan yang didukung oleh aplikasi ini ke nilai default. Ini bukan reset pabrik dan tidak menghapus data atau fitur aplikasi.", "Restore Setelan Awal",
+        "Export / Import Preset & Log", "Export JSON", "Import JSON",
+        "Log Eksekusi Shizuku", "Bersihkan", "Tampilan, Bahasa & Akses", "Bahasa", "Tema Glow", "Animasi 2.5D 60fps",
+        "Home", "Tweaks", "System", "Logs", "About", "Semua", "Baterai", "Dingin",
+        "DNA LIGHT Vanguard", "Sistem", "Layar",
+        "Modul LIGHT Vanguard", "Daya & Game Manager", "Hz, Animasi & Blur",
+        "Driver, HWUI & GLES", "Phantom & Freezer", "Termal, ART Dexopt & Standby",
+        "Musik & HUD Sesi", "Putar Musik", "Hentikan Musik", "Synth Lo-Fi: Berhenti",
+        "Synth Lo-Fi: Aktif", "Sesi", "Auto-Detect Perangkat & App", "Pindai Ulang",
+        "Learn More", "Yang diubah di ponsel", "Yang akan kamu rasakan", "Kapan bekerja",
+        "Perhatian", "Cara membatalkan", "Efek", "Pengaturan manual",
+        "Respons sistem dan kestabilan frame diarahkan ke aplikasi yang sedang aktif.",
+        "Berjalan selama izin Shizuku aktif dan perintah diterapkan.",
+        "Sebagian ROM membatasi nilai tertentu; cek hasil eksekusi di tab Logs.",
+        "Pilih nilai default atau tekan Restore di tab System.",
+        "▲ Respons cepat", "▲ Stabilitas terjaga",
+        "Ubah nilai manual di bawah lalu tekan Terapkan agar langsung dikirim ke Shizuku.",
+        "☆ Tambah ke favorit", "★ Tersimpan di favorit", "Terapkan", "Tutup", "Diterapkan: ",
+        "Gagal menerapkan nilai. Periksa izin Shizuku dan tab Logs.",
+        "Perintah tidak tersedia untuk nilai ini.",
+        "Preset diterapkan: ",
+        "Preset tidak berhasil diterapkan sepenuhnya. Periksa izin Shizuku dan tab Logs.",
+        "Berikan izin Shizuku sebelum menerapkan preset.",
+        "Pemulihan selesai.",
+        "Pemulihan hanya berhasil sebagian. Periksa izin Shizuku dan tab Logs.",
+        "Game", "Sensitivitas", "Tampilan Visual", "Xposed", "Sistem/Jaringan", "Khusus",
+        "Shizuku Siap", "Berikan Akses", "Offline", "Ikuti Bahasa Sistem (Otomatis)",
+        "Efek Penuh 60fps", "Hemat Daya"
+    )
 }

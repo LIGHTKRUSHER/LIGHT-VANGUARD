@@ -1,12 +1,19 @@
 package com.lightkrusher.vanguard
 
 import android.content.Context
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,10 +66,14 @@ import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.service.VanguardOverlayController
 import com.lightkrusher.vanguard.ui.components.AboutCommunityCard
+import com.lightkrusher.vanguard.ui.components.CompatibilityNoticeCard
 import com.lightkrusher.vanguard.ui.components.LearnMoreDialog
+import com.lightkrusher.vanguard.ui.components.VanguardSafetyWhitelist
 import com.lightkrusher.vanguard.ui.components.VanguardOrbBackground
 import com.lightkrusher.vanguard.ui.screens.AboutScreen
 import com.lightkrusher.vanguard.ui.screens.GameEngineScreen
+import com.lightkrusher.vanguard.ui.screens.GameLabScreen
+import com.lightkrusher.vanguard.ui.screens.gameLabText
 import com.lightkrusher.vanguard.ui.screens.LogsScreen
 import com.lightkrusher.vanguard.ui.screens.SensiEngineScreen
 import com.lightkrusher.vanguard.ui.screens.SystemNetScreen
@@ -73,6 +85,21 @@ import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
+import com.google.firebase.messaging.FirebaseMessaging
+import com.lightkrusher.vanguard.update.EXTRA_OPEN_UPDATE_VERSION
+import com.lightkrusher.vanguard.update.ReleaseUpdate
+import com.lightkrusher.vanguard.update.checkLatestRelease
+import com.lightkrusher.vanguard.update.downloadAndInstallApk
+import com.lightkrusher.vanguard.update.isNewerVersion
+import com.lightkrusher.vanguard.update.logUpdateCheckFailure
+import com.lightkrusher.vanguard.update.releaseNotesFor
+import com.lightkrusher.vanguard.update.saveUpdateCheckTime
+import com.lightkrusher.vanguard.update.schedulePeriodicUpdateCheck
+import com.lightkrusher.vanguard.update.shouldCheckOnResume
+import com.lightkrusher.vanguard.update.updateDialogCopy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
@@ -81,24 +108,50 @@ import kotlin.math.asin
 import kotlin.math.sin
 
 class MainActivity : ComponentActivity() {
+    private val resumeTick = mutableIntStateOf(0)
+    private val forceUpdateTick = mutableIntStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        schedulePeriodicUpdateCheck(this)
+        runCatching { FirebaseMessaging.getInstance().subscribeToTopic("vanguard_releases") }
+        if (intent?.hasExtra(EXTRA_OPEN_UPDATE_VERSION) == true) {
+            forceUpdateTick.intValue += 1
+        }
         val backend: VanguardBackend = ShizukuVanguardBackend(this)
         setContent {
-            VanguardApp(backend = backend)
+            VanguardApp(
+                backend = backend,
+                resumeTick = resumeTick.intValue,
+                forceUpdateTick = forceUpdateTick.intValue
+            )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.hasExtra(EXTRA_OPEN_UPDATE_VERSION)) {
+            forceUpdateTick.intValue += 1
         }
     }
 
     override fun onResume() {
         super.onResume()
         VanguardOverlayController.syncAll(this)
+        resumeTick.intValue += 1
     }
 }
 
 @Composable
-fun VanguardApp(backend: VanguardBackend) {
+fun VanguardApp(
+    backend: VanguardBackend,
+    resumeTick: Int = 0,
+    forceUpdateTick: Int = 0
+) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
+    val coroutineScope = rememberCoroutineScope()
     val prefs = remember(context) {
         context.getSharedPreferences("vanguard_prefs", Context.MODE_PRIVATE)
     }
@@ -123,12 +176,53 @@ fun VanguardApp(backend: VanguardBackend) {
     var musicPlaying by remember { mutableStateOf(false) }
     var sessionSeconds by remember { mutableIntStateOf(0) }
     var dialogTarget by remember { mutableStateOf<Triple<TweakItem, String, String>?>(null) }
+    var availableUpdate by remember { mutableStateOf<ReleaseUpdate?>(null) }
 
     val systemLanguage = configuration.locales[0]?.language ?: java.util.Locale.getDefault().language
     val effectiveLegacyLang = remember(langCode, systemLanguage) {
         resolveEffectiveLang(langCode, systemLanguage)
     }
     val strings = remember(effectiveLegacyLang) { stringsFor(effectiveLegacyLang) }
+
+    LaunchedEffect(Unit) {
+        try {
+            val installedVersion = context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName ?: return@LaunchedEffect
+            val seenVersion = prefs.getString("vg_seen_release_notes", null)
+            val release = withContext(Dispatchers.IO) {
+                checkLatestRelease(installedVersion)
+            }
+            saveUpdateCheckTime(context)
+            if (release != null &&
+                (release.updateAvailable || (seenVersion != installedVersion && !isNewerVersion(installedVersion, release.version)))
+            ) {
+                availableUpdate = release
+            }
+        } catch (error: Exception) {
+            logUpdateCheckFailure(error)
+        }
+    }
+
+    LaunchedEffect(resumeTick, forceUpdateTick) {
+        val triggeredByNotification = forceUpdateTick > 0
+        val triggeredByResume = resumeTick > 1 && shouldCheckOnResume(context)
+        if (!triggeredByNotification && !triggeredByResume) return@LaunchedEffect
+        try {
+            val installedVersion = context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName ?: return@LaunchedEffect
+            val release = withContext(Dispatchers.IO) {
+                checkLatestRelease(installedVersion)
+            }
+            saveUpdateCheckTime(context)
+            if (release != null && release.updateAvailable) {
+                availableUpdate = release
+            }
+        } catch (error: Exception) {
+            logUpdateCheckFailure(error)
+        }
+    }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -229,9 +323,9 @@ fun VanguardApp(backend: VanguardBackend) {
                     }
 
                     val (dotColor, pillText) = when (telemetry.accessState) {
-"SHIZUKU_READY" -> colors.ok to "Shizuku Ready"
-"PERMISSION_REQUIRED" -> colors.warn to "Grant Access"
-else -> colors.danger to "Offline"
+"SHIZUKU_READY" -> colors.ok to strings.shizukuReady
+"PERMISSION_REQUIRED" -> colors.warn to strings.grantAccess
+else -> colors.danger to strings.offline
 }
 Surface(
 shape = RoundedCornerShape(99.dp),
@@ -269,7 +363,7 @@ langCode = effectiveLegacyLang,
 backend = backend,
 shizukuReady = telemetry.accessState == "SHIZUKU_READY",
 onNavigateTab = { target ->
-if (target in 0..10) activeTabIndex = target
+if (target in 0..11) activeTabIndex = target
 },
 onNotify = { toastText = it }
 )
@@ -312,7 +406,7 @@ val ok = backend.toggleTweak(item.id, checked)
 catalog = catalog.map {
 if (it.id == item.id) it.copy(active = if (ok) checked else it.active) else it
 }
-toastText = if (ok) "OK: ${item.id}" else "Gagal: ${item.id}"
+toastText = if (ok) "${strings.applied}${item.id}" else strings.applyFailed
 },
 onOpenLearnMore = { item, title, desc ->
 dialogTarget = Triple(item, title, desc)
@@ -327,26 +421,33 @@ presetJson = presetJson,
 installedApps = installedApps,
 onPresetJsonChange = { presetJson = it },
 onRestoreAll = {
-val count = backend.restoreAll()
-activeProfile = "Default"
-catalog = catalog.map { it.copy(active = false) }
-toastText = "Restore selesai ($count)"
+val result = VanguardSafetyWhitelist.executeEmergencyResetAll(context, backend)
+catalog = backend.getCatalog()
+if (result.complete) {
+    activeProfile = "Default"
+    toastText = strings.restoreComplete
+} else {
+    toastText = strings.restorePartial
+}
 },
 onExportPreset = {
 presetJson = backend.exportPresetJson(activeProfile)
-toastText = "Preset JSON siap disalin."
+toastText = strings.exportPreset
 },
 onImportPreset = {
 val raw = presetJson.trim()
 if (raw.isEmpty()) {
-toastText = "Tempel JSON preset dulu."
+toastText = strings.importPreset
 } else {
 backend.importPresetJson(raw)
 .onSuccess { ids ->
 catalog = catalog.map { it.copy(active = it.id in ids) }
-toastText = "Import OK (${ids.size} tweak)"
+toastText = "${strings.presetApplied}${ids.size}"
 }
-.onFailure { toastText = it.message ?: "Import gagal" }
+.onFailure {
+    catalog = backend.getCatalog()
+    toastText = strings.presetFailed
+}
 }
 },
 onSelectLang = {
@@ -373,9 +474,19 @@ logs = backend.getLogs()
 }
 )
 10 -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-AboutScreen()
+AboutScreen(
+    langCode = effectiveLegacyLang,
+    resumeTick = resumeTick,
+    onUpdateFound = { availableUpdate = it }
+)
 AboutCommunityCard(langCode = effectiveLegacyLang)
+CompatibilityNoticeCard(langCode = effectiveLegacyLang)
 }
+11 -> GameLabScreen(
+langCode = effectiveLegacyLang,
+backend = backend,
+onNotify = { toastText = it }
+)
 }
 }
 }
@@ -398,18 +509,125 @@ modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
 )
 }
 }
+availableUpdate?.let { release ->
+    val copy = updateDialogCopy(effectiveLegacyLang)
+    val notes = releaseNotesFor(release.notesBody, effectiveLegacyLang, copy.fallbackNotes)
+    var isDownloadingApk by remember(release.version) { mutableStateOf(false) }
+    var downloadProgress by remember(release.version) { mutableIntStateOf(0) }
+    val dismissReleaseNotice = {
+        if (!isDownloadingApk) {
+            if (!release.updateAvailable) {
+                prefs.edit().putString("vg_seen_release_notes", release.version).apply()
+            }
+            availableUpdate = null
+        }
+    }
+    AlertDialog(
+        onDismissRequest = dismissReleaseNotice,
+        title = { Text(if (release.updateAvailable) copy.updateTitle else copy.whatsNewTitle) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    (if (release.updateAvailable) copy.available else copy.whatsNew)
+                        .replace("%s", release.version)
+                )
+                Text(notes)
+                if (isDownloadingApk) {
+                    LinearProgressIndicator(
+                        progress = { downloadProgress / 100f },
+                        modifier = Modifier.fillMaxWidth(),
+                        color = colors.accent,
+                        trackColor = colors.cardBorder
+                    )
+                    Text(
+                        text = copy.downloading.replace("%d", "$downloadProgress"),
+                        fontSize = 12.sp,
+                        color = colors.accent,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            if (release.updateAvailable) {
+                Button(
+                    enabled = !isDownloadingApk,
+                    onClick = {
+                        if (isDownloadingApk) return@Button
+                        isDownloadingApk = true
+                        downloadProgress = 0
+                        coroutineScope.launch {
+                            val result = downloadAndInstallApk(context, release.apkUrl) { pct ->
+                                downloadProgress = pct
+                            }
+                            isDownloadingApk = false
+                            if (result.isSuccess) {
+                                availableUpdate = null
+                            } else {
+                                try {
+                                    context.startActivity(
+                                        Intent(Intent.ACTION_VIEW, Uri.parse(release.apkUrl))
+                                    )
+                                    availableUpdate = null
+                                } catch (_: ActivityNotFoundException) {
+                                    toastText = copy.openFailed
+                                }
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = colors.accent,
+                        contentColor = Color(0xFF041018)
+                    )
+                ) {
+                    Text(
+                        if (isDownloadingApk) copy.downloading.replace("%d", "$downloadProgress")
+                        else copy.download
+                    )
+                }
+            } else {
+                Button(
+                    onClick = dismissReleaseNotice,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = colors.text
+                    )
+                ) {
+                    Text(copy.close)
+                }
+            }
+        },
+        dismissButton = {
+            if (release.updateAvailable && !isDownloadingApk) {
+                Button(
+                    onClick = { availableUpdate = null },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = colors.text
+                    )
+                ) {
+                    Text(copy.later)
+                }
+            }
+        },
+        containerColor = colors.card,
+        titleContentColor = colors.text,
+        textContentColor = colors.muted
+    )
+}
 val tabs = listOf(
 0 to strings.navHome,
-1 to "Game",
-2 to "Sensi",
-3 to "Visual UI",
-4 to "Xposed",
-5 to "Sys/Net",
-6 to "Special",
+1 to strings.navGame,
+2 to strings.navSensi,
+3 to strings.navVisualUi,
+4 to strings.navXposed,
+5 to strings.navSystemNet,
+6 to strings.navSpecial,
 7 to strings.navTweaks,
 8 to strings.navSystem,
 9 to strings.navLogs,
-10 to strings.navAbout
+10 to strings.navAbout,
+11 to gameLabText(effectiveLegacyLang, "tab")
 )
 Surface(
 shape = RoundedCornerShape(18.dp),
@@ -472,12 +690,19 @@ isFav = !isFav
 prefs.edit().putBoolean("vg_fav_$normKey", isFav).apply()
 },
 onApplyManual = { value, command ->
+if (command.isNotEmpty() && backend.runShellCommand(command)) {
 prefs.edit().putString("vg_val_$normKey", value).apply()
-if (command.isNotEmpty()) backend.runShellCommand(command)
 catalog = catalog.map {
-if (it.id == item.id) it.copy(active = true) else it
+    if (it.id == item.id) it.copy(active = true) else it
 }
 toastText = "${strings.applied}$value"
+} else {
+toastText = if (command.isEmpty()) {
+    strings.commandUnavailable
+} else {
+    strings.applyFailed
+}
+}
 },
 onDismiss = { dialogTarget = null }
 )

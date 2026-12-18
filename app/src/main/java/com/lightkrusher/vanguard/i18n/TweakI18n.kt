@@ -37,6 +37,20 @@ private val CATEGORY_TR: Map<String, Map<String, String>> = mapOf(
         "gpu" to "GPU и графика",
         "ram" to "ОЗУ и процессы",
         "sys" to "Система и нагрев"
+    ),
+    "fil" to mapOf(
+        "touch" to "Layar & Hipo",
+        "cpu" to "CPU & Power",
+        "gpu" to "GPU & Graphics",
+        "ram" to "RAM & Processes",
+        "sys" to "System & Thermal"
+    ),
+    "vi" to mapOf(
+        "touch" to "Màn hình & Chạm",
+        "cpu" to "CPU & Năng lượng",
+        "gpu" to "GPU & Đồ họa",
+        "ram" to "RAM & Tiến trình",
+        "sys" to "Hệ thống & Nhiệt"
     )
 )
 
@@ -165,7 +179,57 @@ private val TWEAK_TR: Map<String, Map<String, Pair<String, String>>> = mapOf(
 "game_mode" to ("Игровой режим для пакета" to "Задаёт профиль Android Game Mode для выбранной игры."),
 "game_overlay" to ("Снижение разрешения рендера" to "Уменьшает внутренний масштаб рендера (fps= на Android 13+)."),
 "compile_game" to ("ART-компиляция одной игры" to "Компилирует байт-код выбранного пакета для плавной загрузки.")
-)
+),
+    "fil" to mapOf(
+        "anim_scale" to ("Sistemong Animasyon" to "Mabilis ang window transitions at sistemong animator sa 0.5x."),
+        "refresh_rate" to ("Isuso ang Mataas na Refresh Rate" to "Itakda ang pinakataas at pinakababang screen refresh rate sa 90 Hz."),
+        "pointer_speed" to ("Tugon ng Pointer at Hipo" to "Palakas ang pagresponde ng pointer at mabilis na tracking ng hipo."),
+        "window_blur" to ("Iwasan ang Blur ng Window" to "Bawasan ang compositor overhead sa pagwasan ng window-level blurs."),
+        "fixed_perf" to ("Fixed Performance Mode" to "Praktahin ang fixed performance mode sa pamamagitan ng Android power service."),
+        "adaptive_power" to ("Iwasan ang Adaptive Power Saver" to "Iwasan ang biglaang throttling mula sa adaptive power saver."),
+        "low_power_off" to ("Siguraduhing Hindi Nakaon ang Battery Saver" to "Alisin ang global low_power flag para stable ang clocks."),
+        "stay_awake_usb" to ("I-on ang Screen Habang Nag-char" to "Iwasan ang pagdim ng screen habang naka-connect sa power."),
+        "hwui_renderer" to ("HWUI Skiavk Renderer" to "Gamitin ang Vulkan bilang HWUI backend para sa UI rendering."),
+        "gpu_driver_opt" to ("I-on ang GPU Driver para sa Game" to "Pakana ang pagpipili ng update-able graphics driver."),
+        "hw_overlays" to ("SurfaceFlinger GPU Composition" to "Palit sa GPU SurfaceFlinger para sa screen composition."),
+        "shader_cache" to ("Skia GLES Multithreaded" to "Praktahin ang parallel drawing path para sa mahigpit na shaders."),
+        "phantom_procs" to ("Phantom Process Upper Limit 128" to "Iwasan ang biglaang pag-stop ng background processes."),
+        "cached_freezer" to ("Freeze ang Cached Apps" to "I-freeze ang naka-hold na apps para wastong CPU."),
+        "wifi_scan_throttle" to ("Iwasan ang Background Wi-Fi Scan" to "Iwasan ang unnecessary Wi-Fi re-scanning habang naglalaro."),
+        "ble_scan_off" to ("Iwasan ang Background BLE Scan" to "Iwasan ang awtomatikong BLE scan kapag naka-off ang Bluetooth."),
+        "thermal_status" to ("Normal na Thermal Status" to "Itakda ang thermalservice override-status sa 0 (normal)."),
+        "app_standby" to ("I-on ang App Standby" to "Limitahan ang background activity ng hindi madalas na gamit na apps."),
+        "storage_fstrim" to ("Storage TRIM Optimization" to "Isagawa ang idle maintenance trim sa internal flash storage."),
+        "art_dexopt_bg" to ("ART Background Dexopt" to "Isagawa ang Android background bytecode optimization job."),
+        "game_mode" to ("Per-Package Game Mode" to "Itakda ang Android Game Mode profile para sa target na game package."),
+        "game_overlay" to ("Game Resolution Downscale" to "Palain ang internal render scale ng laro (fps= ay aktibo sa Android 13+)."),
+        "compile_game" to ("ART Game Compile" to "Compile ang bytecode para sa single na game package para sa mas maginhawang loading.")
+    ),
+    "vi" to mapOf(
+        "anim_scale" to ("Tốc độ hoạt ảnh hệ thống" to "Tăng tốc cửa sổ chuyển đổi và hoạt ảnh hệ thống lên 0.5x."),
+        "refresh_rate" to ("Khóa tần số làm tươi cao" to "Đặt mức tối đa và tối thiểu màn hình thành 90 Hz."),
+        "pointer_speed" to ("Phản hồi con trỏ & chạm" to "Tăng độ phản hồi của con trỏ và tốc độ theo dõi chạm nhanh."),
+        "window_blur" to ("Tắt làm mờ cửa sổ" to "Giảm chi phí compositor bằng cách tắt làm mờ cấp cửa sổ."),
+        "fixed_perf" to ("Chế độ hiệu suất cố định" to "Bật chế độ hiệu suất cố định thông qua dịch vụ nguồn Android."),
+        "adaptive_power" to ("Tắt chế độ tiết kiệm năng lượng thích ứng" to "Ngăn chặn giảm tốc độ đột ngột từ chế độ tiết kiệm năng lượng thích ứng."),
+        "low_power_off" to ("Đảm bảo pin tiết kiệm tắt" to "Xóa cờ low_power toàn cục để giữ đồng hồ ổn định."),
+        "stay_awake_usb" to ("Giữ màn hình bật khi sạc" to "Ngăn màn hình tối dần khi đang kết nối nguồn."),
+        "hwui_renderer" to ("Trình kết xuất HWUI Skiavk" to "Sử dụng Vulkan làm backend HWUI cho kết xuất giao diện."),
+        "gpu_driver_opt" to ("Bật trình điều khiển GPU cho trò chơi" to "Cho phép chọn trình điều khiển đồ họa có thể cập nhật."),
+        "hw_overlays" to ("Hợp thành SurfaceFlinger GPU" to "Chuyển thành phần hình ảnh màn hình sang GPU SurfaceFlinger."),
+        "shader_cache" to ("Skia GLES đa luồng" to "Bật đường đi vẽ song song cho shader nặng."),
+        "phantom_procs" to ("Giới hạn tiến trình Phantom 128" to "Ngăn chặn các tiến trình nền bị đóng đột ngột."),
+        "cached_freezer" to ("Đóng băng ứng dụng đệm" to "Đóng băng các ứng dụng đang chờ để tiết kiệm CPU."),
+        "wifi_scan_throttle" to ("Giới hạn quét Wi-Fi nền" to "Giảm việc quét lại Wi-Fi không cần thiết khi chơi game."),
+        "ble_scan_off" to ("Tắt quét BLE nền" to "Dừng quét BLE tự động khi Bluetooth bị tắt."),
+        "thermal_status" to ("Trạng thái nhiệt độ bình thường" to "Đặt thermalservice override-status thành 0 (bình thường)."),
+        "app_standby" to ("Bật App Standby" to "Giới hạn hoạt động nền của các ứng dụng ít sử dụng."),
+        "storage_fstrim" to ("Tối ưu hóa TRIM bộ nhớ" to "Chạy dọn dẹp khối trống trên bộ nhớ flash nội bộ."),
+        "art_dexopt_bg" to ("Dịch vụ ART nền" to "Chạy công việc tối ưu hóa bytecode nền của Android."),
+        "game_mode" to ("Chế độ trò chơi theo gói" to "Đặt hồ sơ Android Game Mode cho gói trò chơi mục tiêu."),
+        "game_overlay" to ("Thu nhỏ độ phân giải trò chơi" to "Giảm tỷ lệ render nội bộ của trò chơi (fps= được kích hoạt trên Android 13+)."),
+        "compile_game" to ("Biên dịch trò chơi ART" to "Biên dịch bytecode cho một gói trò chơi duy nhất để tải mượt mà hơn.")
+    )
 )
 fun TweakItem.localizedCategory(langCode: String): String = when (langCode) {
 "id" -> categoryLabelId

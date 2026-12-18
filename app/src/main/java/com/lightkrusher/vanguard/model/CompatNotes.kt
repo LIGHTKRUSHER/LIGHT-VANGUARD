@@ -16,6 +16,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Algunas ROM (incluida ColorOS 12.1) restringen setprop gráficos por Shizuku sin root. Si Logs lo rechaza, déjalo por defecto."
                 "pt" -> "Algumas ROMs (incluindo ColorOS 12.1) restringem setprop gráficos via Shizuku sem root. Se rejeitado nos Logs, mantenha o padrão."
                 "ru" -> "Некоторые прошивки (включая ColorOS 12.1) блокируют графические setprop через Shizuku без root. При отказе в Logs оставьте стандарт."
+                "fil" -> "Nililimitahan ng ilang ROM (kasama ang ColorOS 12.1) ang graphics setprop sa non-root Shizuku. Kung tinanggihan sa Logs, panatilihin ang default."
+                "vi" -> "Một số ROM (bao gồm ColorOS 12.1) giới hạn setprop đồ họa qua Shizuku không root. Nếu bị từ chối trong Logs, hãy giữ mặc định."
                 else -> "Sebagian ROM (termasuk ColorOS 12.1) membatasi setprop grafis lewat Shizuku non-root. Jika ditolak di tab Logs, biarkan default."
             }
 
@@ -27,6 +29,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Los códigos service call de SurfaceFlinger varían según Android y SELinux suele bloquearlos sin root."
                 "pt" -> "Os códigos service call do SurfaceFlinger variam por versão do Android e costumam ser bloqueados pelo SELinux sem root."
                 "ru" -> "Коды service call SurfaceFlinger зависят от версии Android и часто блокируются SELinux в оболочке без root."
+                "fil" -> "Nag-iiba ang SurfaceFlinger service call code sa bawat bersyon ng Android at madalas itong hinaharang ng SELinux sa non-root shell."
+                "vi" -> "Mã service call của SurfaceFlinger thay đổi tùy phiên bản Android và thường bị SELinux chặn trên shell không root."
                 else -> "Perintah service call SurfaceFlinger berbeda di tiap versi Android dan sering ditolak SELinux pada shell non-root."
             }
 
@@ -38,6 +42,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "El soporte de thermalservice varía por fabricante. Si aparece ERR en Logs, la ROM bloquea el control térmico."
                 "pt" -> "O suporte a thermalservice varia por fabricante. Se aparecer ERR nos Logs, a ROM bloqueia o controle térmico."
                 "ru" -> "Поддержка thermalservice зависит от производителя. Если в Logs появляется ERR, прошивка блокирует термоконтроль."
+                "fil" -> "Nag-iiba ang suporta ng thermalservice sa bawat vendor. Kung lumabas ang ERR sa Logs, naka-lock sa ROM ang thermal control."
+                "vi" -> "Hỗ trợ thermalservice khác nhau tùy hãng. Nếu Logs hiện ERR, ROM đã khóa điều khiển nhiệt."
                 else -> "Dukungan thermalservice berbeda antar-vendor. Jika muncul ERR di tab Logs, berarti ROM mengunci kontrol termal."
             }
 
@@ -49,6 +55,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Efectivo en Android 12+ (este dispositivo es API $sdk). No es necesario en Android 11 o inferior."
                 "pt" -> "Efetivo no Android 12+ (este aparelho é API $sdk). Não é necessário no Android 11 ou inferior."
                 "ru" -> "Работает на Android 12+ (это устройство API $sdk). На Android 11 и ниже не требуется."
+                "fil" -> "Epektibo sa Android 12+ (ang device na ito ay API $sdk). Hindi kailangan sa Android 11 o mas mababa."
+                "vi" -> "Hiệu quả trên Android 12+ (thiết bị này là API $sdk). Không cần thiết trên Android 11 trở xuống."
                 else -> "Efektif di Android 12+ (perangkat ini API $sdk). Di Android 11 ke bawah pengaturan ini tidak diperlukan."
             }
 
@@ -60,6 +68,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Compatible con Android 12+ (este dispositivo es API $sdk) si el kernel habilita cgroup freezer."
                 "pt" -> "Compatível com Android 12+ (este aparelho é API $sdk) quando o kernel ativa cgroup freezer."
                 "ru" -> "Поддерживается на Android 12+ (это устройство API $sdk), если ядро включает cgroup freezer."
+                "fil" -> "Suportado sa Android 12+ (ang device na ito ay API $sdk) kapag naka-enable sa kernel ang cgroup freezer."
+                "vi" -> "Hỗ trợ trên Android 12+ (thiết bị này là API $sdk) khi kernel của ROM bật cgroup freezer."
                 else -> "Didukung pada Android 12+ (perangkat ini API $sdk) jika kernel ROM mengaktifkan cgroup freezer."
             }
 
@@ -72,6 +82,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "downscaleFactor requiere Android 12+ y el límite fps= requiere Android 13+ (este dispositivo es API $sdk). El interruptor externo usa com.mobile.legends; escribe otro paquete abajo y reinicia el juego."
                 "pt" -> "downscaleFactor exige Android 12+ e o limite fps= exige Android 13+ (este aparelho é API $sdk). A chave externa usa com.mobile.legends; informe outro pacote abaixo e reinicie o jogo."
                 "ru" -> "downscaleFactor требует Android 12+, а лимит fps= — Android 13+ (это устройство API $sdk). Внешний переключатель задаёт com.mobile.legends; для другой игры укажите пакет ниже и перезапустите её."
+                "fil" -> "Kailangan ng downscaleFactor ang Android 12+, at ang fps= cap ay Android 13+ (API $sdk ang device na ito). Para sa com.mobile.legends ang switch sa labas; ilagay sa ibaba ang ibang package ng laro at i-restart ito."
+                "vi" -> "downscaleFactor cần Android 12+, còn giới hạn fps= cần Android 13+ (thiết bị này là API $sdk). Công tắc ngoài áp dụng cho com.mobile.legends; nhập gói khác bên dưới rồi khởi động lại game."
                 else -> "downscaleFactor butuh Android 12+, sedangkan fps= butuh Android 13+ (perangkat ini API $sdk). Switch luar memakai com.mobile.legends; isi Paket game target di bawah untuk app lain lalu restart game."
             }
 
@@ -84,6 +96,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Requiere Android 12+ (este dispositivo es API $sdk). El interruptor externo usa com.mobile.legends; cambia el paquete abajo si lo necesitas."
                 "pt" -> "Exige Android 12+ (este aparelho é API $sdk). A chave externa usa com.mobile.legends; altere o pacote abaixo se precisar."
                 "ru" -> "Требуется Android 12+ (это устройство API $sdk). Внешний переключатель задаёт com.mobile.legends; при необходимости укажите другой пакет ниже."
+                "fil" -> "Kailangan ng Android 12+ (API $sdk ang device na ito). Nakatarget sa com.mobile.legends ang switch sa labas; maglagay ng ibang package sa ibaba kung kailangan."
+                "vi" -> "Cần Android 12+ (thiết bị này là API $sdk). Công tắc ngoài nhắm tới com.mobile.legends; nhập tên gói khác bên dưới nếu cần."
                 else -> "Butuh Android 12+ (perangkat ini API $sdk). Switch luar memakai com.mobile.legends; isi Paket game target di bawah untuk game lain."
             }
 
@@ -97,6 +111,8 @@ fun compatNoteFor(titleOrId: String, fallback: String, langCode: String = "id"):
                 "es" -> "Amplia compatibilidad en Android 8.0+ (este dispositivo es API $sdk) mediante permisos shell de Shizuku."
                 "pt" -> "Ampla compatibilidade no Android 8.0+ (este aparelho é API $sdk) via permissão shell do Shizuku."
                 "ru" -> "Широко совместимо на Android 8.0+ (это устройство API $sdk) через права shell Shizuku."
+                "fil" -> "Malawak ang compatibility sa Android 8.0+ (API $sdk ang device na ito) sa pamamagitan ng Shizuku shell permission."
+                "vi" -> "Tương thích rộng rãi trên Android 8.0+ (thiết bị này là API $sdk) thông qua quyền shell Shizuku."
                 else -> "Kompatibel luas di Android 8.0+ (perangkat ini API $sdk) lewat izin shell Shizuku."
             }
 

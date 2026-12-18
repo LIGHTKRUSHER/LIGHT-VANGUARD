@@ -3,14 +3,24 @@ name: Build APK
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish an APK release after a successful build
+        required: false
+        default: true
+        type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,24 +31,202 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 8.7
 
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Read app version
+        id: ver
+        run: |
+          VERSION=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
+
+      - name: Decode release keystore from secret (base64)
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release-keystore.jks"
+          echo "Keystore release didekode ke $RUNNER_TEMP/release-keystore.jks"
+
+      - name: Sign APK with release keystore
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_DIR"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          mkdir -p output
+          "$BUILD_TOOLS_DIR/zipalign" -f -p 4 "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk" output/aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks "$RUNNER_TEMP/release-keystore.jks" \
+            --ks-key-alias "$RELEASE_KEY_ALIAS" \
+            --ks-pass pass:"$RELEASE_KEYSTORE_PASSWORD" \
+            --key-pass pass:"$RELEASE_KEY_PASSWORD" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk" \
+            output/aligned.apk
+          rm -f output/aligned.apk output/*.idsig
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.0
-          path: LIGHT-Vanguard-v1.0.0.apk
+          name: LIGHT-Vanguard-apk
+          path: LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: LIGHT-Vanguard-apk
+          path: release
 
       - name: Publish Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: LIGHT Vanguard v1.0.0
-          files: LIGHT-Vanguard-v1.0.0.apk
-          
+          tag_name: v${{ needs.build.outputs.version }}
+          name: LIGHT Vanguard v${{ needs.build.outputs.version }}
+          body: |
+            ## LIGHT Vanguard ${{ needs.build.outputs.version }}
+
+            ### English
+            <!-- update-notes:en -->
+            - Added instant GitHub release checks, background notification alerts, and FCM release update triggers.
+            - Added in-app APK downloader with live progress and Shizuku / Android package installer support.
+            <!-- /update-notes:en -->
+            ### Indonesia
+            <!-- update-notes:id -->
+            - Menambahkan pengecekan rilis GitHub instan, notifikasi pembaruan latar belakang, dan pemicu update FCM.
+            - Menambahkan pengunduh APK di dalam aplikasi dengan progres langsung dan dukungan instalasi Shizuku / installer Android.
+            <!-- /update-notes:id -->
+            ### Filipino
+            <!-- update-notes:fil -->
+            - Nagdagdag ng agarang pag-check ng GitHub release, mga abiso sa background, at FCM update trigger.
+            - Nagdagdag ng in-app APK downloader na may live na progreso at suporta sa pag-install gamit ang Shizuku o Android installer.
+            <!-- /update-notes:fil -->
+            ### Tiếng Việt
+            <!-- update-notes:vi -->
+            - Bổ sung kiểm tra bản phát hành GitHub tức thì, thông báo nền và kích hoạt cập nhật qua FCM.
+            - Bổ sung trình tải APK trong ứng dụng kèm tiến trình trực tiếp và hỗ trợ cài đặt qua Shizuku / trình cài đặt Android.
+            <!-- /update-notes:vi -->
+            ### 日本語
+            <!-- update-notes:ja -->
+            - GitHub リリースの即時チェック、バックグラウンド通知、および FCM 更新トリガーを追加しました。
+            - アプリ内 APK ダウンローダー（進捗表示・Shizuku / Android インストーラー対応）を追加しました。
+            <!-- /update-notes:ja -->
+            ### 中文
+            <!-- update-notes:zh -->
+            - 新增即时检查 GitHub 版本、后台更新通知以及 FCM 发布更新触发机制。
+            - 新增应用内 APK 下载器，支持实时进度显示及 Shizuku / Android 官方安装器安装。
+            <!-- /update-notes:zh -->
+            ### Español
+            <!-- update-notes:es -->
+            - Se añadió comprobación instantánea de versiones en GitHub, alertas en segundo plano y disparador de actualización por FCM.
+            - Se añadió descargador APK integrado en la app con progreso en vivo e instalación mediante Shizuku o instalador de Android.
+            <!-- /update-notes:es -->
+            ### Português
+            <!-- update-notes:pt -->
+            - Adicionada verificação instantânea no GitHub Releases, alertas em segundo plano e gatilho de atualização via FCM.
+            - Adicionado downloader de APK no app com progresso em tempo real e suporte ao instalador via Shizuku ou Android.
+            <!-- /update-notes:pt -->
+            ### Русский
+            <!-- update-notes:ru -->
+            - Добавлена мгновенная проверка релизов GitHub, фоновые уведомления и триггер обновлений через FCM.
+            - Добавлен встроенный загрузчик APK с отображением прогресса и установкой через Shizuku или системный установщик Android.
+            <!-- /update-notes:ru -->
+          files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
+
+      - name: Check FCM configuration
+        id: fcm_check
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$FIREBASE_SA" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send FCM release notification
+        if: steps.fcm_check.outputs.enabled == 'true'
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          node - <<'EOF'
+          const crypto = require('crypto');
+
+          (async () => {
+            const sa = JSON.parse(process.env.FIREBASE_SA);
+            const now = Math.floor(Date.now() / 1000);
+            const b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+            const header = b64({ alg: 'RS256', typ: 'JWT' });
+            const claim = b64({
+              iss: sa.client_email,
+              scope: 'https://www.googleapis.com/auth/firebase.messaging',
+              aud: sa.token_uri || 'https://oauth2.googleapis.com/token',
+              iat: now,
+              exp: now + 3600,
+            });
+            const unsigned = `${header}.${claim}`;
+            const signer = crypto.createSign('RSA-SHA256');
+            signer.update(unsigned);
+            const signature = signer.sign(sa.private_key).toString('base64url');
+            const assertion = `${unsigned}.${signature}`;
+
+            const tokenRes = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                assertion,
+              }),
+            });
+            const tokenData = await tokenRes.json();
+            if (!tokenRes.ok || !tokenData.access_token) {
+              throw new Error(`OAuth token error (${tokenRes.status}): ${JSON.stringify(tokenData)}`);
+            }
+
+            const fcmRes = await fetch(
+              `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${tokenData.access_token}`,
+                  'Content-Type': 'application/json; charset=UTF-8',
+                },
+                body: JSON.stringify({
+                  message: {
+                    topic: 'vanguard_releases',
+                    android: { priority: 'HIGH' },
+                    data: {
+                      version: process.env.RELEASE_VERSION,
+                      type: 'release_update',
+                    },
+                  },
+                }),
+              }
+            );
+            const fcmBody = await fcmRes.text();
+            if (!fcmRes.ok) {
+              throw new Error(`FCM send error (${fcmRes.status}): ${fcmBody}`);
+            }
+            console.log('FCM notification sent:', fcmBody);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

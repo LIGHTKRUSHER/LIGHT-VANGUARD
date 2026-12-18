@@ -215,6 +215,8 @@ fun HomeScreen(
                 "es" -> "Guía rápida y notas Todo en Uno"
                 "pt" -> "Guia rápido e notas Tudo-em-Um"
                 "ru" -> "Краткая инструкция и заметки"
+                "fil" -> "Mabilisang Gabay at Mga Tala"
+                "vi" -> "Hướng dẫn nhanh & Ghi chú All-in-One"
                 else -> "Catatan Penggunaan & Fitur All-in-One"
             }
             val guideItems = when (langCode) {
@@ -253,6 +255,18 @@ fun HomeScreen(
                     "2. Нажмите Learn More на карточке, чтобы выбрать ручное значение (анимация 0.0x, Гц или пакет игры); кнопка Применить сама переведёт тумблер в ON.",
                     "3. Для игровых твиков (снижение разрешения / игровой режим) укажите пакет игры, примените и перезапустите игру.",
                     "4. Готово для All-in-One: профили и твики работают совместно, результат виден в Logs, а сброс доступен через Restore во вкладке System."
+                )
+                "fil" -> listOf(
+                    "1. Tiyaking aktibo ang Shizuku (berdeng badge sa itaas-kanan) bago mag-on ng anumang tweak.",
+                    "2. Pindutin ang Learn More sa anumang card para pumili ng custom value (0.0x animation, Hz, o target game package); awtomatikong mag-o-ON ang switch pagka-apply.",
+                    "3. Para sa per-game tweaks (Downscale / Game Mode), ilagay ang target package name, i-apply, at i-restart ang laro.",
+                    "4. Handa sa All-in-One: magkakasamang gumagana ang mga preset at multi-layer tweak — tingnan ang Logs para sa ROM support at gamitin ang Restore sa System."
+                )
+                "vi" -> listOf(
+                    "1. Đảm bảo Shizuku đang bật (huy hiệu xanh ở góc trên bên phải) trước khi bật tinh chỉnh.",
+                    "2. Chạm Tìm hiểu thêm trên thẻ để chọn giá trị thủ công (hoạt ảnh 0.0x, Hz hoặc gói trò chơi); nhấn Áp dụng sẽ tự động bật công tắc.",
+                    "3. Với tinh chỉnh theo từng game (Thu nhỏ độ phân giải / Chế độ trò chơi), hãy nhập tên gói mục tiêu, áp dụng rồi khởi động lại game.",
+                    "4. Sẵn sàng All-in-One: các cấu hình mẫu và tinh chỉnh đa lớp hoạt động cùng nhau — kiểm tra Logs và dùng Khôi phục trong tab Hệ thống khi cần hoàn tác."
                 )
                 else -> listOf(
                     "1. Pastikan status pojok kanan atas sudah Shizuku Ready sebelum mengaktifkan fitur.",
