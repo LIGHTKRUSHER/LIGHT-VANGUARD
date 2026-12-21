@@ -149,6 +149,18 @@ jobs:
             <!-- /update-notes:ru -->
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
+      - name: Publish Release to Telegram Group
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          GH_TOKEN: ${{ github.token }}
+          APP_NAME: LIGHT Vanguard
+          RELEASE_TAG: v${{ needs.build.outputs.version }}
+          REPO_SLUG: ${{ github.repository }}
+          APK_PATH: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
+        run: python3 .github/scripts/telegram_release.py
+
       - name: Check FCM configuration
         id: fcm_check
         env:
