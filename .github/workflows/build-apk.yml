@@ -164,7 +164,7 @@ jobs:
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
       - name: Publish Release to Telegram Group
-        if: steps.release_check.outputs.exists != 'true'
+        if: vars.TELEGRAM_AUTO == '1' && steps.release_check.outputs.exists != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
