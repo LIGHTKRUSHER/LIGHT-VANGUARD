@@ -10,12 +10,13 @@ interface VanguardBackend {
     fun getInstalledApps(): List<String>
     fun requestShizukuPermission()
     fun toggleTweak(id: String, active: Boolean): Boolean
-    fun applyPreset(preset: String): Set<String>
+    fun applyPreset(preset: String): Result<Set<String>>
     fun restoreAll(): Int
     fun exportPresetJson(profileName: String): String
     fun importPresetJson(rawJson: String): Result<Set<String>>
     fun clearLogs()
-    fun runShellCommand(command: String)
+    fun runShellCommand(command: String): Boolean
+    fun runShellCommandOutput(command: String): Result<String>
 }
 
 class StubVanguardBackend : VanguardBackend {
@@ -25,12 +26,15 @@ class StubVanguardBackend : VanguardBackend {
     override fun getInstalledApps(): List<String> = emptyList()
     override fun requestShizukuPermission() = Unit
     override fun toggleTweak(id: String, active: Boolean): Boolean = false
-    override fun applyPreset(preset: String): Set<String> = emptySet()
+    override fun applyPreset(preset: String): Result<Set<String>> =
+        Result.failure(IllegalStateException("Shizuku belum terhubung."))
     override fun restoreAll(): Int = 0
     override fun exportPresetJson(profileName: String): String =
         """{"app": "LIGHT Vanguard", "profile": "$profileName", "activeTweaks": []}"""
     override fun importPresetJson(rawJson: String): Result<Set<String>> =
         Result.failure(IllegalStateException("Shizuku belum terhubung."))
     override fun clearLogs() = Unit
-    override fun runShellCommand(command: String) = Unit
+    override fun runShellCommand(command: String): Boolean = false
+    override fun runShellCommandOutput(command: String): Result<String> =
+        Result.failure(IllegalStateException("Shizuku belum terhubung."))
 }
