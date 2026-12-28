@@ -31,7 +31,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.7
+          gradle-version: 9.6.1
 
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
@@ -115,52 +115,41 @@ jobs:
           tag_name: v${{ needs.build.outputs.version }}
           name: LIGHT Vanguard v${{ needs.build.outputs.version }}
           body: |
-            ## LIGHT Vanguard ${{ needs.build.outputs.version }}
-
-            ### English
             <!-- update-notes:en -->
-            - Added instant GitHub release checks, background notification alerts, and FCM release update triggers.
-            - Added in-app APK downloader with live progress and Shizuku / Android package installer support.
+            - Upgraded to Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, and Compose BOM 2026.12.00.
+            - Updated AndroidX Core 1.20.0, Activity Compose 1.13.1, and compileSdk/targetSdk 37 for latest Android compatibility.
             <!-- /update-notes:en -->
-            ### Indonesia
             <!-- update-notes:id -->
-            - Menambahkan pengecekan rilis GitHub instan, notifikasi pembaruan latar belakang, dan pemicu update FCM.
-            - Menambahkan pengunduh APK di dalam aplikasi dengan progres langsung dan dukungan instalasi Shizuku / installer Android.
+            - Upgrade ke Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, dan Compose BOM 2026.12.00.
+            - Memperbarui AndroidX Core 1.20.0, Activity Compose 1.13.1, serta compileSdk/targetSdk 37 untuk kompatibilitas Android terbaru.
             <!-- /update-notes:id -->
-            ### Filipino
             <!-- update-notes:fil -->
-            - Nagdagdag ng agarang pag-check ng GitHub release, mga abiso sa background, at FCM update trigger.
-            - Nagdagdag ng in-app APK downloader na may live na progreso at suporta sa pag-install gamit ang Shizuku o Android installer.
+            - Nag-upgrade sa Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, at Compose BOM 2026.12.00.
+            - Na-update ang AndroidX Core 1.20.0, Activity Compose 1.13.1, at compileSdk/targetSdk 37 para sa pinakabagong Android compatibility.
             <!-- /update-notes:fil -->
-            ### Tiếng Việt
             <!-- update-notes:vi -->
-            - Bổ sung kiểm tra bản phát hành GitHub tức thì, thông báo nền và kích hoạt cập nhật qua FCM.
-            - Bổ sung trình tải APK trong ứng dụng kèm tiến trình trực tiếp và hỗ trợ cài đặt qua Shizuku / trình cài đặt Android.
+            - Nâng cấp lên Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 và Compose BOM 2026.12.00.
+            - Cập nhật AndroidX Core 1.20.0, Activity Compose 1.13.1 và compileSdk/targetSdk 37 để tương thích Android mới nhất.
             <!-- /update-notes:vi -->
-            ### 日本語
             <!-- update-notes:ja -->
-            - GitHub リリースの即時チェック、バックグラウンド通知、および FCM 更新トリガーを追加しました。
-            - アプリ内 APK ダウンローダー（進捗表示・Shizuku / Android インストーラー対応）を追加しました。
+            - Android Gradle Plugin 9.5.3、Gradle 9.6.1、Kotlin 2.5.0、Compose BOM 2026.12.00 にアップグレードしました。
+            - AndroidX Core 1.20.0、Activity Compose 1.13.1、compileSdk/targetSdk 37 を更新し、最新 Android への対応を改善しました。
             <!-- /update-notes:ja -->
-            ### 中文
             <!-- update-notes:zh -->
-            - 新增即时检查 GitHub 版本、后台更新通知以及 FCM 发布更新触发机制。
-            - 新增应用内 APK 下载器，支持实时进度显示及 Shizuku / Android 官方安装器安装。
+            - 升级至 Android Gradle Plugin 9.5.3、Gradle 9.6.1、Kotlin 2.5.0 与 Compose BOM 2026.12.00。
+            - 更新 AndroidX Core 1.20.0、Activity Compose 1.13.1 及 compileSdk/targetSdk 37，适配最新 Android 版本。
             <!-- /update-notes:zh -->
-            ### Español
             <!-- update-notes:es -->
-            - Se añadió comprobación instantánea de versiones en GitHub, alertas en segundo plano y disparador de actualización por FCM.
-            - Se añadió descargador APK integrado en la app con progreso en vivo e instalación mediante Shizuku o instalador de Android.
+            - Actualizado a Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 y Compose BOM 2026.12.00.
+            - Se actualizó AndroidX Core 1.20.0, Activity Compose 1.13.1 y compileSdk/targetSdk 37 para compatibilidad con el Android más reciente.
             <!-- /update-notes:es -->
-            ### Português
             <!-- update-notes:pt -->
-            - Adicionada verificação instantânea no GitHub Releases, alertas em segundo plano e gatilho de atualização via FCM.
-            - Adicionado downloader de APK no app com progresso em tempo real e suporte ao instalador via Shizuku ou Android.
+            - Atualizado para Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 e Compose BOM 2026.12.00.
+            - Atualizado AndroidX Core 1.20.0, Activity Compose 1.13.1 e compileSdk/targetSdk 37 para compatibilidade com o Android mais recente.
             <!-- /update-notes:pt -->
-            ### Русский
             <!-- update-notes:ru -->
-            - Добавлена мгновенная проверка релизов GitHub, фоновые уведомления и триггер обновлений через FCM.
-            - Добавлен встроенный загрузчик APK с отображением прогресса и установкой через Shizuku или системный установщик Android.
+            - Обновлено до Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 и Compose BOM 2026.12.00.
+            - Обновлены AndroidX Core 1.20.0, Activity Compose 1.13.1 и compileSdk/targetSdk 37 для совместимости с новейшей версией Android.
             <!-- /update-notes:ru -->
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
