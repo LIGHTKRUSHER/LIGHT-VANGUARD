@@ -117,39 +117,39 @@ jobs:
           body: |
             <!-- update-notes:en -->
             - Upgraded to Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, and Compose BOM 2026.12.00.
-            - Updated AndroidX Core 1.20.0, Activity Compose 1.13.1, and compileSdk/targetSdk 37 for latest Android compatibility.
+            - Updated AndroidX Core 1.20.0, Activity Compose 1.13.1, and compileSdk 37.1/targetSdk 37 for latest Android compatibility.
             <!-- /update-notes:en -->
             <!-- update-notes:id -->
             - Upgrade ke Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, dan Compose BOM 2026.12.00.
-            - Memperbarui AndroidX Core 1.20.0, Activity Compose 1.13.1, serta compileSdk/targetSdk 37 untuk kompatibilitas Android terbaru.
+            - Memperbarui AndroidX Core 1.20.0, Activity Compose 1.13.1, serta compileSdk 37.1/targetSdk 37 untuk kompatibilitas Android terbaru.
             <!-- /update-notes:id -->
             <!-- update-notes:fil -->
             - Nag-upgrade sa Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0, at Compose BOM 2026.12.00.
-            - Na-update ang AndroidX Core 1.20.0, Activity Compose 1.13.1, at compileSdk/targetSdk 37 para sa pinakabagong Android compatibility.
+            - Na-update ang AndroidX Core 1.20.0, Activity Compose 1.13.1, at compileSdk 37.1/targetSdk 37 para sa pinakabagong Android compatibility.
             <!-- /update-notes:fil -->
             <!-- update-notes:vi -->
             - Nâng cấp lên Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 và Compose BOM 2026.12.00.
-            - Cập nhật AndroidX Core 1.20.0, Activity Compose 1.13.1 và compileSdk/targetSdk 37 để tương thích Android mới nhất.
+            - Cập nhật AndroidX Core 1.20.0, Activity Compose 1.13.1 và compileSdk 37.1/targetSdk 37 để tương thích Android mới nhất.
             <!-- /update-notes:vi -->
             <!-- update-notes:ja -->
             - Android Gradle Plugin 9.5.3、Gradle 9.6.1、Kotlin 2.5.0、Compose BOM 2026.12.00 にアップグレードしました。
-            - AndroidX Core 1.20.0、Activity Compose 1.13.1、compileSdk/targetSdk 37 を更新し、最新 Android への対応を改善しました。
+            - AndroidX Core 1.20.0、Activity Compose 1.13.1、compileSdk 37.1/targetSdk 37 を更新し、最新 Android への対応を改善しました。
             <!-- /update-notes:ja -->
             <!-- update-notes:zh -->
             - 升级至 Android Gradle Plugin 9.5.3、Gradle 9.6.1、Kotlin 2.5.0 与 Compose BOM 2026.12.00。
-            - 更新 AndroidX Core 1.20.0、Activity Compose 1.13.1 及 compileSdk/targetSdk 37，适配最新 Android 版本。
+            - 更新 AndroidX Core 1.20.0、Activity Compose 1.13.1 及 compileSdk 37.1/targetSdk 37，适配最新 Android 版本。
             <!-- /update-notes:zh -->
             <!-- update-notes:es -->
             - Actualizado a Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 y Compose BOM 2026.12.00.
-            - Se actualizó AndroidX Core 1.20.0, Activity Compose 1.13.1 y compileSdk/targetSdk 37 para compatibilidad con el Android más reciente.
+            - Se actualizó AndroidX Core 1.20.0, Activity Compose 1.13.1 y compileSdk 37.1/targetSdk 37 para compatibilidad con el Android más reciente.
             <!-- /update-notes:es -->
             <!-- update-notes:pt -->
             - Atualizado para Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 e Compose BOM 2026.12.00.
-            - Atualizado AndroidX Core 1.20.0, Activity Compose 1.13.1 e compileSdk/targetSdk 37 para compatibilidade com o Android mais recente.
+            - Atualizado AndroidX Core 1.20.0, Activity Compose 1.13.1 e compileSdk 37.1/targetSdk 37 para compatibilidade com o Android mais recente.
             <!-- /update-notes:pt -->
             <!-- update-notes:ru -->
             - Обновлено до Android Gradle Plugin 9.5.3, Gradle 9.6.1, Kotlin 2.5.0 и Compose BOM 2026.12.00.
-            - Обновлены AndroidX Core 1.20.0, Activity Compose 1.13.1 и compileSdk/targetSdk 37 для совместимости с новейшей версией Android.
+            - Обновлены AndroidX Core 1.20.0, Activity Compose 1.13.1 и compileSdk 37.1/targetSdk 37 для совместимости с новейшей версией Android.
             <!-- /update-notes:ru -->
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
