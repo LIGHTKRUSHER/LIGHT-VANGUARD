@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Serves a plugin's webroot over virtual hosts (plugin.local / mui.kernelsu.org) and provides
- * the virtual /internal/* assets, mirroring AxManager's AxPathHandler + AxWebLoader.
+ * the virtual internal assets, mirroring AxManager's AxPathHandler + AxWebLoader.
  */
 class WebAssets(
     private val context: Context,
