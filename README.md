@@ -5,6 +5,7 @@
 - Game Lab, Game Engine, Sensitivity Engine, System & Network tools, Visual UI options, and Xposed Shell screen in one app.
 - Safety guard, compatibility notes, restore/backup support, and detailed activity logs.
 - Built-in release update checker with GitHub release checks, background notifications, FCM push updates, and an in-app APK downloader/installer.
+- Lab Plugin (Plugin Hub) on the Home screen: install plugin ZIPs from any developer with customize.sh at install time, live terminal log, enable/disable, action, re-ignite, uninstall, WebUI with ksu/Axeron bridges, and a pinned "Vanguard Plugins" shortcut with its own icon.
 - Community & official links: [Telegram Community](https://t.me/lightkrushercommunity), [MagiskModule Author Page](https://www.magiskmodule.com/author/lightkrusher), [GitHub](https://github.com/LIGHTKRUSHER).
 
 ## Supported Devices
