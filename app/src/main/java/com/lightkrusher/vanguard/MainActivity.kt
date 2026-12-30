@@ -1,15 +1,19 @@
 package com.lightkrusher.vanguard
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -57,6 +61,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import com.lightkrusher.vanguard.data.ShizukuVanguardBackend
 import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
@@ -112,9 +117,13 @@ class MainActivity : ComponentActivity() {
     private val resumeTick = mutableIntStateOf(0)
     private val forceUpdateTick = mutableIntStateOf(0)
 
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         schedulePeriodicUpdateCheck(this)
+        window.decorView.post { maybeRequestNotificationPermissionOnce() }
         runCatching { FirebaseMessaging.getInstance().subscribeToTopic("vanguard_releases") }
         if (intent?.hasExtra(EXTRA_OPEN_UPDATE_VERSION) == true) {
             forceUpdateTick.intValue += 1
@@ -141,6 +150,23 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         VanguardOverlayController.syncAll(this)
         resumeTick.intValue += 1
+    }
+
+    /**
+     * Asks for the Android 13+ notification permission once on first launch so FCM release
+     * alerts are never missed. Users can still re-enable it later from About.
+     */
+    private fun maybeRequestNotificationPermissionOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        ) return
+        val prefs = getSharedPreferences("vanguard_prefs", MODE_PRIVATE)
+        if (prefs.getBoolean("vg_notif_permission_asked", false)) return
+        prefs.edit().putBoolean("vg_notif_permission_asked", true).apply()
+        runCatching {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 }
 

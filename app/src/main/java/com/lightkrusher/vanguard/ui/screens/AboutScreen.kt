@@ -61,6 +61,7 @@ import com.lightkrusher.vanguard.update.canPostUpdateNotifications
 import com.lightkrusher.vanguard.update.checkLatestRelease
 import com.lightkrusher.vanguard.update.logUpdateCheckFailure
 import com.lightkrusher.vanguard.update.saveUpdateCheckTime
+import com.lightkrusher.vanguard.update.UpdateNotifications
 import com.lightkrusher.vanguard.update.updateCheckUiCopy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -287,6 +288,37 @@ fun AboutScreen(
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
+                    }
+                }
+
+                if (alertsEnabled) {
+                    OutlinedButton(
+                        onClick = {
+                            val sent = UpdateNotifications.showTestUpdateNotification(context, versionName, effLang)
+                            alertsEnabled = canPostUpdateNotifications(context)
+                            statusIsError = !sent
+                            statusText = if (sent) copy.testNotifSent else copy.alertsPrompt
+                        },
+                        border = BorderStroke(1.dp, colors.accent),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("test_update_notification_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Notifications,
+                            contentDescription = null,
+                            tint = colors.accent,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.size(6.dp))
+                        Text(
+                            text = copy.testNotifBtn,
+                            fontSize = 12.sp,
+                            color = colors.accent,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
                 }
             }

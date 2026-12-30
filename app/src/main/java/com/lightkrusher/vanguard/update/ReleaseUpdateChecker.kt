@@ -1,9 +1,7 @@
 package com.lightkrusher.vanguard.update
 
 import android.Manifest
-import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.app.job.JobInfo
 import android.app.job.JobScheduler
 import android.content.ComponentName
@@ -12,10 +10,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
-import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import com.lightkrusher.vanguard.MainActivity
 import com.lightkrusher.vanguard.R
 import com.lightkrusher.vanguard.i18n.resolveEffectiveLang
 import kotlinx.coroutines.Dispatchers
@@ -61,7 +57,11 @@ internal data class UpdateCheckUiCopy(
     val enableAlertsBtn: String,
     val notifChannelName: String,
     val notifTitle: String,
-    val notifBody: String
+    val notifBody: String,
+    val testNotifBtn: String,
+    val testNotifTitle: String,
+    val testNotifBody: String,
+    val testNotifSent: String
 )
 
 internal fun updateDialogCopy(language: String): UpdateDialogCopy = when (language) {
@@ -188,7 +188,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Aktifkan",
         notifChannelName = "Pembaruan Aplikasi",
         notifTitle = "LIGHT Vanguard v%s tersedia",
-        notifBody = "Ketuk untuk melihat catatan rilis dan mengunduh APK terbaru."
+        notifBody = "Ketuk untuk melihat catatan rilis dan mengunduh APK terbaru.",
+        testNotifBtn = "Tes Notifikasi",
+        testNotifTitle = "Tes notifikasi LIGHT Vanguard v%s",
+        testNotifBody = "Notifikasi muncul! Ikon APK asli dan push update sudah aktif.",
+        testNotifSent = "Notifikasi tes dikirim — cek panel notifikasi."
     )
     "fil" -> UpdateCheckUiCopy(
         sectionTitle = "Mga Update sa GitHub Release",
@@ -202,7 +206,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "I-enable",
         notifChannelName = "Mga Update ng App",
         notifTitle = "May LIGHT Vanguard v%s na",
-        notifBody = "I-tap para makita ang release notes at ma-download ang bagong APK."
+        notifBody = "I-tap para makita ang release notes at ma-download ang bagong APK.",
+        testNotifBtn = "Subukan ang Notification",
+        testNotifTitle = "Test notification ng LIGHT Vanguard v%s",
+        testNotifBody = "Lumabas ang notification! Aktibo na ang totoong APK icon at update push.",
+        testNotifSent = "Naipadala ang test notification — tingnan ang notification panel."
     )
     "vi" -> UpdateCheckUiCopy(
         sectionTitle = "Cập nhật GitHub Release",
@@ -216,7 +224,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Bật",
         notifChannelName = "Cập nhật ứng dụng",
         notifTitle = "Đã có LIGHT Vanguard v%s",
-        notifBody = "Nhấn để xem ghi chú phát hành và tải APK mới nhất."
+        notifBody = "Nhấn để xem ghi chú phát hành và tải APK mới nhất.",
+        testNotifBtn = "Thử thông báo",
+        testNotifTitle = "Thử thông báo LIGHT Vanguard v%s",
+        testNotifBody = "Thông báo đã hiển thị! Biểu tượng APK gốc và push cập nhật đã hoạt động.",
+        testNotifSent = "Đã gửi thông báo thử — kiểm tra bảng thông báo."
     )
     "ja" -> UpdateCheckUiCopy(
         sectionTitle = "GitHub リリース更新",
@@ -230,7 +242,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "許可する",
         notifChannelName = "アプリの更新",
         notifTitle = "LIGHT Vanguard v%s が利用可能",
-        notifBody = "タップして更新内容を確認し、最新 APK をダウンロードします。"
+        notifBody = "タップして更新内容を確認し、最新 APK をダウンロードします。",
+        testNotifBtn = "通知をテスト",
+        testNotifTitle = "LIGHT Vanguard v%s 通知テスト",
+        testNotifBody = "通知が表示されました！APK 本来のアイコンと更新プッシュが有効です。",
+        testNotifSent = "テスト通知を送信しました — 通知パネルを確認してください。"
     )
     "zh" -> UpdateCheckUiCopy(
         sectionTitle = "GitHub 版本更新",
@@ -244,7 +260,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "开启通知",
         notifChannelName = "应用更新",
         notifTitle = "LIGHT Vanguard v%s 已发布",
-        notifBody = "点击查看更新说明并下载最新 APK。"
+        notifBody = "点击查看更新说明并下载最新 APK。",
+        testNotifBtn = "测试通知",
+        testNotifTitle = "LIGHT Vanguard v%s 通知测试",
+        testNotifBody = "通知已显示！原始 APK 图标和更新推送已启用。",
+        testNotifSent = "测试通知已发送 — 请查看通知面板。"
     )
     "es" -> UpdateCheckUiCopy(
         sectionTitle = "Actualizaciones de GitHub",
@@ -258,7 +278,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Activar",
         notifChannelName = "Actualizaciones",
         notifTitle = "LIGHT Vanguard v%s disponible",
-        notifBody = "Toca para ver las novedades y descargar el último APK."
+        notifBody = "Toca para ver las novedades y descargar el último APK.",
+        testNotifBtn = "Probar notificación",
+        testNotifTitle = "Notificación de prueba LIGHT Vanguard v%s",
+        testNotifBody = "¡Notificación visible! El icono real de la APK y las alertas push están activas.",
+        testNotifSent = "Notificación de prueba enviada: revisa el panel de notificaciones."
     )
     "pt" -> UpdateCheckUiCopy(
         sectionTitle = "Atualizações do GitHub",
@@ -272,7 +296,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Ativar",
         notifChannelName = "Atualizações do app",
         notifTitle = "LIGHT Vanguard v%s disponível",
-        notifBody = "Toque para ver as novidades e baixar o APK mais recente."
+        notifBody = "Toque para ver as novidades e baixar o APK mais recente.",
+        testNotifBtn = "Testar notificação",
+        testNotifTitle = "Notificação de teste LIGHT Vanguard v%s",
+        testNotifBody = "Notificação visível! O ícone real do APK e os alertas push estão ativos.",
+        testNotifSent = "Notificação de teste enviada — confira o painel de notificações."
     )
     "ru" -> UpdateCheckUiCopy(
         sectionTitle = "Обновления GitHub Release",
@@ -286,7 +314,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Включить",
         notifChannelName = "Обновления приложения",
         notifTitle = "Доступен LIGHT Vanguard v%s",
-        notifBody = "Нажмите, чтобы посмотреть список изменений и скачать новый APK."
+        notifBody = "Нажмите, чтобы посмотреть список изменений и скачать новый APK.",
+        testNotifBtn = "Проверить уведомления",
+        testNotifTitle = "Тестовое уведомление LIGHT Vanguard v%s",
+        testNotifBody = "Уведомление отображается! Настоящая иконка APK и push-обновления работают.",
+        testNotifSent = "Тестовое уведомление отправлено — проверьте панель уведомлений."
     )
     else -> UpdateCheckUiCopy(
         sectionTitle = "GitHub Release Updates",
@@ -300,7 +332,11 @@ internal fun updateCheckUiCopy(language: String): UpdateCheckUiCopy = when (lang
         enableAlertsBtn = "Enable",
         notifChannelName = "App Updates",
         notifTitle = "LIGHT Vanguard v%s available",
-        notifBody = "Tap to view release notes and download the latest APK."
+        notifBody = "Tap to view release notes and download the latest APK.",
+        testNotifBtn = "Test Notification",
+        testNotifTitle = "LIGHT Vanguard v%s test notification",
+        testNotifBody = "Notification is visible! Real APK icon and update push are active.",
+        testNotifSent = "Test notification sent — check your notification panel."
     )
 }
 
@@ -404,8 +440,6 @@ internal fun logUpdateCheckFailure(error: Exception) {
 internal const val RESUME_RECHECK_INTERVAL_MS = 15_000L
 private const val BACKGROUND_CHECK_INTERVAL_MS = 15 * 60 * 1000L
 private const val JOB_ID_UPDATE_CHECK = 1040
-private const val UPDATE_CHANNEL_ID = "vanguard_updates"
-private const val UPDATE_NOTIFICATION_ID = 1041
 internal const val EXTRA_OPEN_UPDATE_VERSION = "vg_open_update_version"
 
 internal fun shouldCheckOnResume(context: Context, now: Long = System.currentTimeMillis()): Boolean {
@@ -448,41 +482,8 @@ internal fun showUpdateNotificationIfPermitted(
     val resolvedLang = language ?: resolveEffectiveLang(prefs.getString("vg_lang", "auto") ?: "auto")
     val copy = updateCheckUiCopy(resolvedLang)
 
-    val manager = context.getSystemService(NotificationManager::class.java) ?: return
-    val channel = NotificationChannel(
-        UPDATE_CHANNEL_ID,
-        copy.notifChannelName,
-        NotificationManager.IMPORTANCE_DEFAULT
-    )
-    manager.createNotificationChannel(channel)
-
-    val launchIntent = Intent(context, MainActivity::class.java).apply {
-        flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-            Intent.FLAG_ACTIVITY_CLEAR_TOP or
-            Intent.FLAG_ACTIVITY_SINGLE_TOP
-        putExtra(EXTRA_OPEN_UPDATE_VERSION, release.version)
-    }
-    val pendingIntent = PendingIntent.getActivity(
-        context,
-        UPDATE_NOTIFICATION_ID,
-        launchIntent,
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-    )
-
-    val notification = NotificationCompat.Builder(context, UPDATE_CHANNEL_ID)
-        .setSmallIcon(R.drawable.ic_update_notif)
-        .setContentTitle(copy.notifTitle.replace("%s", release.version))
-        .setContentText(copy.notifBody)
-        .setStyle(NotificationCompat.BigTextStyle().bigText(copy.notifBody))
-        .setAutoCancel(true)
-        .setContentIntent(pendingIntent)
-        .build()
-
-    runCatching {
-        manager.notify(UPDATE_NOTIFICATION_ID, notification)
+    if (UpdateNotifications.notifyUpdate(context, release, copy)) {
         prefs.edit().putString("vg_notified_update_version", release.version).apply()
-    }.onFailure {
-        Log.w("VanguardUpdate", "Could not post update notification", it)
     }
 }
 

@@ -116,58 +116,58 @@ jobs:
           name: LIGHT Vanguard v${{ needs.build.outputs.version }}
           body: |
             <!-- update-notes:en -->
-            - Added Lab Plugin (Plugin Hub) on the Home screen: install plugin ZIPs from any developer with customize.sh running during install and a full-screen live terminal log.
-            - Plugin controls: enable/disable, action, re-ignite (post-fs-data + service), uninstall, and full-screen AxManager-style WebUI with ksu/Axeron bridges.
-            - Pinned "Vanguard Plugins" shortcut with its own icon opens a standalone Plugin Manager.
-            - Improved localization across 9 languages.
+            - FCM update notifications now show the real LIGHT Vanguard app icon (large icon), a monochrome PNG status-bar icon, and the brand accent color.
+            - Notification permission is requested once on first launch so new release alerts are never missed; it can still be enabled from About.
+            - Added a "Test Notification" button in About to verify update notifications instantly.
+            - Improved reliability of background release notifications and the built-in APK update flow.
             <!-- /update-notes:en -->
             <!-- update-notes:id -->
-            - Menambahkan Lab Plugin (Plugin Hub) di Beranda: install ZIP plugin dari developer mana pun, customize.sh jalan saat install dengan log terminal live layar penuh.
-            - Kontrol plugin: aktif/nonaktif, aksi, re-ignite (post-fs-data + service), hapus, dan WebUI full-screen ala AxManager dengan bridge ksu/Axeron.
-            - Pintasan "Vanguard Plugins" dengan ikon sendiri membuka Plugin Manager terpisah.
-            - Peningkatan lokalisasi 9 bahasa.
+            - Notifikasi update FCM sekarang tampil dengan ikon aplikasi LIGHT Vanguard asli (large icon), ikon status bar PNG monokrom, dan warna aksen brand.
+            - Izin notifikasi diminta sekali saat pertama buka agar info rilis baru tidak terlewat; tetap bisa diaktifkan dari About.
+            - Tombol "Tes Notifikasi" di About untuk langsung memastikan notifikasi update berfungsi.
+            - Peningkatan keandalan notifikasi rilis latar belakang dan alur update APK bawaan.
             <!-- /update-notes:id -->
             <!-- update-notes:fil -->
-            - Nagdagdag ng Lab Plugin (Plugin Hub) sa Home screen: mag-install ng plugin ZIP mula sa kahit anong developer, tumatakbo ang customize.sh habis install na may full-screen live terminal log.
-            - Mga kontrol ng plugin: enable/disable, action, re-ignite (post-fs-data + service), uninstall, at full-screen na WebUI na parang AxManager na may ksu/Axeron bridges.
-            - Naka-pin na "Vanguard Plugins" shortcut na may sariling icon na nagbubukas ng standalone Plugin Manager.
-            - Pinabuting localization sa 9 na wika.
+            - Ang mga FCM update notification ay gumagamit na ng totoong LIGHT Vanguard app icon (large icon), monochrome PNG status-bar icon, at brand accent color.
+            - Hihingin nang isang beses ang notification permission sa unang pagbukas para hindi makaligtaan ang mga bagong release alert; maaari pa ring i-enable sa About.
+            - Nagdagdag ng "Test Notification" button sa About para agad masubukan ang update notifications.
+            - Mas pinahusay ang reliability ng background release notifications at built-in APK update flow.
             <!-- /update-notes:fil -->
             <!-- update-notes:vi -->
-            - Thêm Lab Plugin (Plugin Hub) trên màn hình Trang chủ: cài ZIP plugin từ bất kỳ nhà phát triển nào, customize.sh chạy khi cài với nhật ký terminal trực tiếp toàn màn hình.
-            - Điều khiển plugin: bật/tắt, hành động, re-ignite (post-fs-data + service), gỡ cài đặt và WebUI toàn màn hình kiểu AxManager với cầu ksu/Axeron.
-            - Lối tắt "Vanguard Plugins" được ghim với biểu tượng riêng mở Plugin Manager độc lập.
-            - Cải thiện bản địa hóa cho 9 ngôn ngữ.
+            - Thông báo cập nhật FCM giờ hiển thị biểu tượng ứng dụng LIGHT Vanguard thật (large icon), biểu tượng thanh trạng thái PNG đơn sắc và màu nhấn thương hiệu.
+            - Quyền thông báo được hỏi một lần khi mở lần đầu để không bỏ lỡ thông báo phát hành mới; vẫn có thể bật lại trong About.
+            - Thêm nút "Thử thông báo" trong About để kiểm tra thông báo cập nhật ngay lập tức.
+            - Cải thiện độ tin cậy của thông báo phát hành nền và luồng cập nhật APK tích hợp.
             <!-- /update-notes:vi -->
             <!-- update-notes:ja -->
-            - ホーム画面に Lab Plugin（Plugin Hub）を追加：任意の開発者の ZIP プラグインをインストールでき、customize.sh がインストール時に実行され、全画面のライブログを表示します。
-            - プラグイン操作：有効/無効、アクション、re-ignite（post-fs-data + service）、削除、ksu/Axeron ブリッジ付きの AxManager 風フルスクリーン WebUI。
-            - 専用アイコンの「Vanguard Plugins」ショートカットから独立した Plugin Manager を開けます。
-            - 9 言語のローカライゼーションを改善。
+            - FCM 更新通知で実際の LIGHT Vanguard アプリアイコン（ラージアイコン）、モノクロ PNG のステータスバーアイコン、ブランドアクセントカラーが表示されるようになりました。
+            - 初回起動時に通知権限を一度だけ要求し、新しいリリース通知を逃さないようにしました（About からも有効化可能）。
+            - About に「通知をテスト」ボタンを追加し、更新通知をすぐ確認できます。
+            - バックグラウンドのリリース通知と内蔵 APK 更新フローの信頼性を向上しました。
             <!-- /update-notes:ja -->
             <!-- update-notes:zh -->
-            - 在主屏幕新增 Lab Plugin（Plugin Hub）：可安装任意开发者提供的 ZIP 插件，安装时运行 customize.sh 并显示全屏实时终端日志。
-            - 插件控制：启用/停用、操作、re-ignite（post-fs-data + service）、卸载，以及带 ksu/Axeron 桥接的 AxManager 风格全屏 WebUI。
-            - 固定“Vanguard Plugins”快捷方式（独立图标）可打开独立的 Plugin Manager。
-            - 改进 9 种语言本地化。
+            - FCM 更新通知现在显示真实的 LIGHT Vanguard 应用图标（大图标）、单色 PNG 状态栏图标和品牌强调色。
+            - 首次启动时请求一次通知权限，避免错过新版本发布提醒；仍可在 About 中重新开启。
+            - 在 About 中新增“测试通知”按钮，可立即验证更新通知。
+            - 改进后台版本通知与内置 APK 更新流程的可靠性。
             <!-- /update-notes:zh -->
             <!-- update-notes:es -->
-            - Se añadió Lab Plugin (Plugin Hub) en la pantalla de inicio: instala ZIP de plugins de cualquier desarrollador, customize.sh se ejecuta al instalar con registro de terminal en vivo a pantalla completa.
-            - Controles de plugin: activar/desactivar, acción, re-ignite (post-fs-data + service), desinstalar y WebUI a pantalla completa estilo AxManager con puentes ksu/Axeron.
-            - Acceso directo fijado "Vanguard Plugins" con icono propio que abre un Plugin Manager independiente.
-            - Localización mejorada en 9 idiomas.
+            - Las notificaciones de actualización FCM ahora muestran el icono real de la app LIGHT Vanguard (icono grande), un icono monocromo PNG en la barra de estado y el color de acento de la marca.
+            - El permiso de notificaciones se solicita una vez al primer inicio para no perder avisos de nuevas versiones; sigue disponible en Acerca de.
+            - Se añadió un botón "Probar notificación" en Acerca de para verificar las notificaciones al instante.
+            - Mejorada la fiabilidad de las notificaciones de lanzamiento en segundo plano y del flujo de actualización APK integrado.
             <!-- /update-notes:es -->
             <!-- update-notes:pt -->
-            - Adicionado Lab Plugin (Plugin Hub) na tela inicial: instale ZIPs de plugins de qualquer desenvolvedor, customize.sh roda na instalação com log de terminal ao vivo em tela cheia.
-            - Controles de plugin: ativar/desativar, ação, re-ignite (post-fs-data + service), desinstalar e WebUI em tela cheia no estilo AxManager com pontes ksu/Axeron.
-            - Atalho fixado "Vanguard Plugins" com ícone próprio que abre um Plugin Manager independente.
-            - Localização aprimorada em 9 idiomas.
+            - As notificações de atualização FCM agora exibem o ícone real do app LIGHT Vanguard (ícone grande), ícone monocromático PNG na barra de status e a cor de destaque da marca.
+            - A permissão de notificações é solicitada uma vez na primeira abertura para não perder avisos de novos lançamentos; ainda pode ser ativada em Sobre.
+            - Adicionado botão "Testar notificação" em Sobre para verificar as notificações na hora.
+            - Melhorada a confiabilidade das notificações de lançamento em segundo plano e do fluxo de atualização APK integrado.
             <!-- /update-notes:pt -->
             <!-- update-notes:ru -->
-            - Добавлен Lab Plugin (Plugin Hub) на главный экран: установка ZIP-плагинов от любых разработчиков, customize.sh запускается при установке с полноэкранным живым логом терминала.
-            - Управление плагинами: включить/отключить, действие, re-ignite (post-fs-data + service), удаление и полноэкранный WebUI в стиле AxManager с мостами ksu/Axeron.
-            - Закреплённый ярлык "Vanguard Plugins" с собственной иконкой открывает отдельный Plugin Manager.
-            - Улучшена локализация на 9 языков.
+            - Уведомления обновлений FCM теперь показывают настоящую иконку приложения LIGHT Vanguard (большая иконка), монохромную PNG-иконку в строке состояния и фирменный акцентный цвет.
+            - Разрешение на уведомления запрашивается один раз при первом запуске, чтобы не пропустить новые релизы; его можно включить снова в разделе About.
+            - В разделе About добавлена кнопка «Проверить уведомления» для мгновенной проверки.
+            - Повышена надёжность фоновых уведомлений о релизах и встроенного процесса обновления APK.
             <!-- /update-notes:ru -->
           files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
 
