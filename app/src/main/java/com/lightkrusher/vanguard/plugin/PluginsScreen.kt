@@ -1,5 +1,6 @@
 package com.lightkrusher.vanguard.plugin
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Handler
@@ -76,7 +77,6 @@ fun PluginsScreen(
     var terminalOk by remember { mutableStateOf(true) }
     val logs = remember { mutableStateListOf<String>() }
     var pending by remember { mutableStateOf<PendingConfirm?>(null) }
-    var webUiTarget by remember { mutableStateOf<InstalledPlugin?>(null) }
 
     fun emit(line: String) {
         mainHandler.post {
@@ -285,7 +285,9 @@ fun PluginsScreen(
                                 refreshKey++
                                 busy = false
                                 if (ok) {
-                                    webUiTarget = list.firstOrNull { it.id == plugin.id } ?: plugin
+                                    runCatching {
+                                        context.startActivity(PluginWebUiActivity.intent(context, plugin.id))
+                                    }.onFailure { onNotify(ts("webuiFailed")) }
                                 } else {
                                     onNotify(ts("webuiFailed"))
                                 }
@@ -345,15 +347,6 @@ fun PluginsScreen(
         )
     }
 
-    webUiTarget?.let { target ->
-        PluginWebUiDialog(
-            plugin = target,
-            engine = engine,
-            lang = langCode,
-            onClose = { webUiTarget = null },
-            onNotify = onNotify
-        )
-    }
 }
 
 @Composable

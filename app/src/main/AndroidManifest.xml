@@ -33,6 +33,13 @@
             android:label="Vanguard Plugins"
             android:taskAffinity="${applicationId}.plugins" />
 
+        <activity
+            android:name=".plugin.PluginWebUiActivity"
+            android:exported="false"
+            android:label="Plugin WebUI"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
