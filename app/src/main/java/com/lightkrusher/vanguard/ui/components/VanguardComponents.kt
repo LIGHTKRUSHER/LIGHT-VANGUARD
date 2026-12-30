@@ -200,6 +200,8 @@ fun LearnMoreDialog(
             "es" -> "Paquete de juego objetivo"
             "pt" -> "Pacote de jogo alvo"
             "ru" -> "Целевой пакет игры"
+            "fil" -> "Target na package ng laro"
+            "vi" -> "Gói trò chơi mục tiêu"
             else -> "Paket game target"
         }
     }
@@ -307,7 +309,7 @@ verticalAlignment = Alignment.Top
 ) {
 Text("💡", fontSize = 15.sp)
 Text(
-text = compatNoteFor(title, strings.noteTxt, langCode),
+text = compatNoteFor("$tweakId $title", strings.noteTxt, langCode),
 fontSize = 12.5.sp,
 color = Color(0xFFFDE68A),
 lineHeight = 18.sp

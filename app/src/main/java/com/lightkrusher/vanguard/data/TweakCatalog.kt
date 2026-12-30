@@ -226,8 +226,22 @@ val VANGUARD_TWEAKS: List<TweakDef> = listOf(
 )
 )
 val PRESET_TWEAK_IDS: Map<String, Set<String>> = mapOf(
+"Battery" to setOf(
+"anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
+),
+"Power Save" to setOf(
+"anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
+),
 "Balanced" to setOf(
 "anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
+),
+"Balance" to setOf(
+"anim_scale", "cached_freezer", "wifi_scan_throttle", "ble_scan_off", "app_standby"
+),
+"Maximum" to setOf(
+"anim_scale", "refresh_rate", "pointer_speed", "window_blur",
+"fixed_perf", "adaptive_power", "low_power_off",
+"phantom_procs", "cached_freezer", "wifi_scan_throttle", "ble_scan_off"
 ),
 "Esports" to setOf(
 "anim_scale", "refresh_rate", "pointer_speed", "window_blur",

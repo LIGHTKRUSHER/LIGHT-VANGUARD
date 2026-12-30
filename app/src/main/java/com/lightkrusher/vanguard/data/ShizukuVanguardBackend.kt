@@ -97,6 +97,28 @@ class ShizukuVanguardBackend(private val context: Context) : VanguardBackend {
             "restore_done" -> "Сброс завершён ($a команд)."
             else -> a
         }
+        "fil" -> when (key) {
+            "catalog_ready" -> "Handa na ang katalogo ng $a tweak ($b)."
+            "shizuku_not_ready" -> "Hindi pa handa ang Shizuku ($a): $b"
+            "shizuku_not_running" -> "Hindi tumatakbo ang Shizuku app."
+            "shizuku_requesting" -> "Humihiling ng pahintulot sa Shizuku..."
+            "shizuku_granted" -> "Aktibo ang pahintulot ng Shizuku."
+            "shizuku_missing" -> "Hindi mahanap ang Shizuku: $a"
+            "preset_applied" -> "Naipatupad ang preset na $a ($b)."
+            "restore_done" -> "Tapos na ang pag-restore ($a command)."
+            else -> a
+        }
+        "vi" -> when (key) {
+            "catalog_ready" -> "Danh mục $a tinh chỉnh đã sẵn sàng ($b)."
+            "shizuku_not_ready" -> "Shizuku chưa sẵn sàng ($a): $b"
+            "shizuku_not_running" -> "Ứng dụng Shizuku chưa chạy."
+            "shizuku_requesting" -> "Đang yêu cầu quyền Shizuku..."
+            "shizuku_granted" -> "Quyền Shizuku đã được bật."
+            "shizuku_missing" -> "Không tìm thấy Shizuku: $a"
+            "preset_applied" -> "Đã áp dụng cấu hình $a ($b)."
+            "restore_done" -> "Đã khôi phục xong ($a lệnh)."
+            else -> a
+        }
         else -> when (key) {
             "catalog_ready" -> "Katalog $a tweak siap ($b)."
             "shizuku_not_ready" -> "Shizuku belum siap ($a): $b"
@@ -151,11 +173,10 @@ class ShizukuVanguardBackend(private val context: Context) : VanguardBackend {
                 String::class.java
             )
             method.isAccessible = true
-            val proc = method.invoke(null, arrayOf("sh", "-c", cmd), null, null) as Process
+            val proc = method.invoke(null, arrayOf("sh", "-c", "{ $cmd; } 2>&1"), null, null) as Process
             val out = BufferedReader(InputStreamReader(proc.inputStream)).readText().trim()
-            val err = BufferedReader(InputStreamReader(proc.errorStream)).readText().trim()
             val code = proc.waitFor()
-            val detail = listOf(out, err).filter { it.isNotEmpty() }.joinToString(" | ")
+            val detail = out
             if (code == 0) {
                 addLog("OK", if (detail.isEmpty()) cmd else "$cmd -> $detail")
                 true to detail
@@ -232,26 +253,33 @@ class ShizukuVanguardBackend(private val context: Context) : VanguardBackend {
         return ok
     }
 
-    override fun applyPreset(preset: String): Set<String> {
-        val target = PRESET_TWEAK_IDS[preset] ?: return activeIds.toSet()
+    override fun applyPreset(preset: String): Result<Set<String>> = runCatching {
+        val target = PRESET_TWEAK_IDS[preset]
+            ?: error("Unknown preset: $preset")
+        val failedIds = mutableListOf<String>()
 VANGUARD_TWEAKS.forEach { def ->
 val shouldEnable = def.id in target
 if (shouldEnable && def.id !in activeIds) {
-if (execShell(def.enableCmd).first) activeIds.add(def.id)
+if (execShell(def.enableCmd).first) activeIds.add(def.id) else failedIds.add(def.id)
 } else if (!shouldEnable && def.id in activeIds) {
-if (execShell(def.disableCmd).first) activeIds.remove(def.id)
+if (execShell(def.disableCmd).first) activeIds.remove(def.id) else failedIds.add(def.id)
 }
 }
 saveActive()
+require(failedIds.isEmpty()) {
+    "Could not apply tweaks: ${failedIds.joinToString()}"
+}
 addLog("INFO", tr("preset_applied", preset, "${activeIds.size}/${VANGUARD_TWEAKS.size}"))
-return activeIds.toSet()
+activeIds.toSet()
 }
 override fun restoreAll(): Int {
 var restored = 0
 VANGUARD_TWEAKS.forEach { def ->
-if (execShell(def.disableCmd).first) restored += 1
+if (execShell(def.disableCmd).first) {
+restored += 1
+activeIds.remove(def.id)
 }
-activeIds.clear()
+}
 saveActive()
 addLog("INFO", tr("restore_done", "$restored"))
 return restored
@@ -271,20 +299,33 @@ val arr = obj.getJSONArray("activeTweaks")
 val wanted = buildSet {
 for (i in 0 until arr.length()) add(arr.getString(i))
 }
+val knownIds = VANGUARD_TWEAKS.mapTo(mutableSetOf()) { it.id }
+val unknownIds = wanted - knownIds
+require(unknownIds.isEmpty()) { "Unknown tweak IDs: ${unknownIds.sorted().joinToString()}" }
+val failedIds = mutableListOf<String>()
 VANGUARD_TWEAKS.forEach { def ->
 if (def.id in wanted) {
-if (execShell(def.enableCmd).first) activeIds.add(def.id)
+if (execShell(def.enableCmd).first) activeIds.add(def.id) else failedIds.add(def.id)
 } else if (def.id in activeIds) {
-if (execShell(def.disableCmd).first) activeIds.remove(def.id)
+if (execShell(def.disableCmd).first) activeIds.remove(def.id) else failedIds.add(def.id)
 }
 }
 saveActive()
+require(failedIds.isEmpty()) {
+    "Could not apply tweaks: ${failedIds.joinToString()}"
+}
 activeIds.toSet()
 }
 override fun clearLogs() {
 synchronized(logs) { logs.clear() }
 }
-override fun runShellCommand(command: String) {
-execShell(command)
+override fun runShellCommand(command: String): Boolean = execShell(command).first
+override fun runShellCommandOutput(command: String): Result<String> {
+val (success, output) = execShell(command)
+return if (success) {
+    Result.success(output)
+} else {
+    Result.failure(IllegalStateException(output))
+}
 }
 }

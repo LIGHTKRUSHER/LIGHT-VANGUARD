@@ -3,14 +3,24 @@ name: Build APK
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish an APK release after a successful build
+        required: false
+        default: true
+        type: boolean
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,24 +31,257 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 9.6.1
 
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Read app version
+        id: ver
+        run: |
+          VERSION=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
+
+      - name: Decode release keystore from secret (base64)
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release-keystore.jks"
+          echo "Keystore release didekode ke $RUNNER_TEMP/release-keystore.jks"
+
+      - name: Sign APK with release keystore
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_DIR"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          mkdir -p output
+          "$BUILD_TOOLS_DIR/zipalign" -f -p 4 "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk" output/aligned.apk
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks "$RUNNER_TEMP/release-keystore.jks" \
+            --ks-key-alias "$RELEASE_KEY_ALIAS" \
+            --ks-pass pass:"$RELEASE_KEYSTORE_PASSWORD" \
+            --key-pass pass:"$RELEASE_KEY_PASSWORD" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk" \
+            output/aligned.apk
+          rm -f output/aligned.apk output/*.idsig
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LIGHT-Vanguard-v1.0.0
-          path: LIGHT-Vanguard-v1.0.0.apk
+          name: LIGHT-Vanguard-apk
+          path: LIGHT-Vanguard-v${{ steps.ver.outputs.version }}.apk
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check if release already exists
+        id: release_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ needs.build.outputs.version }}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: LIGHT-Vanguard-apk
+          path: release
 
       - name: Publish Release APK
+        if: steps.release_check.outputs.exists != 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: LIGHT Vanguard v1.0.0
-          files: LIGHT-Vanguard-v1.0.0.apk
-          
+          tag_name: v${{ needs.build.outputs.version }}
+          name: LIGHT Vanguard v${{ needs.build.outputs.version }}
+          body: |
+            <!-- update-notes:en -->
+            - FCM update notifications now show the real LIGHT Vanguard app icon (large icon), a monochrome PNG status-bar icon, and the brand accent color.
+            - Notification permission is requested once on first launch so new release alerts are never missed; it can still be enabled from About.
+            - Added a "Test Notification" button in About to verify update notifications instantly.
+            - Improved reliability of background release notifications and the built-in APK update flow.
+            <!-- /update-notes:en -->
+            <!-- update-notes:id -->
+            - Notifikasi update FCM sekarang tampil dengan ikon aplikasi LIGHT Vanguard asli (large icon), ikon status bar PNG monokrom, dan warna aksen brand.
+            - Izin notifikasi diminta sekali saat pertama buka agar info rilis baru tidak terlewat; tetap bisa diaktifkan dari About.
+            - Tombol "Tes Notifikasi" di About untuk langsung memastikan notifikasi update berfungsi.
+            - Peningkatan keandalan notifikasi rilis latar belakang dan alur update APK bawaan.
+            <!-- /update-notes:id -->
+            <!-- update-notes:fil -->
+            - Ang mga FCM update notification ay gumagamit na ng totoong LIGHT Vanguard app icon (large icon), monochrome PNG status-bar icon, at brand accent color.
+            - Hihingin nang isang beses ang notification permission sa unang pagbukas para hindi makaligtaan ang mga bagong release alert; maaari pa ring i-enable sa About.
+            - Nagdagdag ng "Test Notification" button sa About para agad masubukan ang update notifications.
+            - Mas pinahusay ang reliability ng background release notifications at built-in APK update flow.
+            <!-- /update-notes:fil -->
+            <!-- update-notes:vi -->
+            - Thông báo cập nhật FCM giờ hiển thị biểu tượng ứng dụng LIGHT Vanguard thật (large icon), biểu tượng thanh trạng thái PNG đơn sắc và màu nhấn thương hiệu.
+            - Quyền thông báo được hỏi một lần khi mở lần đầu để không bỏ lỡ thông báo phát hành mới; vẫn có thể bật lại trong About.
+            - Thêm nút "Thử thông báo" trong About để kiểm tra thông báo cập nhật ngay lập tức.
+            - Cải thiện độ tin cậy của thông báo phát hành nền và luồng cập nhật APK tích hợp.
+            <!-- /update-notes:vi -->
+            <!-- update-notes:ja -->
+            - FCM 更新通知で実際の LIGHT Vanguard アプリアイコン（ラージアイコン）、モノクロ PNG のステータスバーアイコン、ブランドアクセントカラーが表示されるようになりました。
+            - 初回起動時に通知権限を一度だけ要求し、新しいリリース通知を逃さないようにしました（About からも有効化可能）。
+            - About に「通知をテスト」ボタンを追加し、更新通知をすぐ確認できます。
+            - バックグラウンドのリリース通知と内蔵 APK 更新フローの信頼性を向上しました。
+            <!-- /update-notes:ja -->
+            <!-- update-notes:zh -->
+            - FCM 更新通知现在显示真实的 LIGHT Vanguard 应用图标（大图标）、单色 PNG 状态栏图标和品牌强调色。
+            - 首次启动时请求一次通知权限，避免错过新版本发布提醒；仍可在 About 中重新开启。
+            - 在 About 中新增“测试通知”按钮，可立即验证更新通知。
+            - 改进后台版本通知与内置 APK 更新流程的可靠性。
+            <!-- /update-notes:zh -->
+            <!-- update-notes:es -->
+            - Las notificaciones de actualización FCM ahora muestran el icono real de la app LIGHT Vanguard (icono grande), un icono monocromo PNG en la barra de estado y el color de acento de la marca.
+            - El permiso de notificaciones se solicita una vez al primer inicio para no perder avisos de nuevas versiones; sigue disponible en Acerca de.
+            - Se añadió un botón "Probar notificación" en Acerca de para verificar las notificaciones al instante.
+            - Mejorada la fiabilidad de las notificaciones de lanzamiento en segundo plano y del flujo de actualización APK integrado.
+            <!-- /update-notes:es -->
+            <!-- update-notes:pt -->
+            - As notificações de atualização FCM agora exibem o ícone real do app LIGHT Vanguard (ícone grande), ícone monocromático PNG na barra de status e a cor de destaque da marca.
+            - A permissão de notificações é solicitada uma vez na primeira abertura para não perder avisos de novos lançamentos; ainda pode ser ativada em Sobre.
+            - Adicionado botão "Testar notificação" em Sobre para verificar as notificações na hora.
+            - Melhorada a confiabilidade das notificações de lançamento em segundo plano e do fluxo de atualização APK integrado.
+            <!-- /update-notes:pt -->
+            <!-- update-notes:ru -->
+            - Уведомления обновлений FCM теперь показывают настоящую иконку приложения LIGHT Vanguard (большая иконка), монохромную PNG-иконку в строке состояния и фирменный акцентный цвет.
+            - Разрешение на уведомления запрашивается один раз при первом запуске, чтобы не пропустить новые релизы; его можно включить снова в разделе About.
+            - В разделе About добавлена кнопка «Проверить уведомления» для мгновенной проверки.
+            - Повышена надёжность фоновых уведомлений о релизах и встроенного процесса обновления APK.
+            <!-- /update-notes:ru -->
+          files: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
+
+      - name: Trigger update katalog LIGHT Repo
+        if: steps.release_check.outputs.exists != 'true'
+        env:
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          if [ -z "$SITE_DEPLOY_KEY" ]; then
+            echo "::warning::Secret SITE_DEPLOY_KEY belum diset; trigger katalog dilewati."
+            exit 0
+          fi
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SITE_DEPLOY_KEY" > "$HOME/.ssh/site_deploy_key"
+          chmod 600 "$HOME/.ssh/site_deploy_key"
+          ssh-keyscan -H github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null || true
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/site_deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          rm -rf "$RUNNER_TEMP/catalog-trigger"
+          git clone --depth 1 --branch catalog-trigger git@github.com:LIGHTKRUSHER/light-krusher-shizuku-repo.git "$RUNNER_TEMP/catalog-trigger"
+          cd "$RUNNER_TEMP/catalog-trigger"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --allow-empty -m "trigger: ${GITHUB_REPOSITORY} ${GITHUB_REF_NAME:-${GITHUB_SHA}}"
+          git push origin catalog-trigger
+
+      - name: Publish Release to Telegram Group
+        if: vars.TELEGRAM_AUTO == '1' && steps.release_check.outputs.exists != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          GH_TOKEN: ${{ github.token }}
+          APP_NAME: LIGHT Vanguard
+          RELEASE_TAG: v${{ needs.build.outputs.version }}
+          REPO_SLUG: ${{ github.repository }}
+          APK_PATH: release/LIGHT-Vanguard-v${{ needs.build.outputs.version }}.apk
+        run: python3 .github/scripts/telegram_release.py
+
+      - name: Check FCM configuration
+        id: fcm_check
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$FIREBASE_SA" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send FCM release notification
+        if: steps.fcm_check.outputs.enabled == 'true' && steps.release_check.outputs.exists != 'true'
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          node - <<'EOF'
+          const crypto = require('crypto');
+
+          (async () => {
+            const sa = JSON.parse(process.env.FIREBASE_SA);
+            const now = Math.floor(Date.now() / 1000);
+            const b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+            const header = b64({ alg: 'RS256', typ: 'JWT' });
+            const claim = b64({
+              iss: sa.client_email,
+              scope: 'https://www.googleapis.com/auth/firebase.messaging',
+              aud: sa.token_uri || 'https://oauth2.googleapis.com/token',
+              iat: now,
+              exp: now + 3600,
+            });
+            const unsigned = `${header}.${claim}`;
+            const signer = crypto.createSign('RSA-SHA256');
+            signer.update(unsigned);
+            const signature = signer.sign(sa.private_key).toString('base64url');
+            const assertion = `${unsigned}.${signature}`;
+
+            const tokenRes = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                assertion,
+              }),
+            });
+            const tokenData = await tokenRes.json();
+            if (!tokenRes.ok || !tokenData.access_token) {
+              throw new Error(`OAuth token error (${tokenRes.status}): ${JSON.stringify(tokenData)}`);
+            }
+
+            const fcmRes = await fetch(
+              `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${tokenData.access_token}`,
+                  'Content-Type': 'application/json; charset=UTF-8',
+                },
+                body: JSON.stringify({
+                  message: {
+                    topic: 'vanguard_releases',
+                    android: { priority: 'HIGH' },
+                    data: {
+                      version: process.env.RELEASE_VERSION,
+                      type: 'release_update',
+                    },
+                  },
+                }),
+              }
+            );
+            const fcmBody = await fcmRes.text();
+            if (!fcmRes.ok) {
+              throw new Error(`FCM send error (${fcmRes.status}): ${fcmBody}`);
+            }
+            console.log('FCM notification sent:', fcmBody);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

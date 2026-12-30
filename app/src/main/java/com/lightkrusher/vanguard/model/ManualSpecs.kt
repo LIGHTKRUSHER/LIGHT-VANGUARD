@@ -22,6 +22,8 @@ private fun lblOff(langCode: String, code: String): String = when (langCode) {
     "es" -> "Desactivado ($code)"
     "pt" -> "Desativado ($code)"
     "ru" -> "Выкл ($code)"
+    "fil" -> "Naka-off ($code)"
+    "vi" -> "Tắt ($code)"
     else -> "Mati ($code)"
 }
 
@@ -32,6 +34,8 @@ private fun lblOn(langCode: String, code: String): String = when (langCode) {
     "es" -> "Activado ($code)"
     "pt" -> "Ativado ($code)"
     "ru" -> "Вкл ($code)"
+    "fil" -> "Naka-on ($code)"
+    "vi" -> "Bật ($code)"
     else -> "Aktif ($code)"
 }
 
@@ -81,6 +85,8 @@ fun manualSpecFor(titleOrId: String, langCode: String = "id"): ManualSpec? {
                 "es" -> listOf("Retener (false)", "Normal (true)")
                 "pt" -> listOf("Reter (false)", "Normal (true)")
                 "ru" -> listOf("Удерж. (false)", "Обычно (true)")
+                "fil" -> listOf("Pigilan (false)", "Normal (true)")
+                "vi" -> listOf("Giữ (false)", "Bình thường (true)")
                 else -> listOf("Tahan (false)", "Normal (true)")
             },
             buildCommand = { v, _ ->
@@ -147,6 +153,8 @@ fun manualSpecFor(titleOrId: String, langCode: String = "id"): ManualSpec? {
                 "es" -> listOf("Limitar (1)", "Libre (0)")
                 "pt" -> listOf("Limitar (1)", "Livre (0)")
                 "ru" -> listOf("Огран. (1)", "Своб. (0)")
+                "fil" -> listOf("Limitado (1)", "Malaya (0)")
+                "vi" -> listOf("Giới hạn (1)", "Tự do (0)")
                 else -> listOf("Throttle (1)", "Bebas (0)")
             },
             buildCommand = { v, _ ->
@@ -186,8 +194,10 @@ fun manualSpecFor(titleOrId: String, langCode: String = "id"): ManualSpec? {
                 "es" -> listOf("Ejecutar TRIM")
                 "pt" -> listOf("Executar TRIM")
                 "ru" -> listOf("Запустить TRIM")
-else -> listOf("Jalankan TRIM")
-},
+                "fil" -> listOf("Patakbuhin ang TRIM")
+                "vi" -> listOf("Chạy TRIM")
+                else -> listOf("Jalankan TRIM")
+            },
 buildCommand = { _, _ -> "sm fstrim" }
 )
 k.contains("game_mode") || k.contains("mode game") || k.contains("game mode") ||
