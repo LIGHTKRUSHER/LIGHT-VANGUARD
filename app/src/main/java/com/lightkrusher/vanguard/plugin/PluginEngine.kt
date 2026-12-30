@@ -104,7 +104,8 @@ class PluginEngine(context: Context) {
                 String(Base64.decode(propB64.toString(), Base64.DEFAULT))
             }.getOrDefault("")
             val props = parseProp(propText)
-            val parsed = Regex("(\\w+)=(\\d)").findAll(flags).associate { it.groupValues[1] to it.groupValues[2] == "1" }
+            val parsed = Regex("(\\w+)=(\\d)").findAll(flags)
+                .associate { it.groupValues[1] to (it.groupValues[2] == "1") }
             val previous = old[id]
             result.add(
                 InstalledPlugin(
