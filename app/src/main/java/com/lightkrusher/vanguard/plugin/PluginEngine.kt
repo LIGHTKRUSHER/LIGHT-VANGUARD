@@ -220,9 +220,13 @@ class PluginEngine(context: Context) {
 
         onLine("> Running installer (customize.sh)")
         val script = ". ${q("$binDir/functions.sh")}; install_plugin ${if (autoEnable) "true" else "false"}"
+        val installEnv = envFor(earlyId) + mapOf(
+            "ZIPFILE" to remoteZip,
+            "MODID" to earlyId
+        )
         val res = ShellExec.run(
             script,
-            env = envFor(earlyId),
+            env = installEnv,
             dir = rootDir,
             timeoutSeconds = 240,
             onLine = onLine
