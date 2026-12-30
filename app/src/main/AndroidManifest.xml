@@ -27,6 +27,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".plugin.PluginManagerActivity"
+            android:exported="true"
+            android:label="Vanguard Plugins"
+            android:taskAffinity="${applicationId}.plugins" />
+
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
