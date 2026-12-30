@@ -72,6 +72,8 @@ import com.lightkrusher.vanguard.i18n.UiStrings
 import com.lightkrusher.vanguard.i18n.stringsFor
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
+import com.lightkrusher.vanguard.plugin.PluginEngine
+import com.lightkrusher.vanguard.plugin.PluginStrings
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import java.util.Locale
@@ -577,6 +579,11 @@ fun VanguardUniverseHome(
     val isShizukuReady = shizukuReady
     val detectedUid = if (shizukuReady) 2000 else -1
     val activeCount = remember(catalog) { catalog.count { it.active } }
+    val pluginList = remember {
+        runCatching { PluginEngine.get(context).store.load() }.getOrDefault(emptyList())
+    }
+    val activePluginCount = pluginList.count { it.enabled }
+    val latestPlugin = pluginList.maxByOrNull { it.installedAt } ?: pluginList.firstOrNull()
 
     fun onOpenDetailTab() = onNavigateTab(7)
     fun onOpenTweakItem(item: TweakItem) = onNavigateTab(7)
@@ -1096,6 +1103,92 @@ fontSize = 11.5.sp,
 lineHeight = 16.sp,
 modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp)
 )
+}
+// 5b. PLUGIN HUB (LAB) — akses cepat + info plugin terbaru
+Surface(
+shape = RoundedCornerShape(18.dp),
+color = colors.card,
+border = BorderStroke(1.dp, colors.accent.copy(alpha = 0.42f)),
+modifier = Modifier
+.fillMaxWidth()
+.clickable { onNavigateTab(12) }
+) {
+Row(
+modifier = Modifier.padding(horizontal = 13.dp, vertical = 12.dp),
+verticalAlignment = Alignment.CenterVertically,
+horizontalArrangement = Arrangement.spacedBy(11.dp)
+) {
+Box(
+modifier = Modifier
+.size(42.dp)
+.clip(RoundedCornerShape(13.dp))
+.background(colors.accent.copy(alpha = 0.18f)),
+contentAlignment = Alignment.Center
+) {
+Text(
+text = ">_",
+color = colors.accent,
+fontSize = 14.sp,
+fontWeight = FontWeight.ExtraBold
+)
+}
+Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+Text(
+text = PluginStrings.text(langCode, "title"),
+color = colors.text,
+fontSize = 14.sp,
+fontWeight = FontWeight.Bold
+)
+Surface(shape = RoundedCornerShape(6.dp), color = colors.accent2.copy(alpha = 0.18f)) {
+Text(
+text = PluginStrings.text(langCode, "homeBadge"),
+color = colors.accent2,
+fontSize = 8.5.sp,
+fontWeight = FontWeight.Bold,
+modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+)
+}
+}
+val summary = if (pluginList.isEmpty()) {
+PluginStrings.text(langCode, "homeEmpty")
+} else {
+PluginStrings.text(langCode, "homeSummary")
+.replaceFirst("%s", pluginList.size.toString())
+.replaceFirst("%s", activePluginCount.toString())
+}
+Text(text = summary, color = colors.muted, fontSize = 11.sp, lineHeight = 14.sp)
+if (latestPlugin != null) {
+val latest = buildString {
+append(latestPlugin.name)
+if (latestPlugin.version.isNotBlank()) append(" v${latestPlugin.version}")
+}
+Text(
+text = PluginStrings.text(langCode, "homeLatest")
+.replaceFirst("%s", latest),
+color = colors.accent,
+fontSize = 11.sp,
+fontWeight = FontWeight.SemiBold,
+maxLines = 1,
+overflow = TextOverflow.Ellipsis
+)
+}
+}
+Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+Text(
+text = PluginStrings.text(langCode, "homeOpen"),
+color = colors.accent,
+fontSize = 11.sp,
+fontWeight = FontWeight.Bold
+)
+Icon(
+imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+contentDescription = null,
+tint = colors.accent,
+modifier = Modifier.size(20.dp)
+)
+}
+}
 }
 // 6. BAGIAN FAVORIT
 Text(

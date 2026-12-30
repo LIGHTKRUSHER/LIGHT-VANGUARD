@@ -46,7 +46,12 @@ object PluginStrings {
         "shortcutAdded" to "Shortcut requested",
         "noAction" to "This plugin has no action.sh",
         "noWebUi" to "This plugin has no WebUI",
-        "authorBy" to "by"
+        "authorBy" to "by",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "No plugins yet • tap to install a ZIP",
+        "homeSummary" to "%s installed • %s active",
+        "homeLatest" to "Latest: %s",
+        "homeOpen" to "Open"
     )
 
     private val id = mapOf(
@@ -93,7 +98,12 @@ object PluginStrings {
         "shortcutAdded" to "Pintasan diminta",
         "noAction" to "Plugin ini tidak punya action.sh",
         "noWebUi" to "Plugin ini tidak punya WebUI",
-        "authorBy" to "oleh"
+        "authorBy" to "oleh",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Belum ada plugin • tap untuk install ZIP",
+        "homeSummary" to "%s terpasang • %s aktif",
+        "homeLatest" to "Terbaru: %s",
+        "homeOpen" to "Buka"
     )
 
     private val ja = mapOf(

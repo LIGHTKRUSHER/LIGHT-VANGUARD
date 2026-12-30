@@ -20,7 +20,7 @@ object PluginShortcut {
         val shortcut = ShortcutInfoCompat.Builder(context, SHORTCUT_ID)
             .setShortLabel("Vanguard Plugins")
             .setLongLabel("LIGHT Vanguard · Plugin Manager")
-            .setIcon(IconCompat.createWithResource(context, R.drawable.ic_launcher))
+            .setIcon(IconCompat.createWithResource(context, R.drawable.ic_plugin_manager))
             .setIntent(intent)
             .build()
         runCatching {
