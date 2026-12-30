@@ -83,7 +83,6 @@ import com.lightkrusher.vanguard.ui.screens.VanguardSpecialScreen
 import com.lightkrusher.vanguard.ui.screens.VanguardUniverseHome
 import com.lightkrusher.vanguard.ui.screens.VisualUiScreen
 import com.lightkrusher.vanguard.ui.screens.XposedShellScreen
-import com.lightkrusher.vanguard.plugin.PluginStrings
 import com.lightkrusher.vanguard.plugin.PluginsScreen
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
 import com.lightkrusher.vanguard.ui.theme.VanguardTheme
@@ -634,8 +633,7 @@ val tabs = listOf(
 8 to strings.navSystem,
 9 to strings.navLogs,
 10 to strings.navAbout,
-11 to gameLabText(effectiveLegacyLang, "tab"),
-12 to PluginStrings.text(effectiveLegacyLang, "tab")
+11 to gameLabText(effectiveLegacyLang, "tab")
 )
 Surface(
 shape = RoundedCornerShape(18.dp),

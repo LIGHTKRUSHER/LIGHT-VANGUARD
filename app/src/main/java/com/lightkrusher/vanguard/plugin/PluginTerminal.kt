@@ -49,6 +49,8 @@ fun PluginTerminalDialog(
     running: Boolean,
     doneLabel: String,
     closeLabel: String,
+    copyLabel: String,
+    copiedLabel: String,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
@@ -170,7 +172,7 @@ fun PluginTerminalDialog(
                             }
                         ) {
                             Text(
-                                text = if (copied) "✓ ${doneLabel}" else "Copy log",
+                                text = if (copied) "✓ $copiedLabel" else copyLabel,
                                 color = Color(0xFF67E8F9),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,

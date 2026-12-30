@@ -16,8 +16,8 @@ android {
         applicationId = "com.lightkrusher.vanguard"
         minSdk = 26
         targetSdk = 37
-        versionCode = 12
-        versionName = "1.0.6-test3"
+        versionCode = 13
+        versionName = "1.0.6-test4"
     }
 
     signingConfigs {

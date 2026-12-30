@@ -47,11 +47,15 @@ object PluginStrings {
         "noAction" to "This plugin has no action.sh",
         "noWebUi" to "This plugin has no WebUI",
         "authorBy" to "by",
+        "homeTitle" to "Lab Plugin",
         "homeBadge" to "LAB",
-        "homeEmpty" to "No plugins yet • tap to install a ZIP",
+        "homeEmpty" to "No plugins yet • tap to install ZIP",
         "homeSummary" to "%s installed • %s active",
         "homeLatest" to "Latest: %s",
-        "homeOpen" to "Open"
+        "homeOpen" to "Open",
+        "homeShortcut" to "Shortcut",
+        "copyLog" to "Copy log",
+        "copied" to "Copied"
     )
 
     private val id = mapOf(
@@ -99,11 +103,15 @@ object PluginStrings {
         "noAction" to "Plugin ini tidak punya action.sh",
         "noWebUi" to "Plugin ini tidak punya WebUI",
         "authorBy" to "oleh",
+        "homeTitle" to "Lab Plugin",
         "homeBadge" to "LAB",
         "homeEmpty" to "Belum ada plugin • tap untuk install ZIP",
         "homeSummary" to "%s terpasang • %s aktif",
         "homeLatest" to "Terbaru: %s",
-        "homeOpen" to "Buka"
+        "homeOpen" to "Buka",
+        "homeShortcut" to "Pintasan",
+        "copyLog" to "Salin log",
+        "copied" to "Disalin"
     )
 
     private val ja = mapOf(
@@ -123,7 +131,16 @@ object PluginStrings {
         "done" to "完了", "failed" to "失敗", "close" to "閉じる", "installOk" to "インストール完了",
         "enableOk" to "有効化しました", "disableOk" to "無効化しました", "actionOk" to "アクション完了",
         "uninstallOk" to "削除しました", "webuiFailed" to "WebUI の準備に失敗", "shortcutAdded" to "ショートカットを追加しました",
-        "noAction" to "このプラグインに action.sh はありません", "noWebUi" to "このプラグインに WebUI はありません", "authorBy" to "作"
+        "noAction" to "このプラグインに action.sh はありません", "noWebUi" to "このプラグインに WebUI はありません", "authorBy" to "作",
+        "homeTitle" to "ラボプラグイン",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "プラグインなし • タップしてZIPをインストール",
+        "homeSummary" to "%s 個インストール済み • %s 個有効",
+        "homeLatest" to "最新: %s",
+        "homeOpen" to "開く",
+        "homeShortcut" to "ショートカット",
+        "copyLog" to "ログをコピー",
+        "copied" to "コピー済み"
     )
 
     private val zh = mapOf(
@@ -143,7 +160,16 @@ object PluginStrings {
         "done" to "完成", "failed" to "失败", "close" to "关闭", "installOk" to "插件已安装",
         "enableOk" to "插件已启用", "disableOk" to "插件已停用", "actionOk" to "操作完成",
         "uninstallOk" to "插件已移除", "webuiFailed" to "WebUI 准备失败", "shortcutAdded" to "已添加快捷方式",
-        "noAction" to "该插件没有 action.sh", "noWebUi" to "该插件没有 WebUI", "authorBy" to "作者"
+        "noAction" to "该插件没有 action.sh", "noWebUi" to "该插件没有 WebUI", "authorBy" to "作者",
+        "homeTitle" to "实验室插件",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "暂无插件 • 点击安装 ZIP",
+        "homeSummary" to "已安装 %s 个 • 已启用 %s 个",
+        "homeLatest" to "最新: %s",
+        "homeOpen" to "打开",
+        "homeShortcut" to "快捷方式",
+        "copyLog" to "复制日志",
+        "copied" to "已复制"
     )
 
     private val es = mapOf(
@@ -163,7 +189,16 @@ object PluginStrings {
         "done" to "Listo", "failed" to "Falló", "close" to "Cerrar", "installOk" to "Plugin instalado",
         "enableOk" to "Plugin activado", "disableOk" to "Plugin desactivado", "actionOk" to "Acción terminada",
         "uninstallOk" to "Plugin eliminado", "webuiFailed" to "No se pudo preparar WebUI", "shortcutAdded" to "Acceso solicitado",
-        "noAction" to "Este plugin no tiene action.sh", "noWebUi" to "Este plugin no tiene WebUI", "authorBy" to "por"
+        "noAction" to "Este plugin no tiene action.sh", "noWebUi" to "Este plugin no tiene WebUI", "authorBy" to "por",
+        "homeTitle" to "Plugin de laboratorio",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Sin plugins • toca para instalar ZIP",
+        "homeSummary" to "%s instalados • %s activos",
+        "homeLatest" to "Último: %s",
+        "homeOpen" to "Abrir",
+        "homeShortcut" to "Acceso directo",
+        "copyLog" to "Copiar log",
+        "copied" to "Copiado"
     )
 
     private val pt = mapOf(
@@ -183,7 +218,16 @@ object PluginStrings {
         "done" to "Concluído", "failed" to "Falhou", "close" to "Fechar", "installOk" to "Plugin instalado",
         "enableOk" to "Plugin ativado", "disableOk" to "Plugin desativado", "actionOk" to "Ação concluída",
         "uninstallOk" to "Plugin removido", "webuiFailed" to "Falha ao preparar WebUI", "shortcutAdded" to "Atalho solicitado",
-        "noAction" to "Este plugin não tem action.sh", "noWebUi" to "Este plugin não tem WebUI", "authorBy" to "por"
+        "noAction" to "Este plugin não tem action.sh", "noWebUi" to "Este plugin não tem WebUI", "authorBy" to "por",
+        "homeTitle" to "Plugin de laboratório",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Nenhum plugin • toque para instalar ZIP",
+        "homeSummary" to "%s instalados • %s ativos",
+        "homeLatest" to "Mais recente: %s",
+        "homeOpen" to "Abrir",
+        "homeShortcut" to "Atalho",
+        "copyLog" to "Copiar log",
+        "copied" to "Copiado"
     )
 
     private val ru = mapOf(
@@ -203,7 +247,16 @@ object PluginStrings {
         "done" to "Готово", "failed" to "Ошибка", "close" to "Закрыть", "installOk" to "Плагин установлен",
         "enableOk" to "Плагин включён", "disableOk" to "Плагин отключён", "actionOk" to "Действие выполнено",
         "uninstallOk" to "Плагин удалён", "webuiFailed" to "Не удалось подготовить WebUI", "shortcutAdded" to "Ярлык запрошен",
-        "noAction" to "У плагина нет action.sh", "noWebUi" to "У плагина нет WebUI", "authorBy" to "от"
+        "noAction" to "У плагина нет action.sh", "noWebUi" to "У плагина нет WebUI", "authorBy" to "от",
+        "homeTitle" to "Лабораторные плагины",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Плагинов нет • нажмите, чтобы установить ZIP",
+        "homeSummary" to "Установлено: %s • Активно: %s",
+        "homeLatest" to "Последний: %s",
+        "homeOpen" to "Открыть",
+        "homeShortcut" to "Ярлык",
+        "copyLog" to "Копировать лог",
+        "copied" to "Скопировано"
     )
 
     private val fil = mapOf(
@@ -223,7 +276,16 @@ object PluginStrings {
         "done" to "Tapos", "failed" to "Bigo", "close" to "Isara", "installOk" to "Naka-install ang plugin",
         "enableOk" to "Gumagana ang plugin", "disableOk" to "Napatay ang plugin", "actionOk" to "Tapos ang aksyon",
         "uninstallOk" to "Naalis ang plugin", "webuiFailed" to "Hindi maihanda ang WebUI", "shortcutAdded" to "Hiniling ang shortcut",
-        "noAction" to "Walang action.sh ang plugin na ito", "noWebUi" to "Walang WebUI ang plugin na ito", "authorBy" to "ni"
+        "noAction" to "Walang action.sh ang plugin na ito", "noWebUi" to "Walang WebUI ang plugin na ito", "authorBy" to "ni",
+        "homeTitle" to "Lab Plugin",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Wala pang plugin • i-tap para mag-install ng ZIP",
+        "homeSummary" to "%s naka-install • %s aktibo",
+        "homeLatest" to "Pinakabago: %s",
+        "homeOpen" to "Buksan",
+        "homeShortcut" to "Shortcut",
+        "copyLog" to "Kopyahin ang log",
+        "copied" to "Nakopya"
     )
 
     private val vi = mapOf(
@@ -243,7 +305,16 @@ object PluginStrings {
         "done" to "Xong", "failed" to "Thất bại", "close" to "Đóng", "installOk" to "Đã cài plugin",
         "enableOk" to "Đã bật plugin", "disableOk" to "Đã tắt plugin", "actionOk" to "Hành động hoàn tất",
         "uninstallOk" to "Đã xóa plugin", "webuiFailed" to "Không chuẩn bị được WebUI", "shortcutAdded" to "Đã thêm lối tắt",
-        "noAction" to "Plugin này không có action.sh", "noWebUi" to "Plugin này không có WebUI", "authorBy" to "bởi"
+        "noAction" to "Plugin này không có action.sh", "noWebUi" to "Plugin này không có WebUI", "authorBy" to "bởi",
+        "homeTitle" to "Plugin phòng thí nghiệm",
+        "homeBadge" to "LAB",
+        "homeEmpty" to "Chưa có plugin • nhấn để cài ZIP",
+        "homeSummary" to "Đã cài %s • Đang bật %s",
+        "homeLatest" to "Mới nhất: %s",
+        "homeOpen" to "Mở",
+        "homeShortcut" to "Lối tắt",
+        "copyLog" to "Sao chép log",
+        "copied" to "Đã sao chép"
     )
 
     private val tables = mapOf(

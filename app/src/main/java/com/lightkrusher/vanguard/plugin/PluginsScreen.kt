@@ -339,6 +339,8 @@ fun PluginsScreen(
             running = terminalRunning,
             doneLabel = statusLabel,
             closeLabel = ts("close"),
+            copyLabel = ts("copyLog"),
+            copiedLabel = ts("copied"),
             onClose = { terminalVisible = false }
         )
     }

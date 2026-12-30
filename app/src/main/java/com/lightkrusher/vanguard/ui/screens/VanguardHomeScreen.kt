@@ -9,6 +9,7 @@ import android.os.Build
 import android.view.WindowManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -62,10 +63,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lightkrusher.vanguard.R
 import com.lightkrusher.vanguard.data.VanguardBackend
 import com.lightkrusher.vanguard.data.PRESET_TWEAK_IDS
 import com.lightkrusher.vanguard.i18n.UiStrings
@@ -73,6 +76,8 @@ import com.lightkrusher.vanguard.i18n.stringsFor
 import com.lightkrusher.vanguard.model.MotionMode
 import com.lightkrusher.vanguard.model.TweakItem
 import com.lightkrusher.vanguard.plugin.PluginEngine
+import com.lightkrusher.vanguard.plugin.PluginMiniButton
+import com.lightkrusher.vanguard.plugin.PluginShortcut
 import com.lightkrusher.vanguard.plugin.PluginStrings
 import com.lightkrusher.vanguard.ui.components.TabSafetyBanner
 import com.lightkrusher.vanguard.ui.theme.LocalVanguardColors
@@ -846,6 +851,98 @@ fontWeight = FontWeight.Bold
 }
 }
 }
+// 2b. LAB PLUGIN (LANGSUNG TERLIHAT DI BERANDA)
+Surface(
+shape = RoundedCornerShape(18.dp),
+color = colors.card,
+border = BorderStroke(1.dp, colors.accent.copy(alpha = 0.42f)),
+modifier = Modifier
+.fillMaxWidth()
+.clickable { onNavigateTab(12) }
+) {
+Column(
+modifier = Modifier.padding(13.dp),
+verticalArrangement = Arrangement.spacedBy(8.dp)
+) {
+Row(
+verticalAlignment = Alignment.CenterVertically,
+horizontalArrangement = Arrangement.spacedBy(11.dp)
+) {
+Image(
+painter = painterResource(R.drawable.ic_plugin_manager),
+contentDescription = null,
+modifier = Modifier.size(44.dp)
+)
+Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+Text(
+text = PluginStrings.text(langCode, "homeTitle"),
+color = colors.text,
+fontSize = 14.5.sp,
+fontWeight = FontWeight.Bold
+)
+Surface(shape = RoundedCornerShape(6.dp), color = colors.accent2.copy(alpha = 0.18f)) {
+Text(
+text = PluginStrings.text(langCode, "homeBadge"),
+color = colors.accent2,
+fontSize = 8.5.sp,
+fontWeight = FontWeight.Bold,
+modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+)
+}
+}
+val summary = if (pluginList.isEmpty()) {
+PluginStrings.text(langCode, "homeEmpty")
+} else {
+PluginStrings.text(langCode, "homeSummary")
+.replaceFirst("%s", pluginList.size.toString())
+.replaceFirst("%s", activePluginCount.toString())
+}
+Text(text = summary, color = colors.muted, fontSize = 11.sp, lineHeight = 14.sp)
+if (latestPlugin != null) {
+val latest = buildString {
+append(latestPlugin.name)
+if (latestPlugin.version.isNotBlank()) append(" v${latestPlugin.version}")
+}
+Text(
+text = PluginStrings.text(langCode, "homeLatest").replaceFirst("%s", latest),
+color = colors.accent,
+fontSize = 11.sp,
+fontWeight = FontWeight.SemiBold,
+maxLines = 1,
+overflow = TextOverflow.Ellipsis
+)
+}
+}
+Icon(
+imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+contentDescription = null,
+tint = colors.accent,
+modifier = Modifier.size(20.dp)
+)
+}
+Row(
+modifier = Modifier.fillMaxWidth(),
+verticalAlignment = Alignment.CenterVertically,
+horizontalArrangement = Arrangement.spacedBy(8.dp)
+) {
+PluginMiniButton(
+label = PluginStrings.text(langCode, "homeShortcut"),
+color = colors.accent2,
+filled = true
+) {
+PluginShortcut.requestPluginManagerShortcut(context)
+onNotify(PluginStrings.text(langCode, "shortcutAdded"))
+}
+Text(
+text = PluginStrings.text(langCode, "homeOpen") + " Plugin Hub",
+color = colors.muted,
+fontSize = 11.sp,
+fontWeight = FontWeight.SemiBold
+)
+}
+}
+}
 // 3. DEVICE HERO CARD + CIRCULAR HZ GAUGE (GAYA VOID)
 Surface(
 shape = RoundedCornerShape(22.dp),
@@ -1103,92 +1200,6 @@ fontSize = 11.5.sp,
 lineHeight = 16.sp,
 modifier = Modifier.padding(horizontal = 13.dp, vertical = 10.dp)
 )
-}
-// 5b. PLUGIN HUB (LAB) — akses cepat + info plugin terbaru
-Surface(
-shape = RoundedCornerShape(18.dp),
-color = colors.card,
-border = BorderStroke(1.dp, colors.accent.copy(alpha = 0.42f)),
-modifier = Modifier
-.fillMaxWidth()
-.clickable { onNavigateTab(12) }
-) {
-Row(
-modifier = Modifier.padding(horizontal = 13.dp, vertical = 12.dp),
-verticalAlignment = Alignment.CenterVertically,
-horizontalArrangement = Arrangement.spacedBy(11.dp)
-) {
-Box(
-modifier = Modifier
-.size(42.dp)
-.clip(RoundedCornerShape(13.dp))
-.background(colors.accent.copy(alpha = 0.18f)),
-contentAlignment = Alignment.Center
-) {
-Text(
-text = ">_",
-color = colors.accent,
-fontSize = 14.sp,
-fontWeight = FontWeight.ExtraBold
-)
-}
-Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-Text(
-text = PluginStrings.text(langCode, "title"),
-color = colors.text,
-fontSize = 14.sp,
-fontWeight = FontWeight.Bold
-)
-Surface(shape = RoundedCornerShape(6.dp), color = colors.accent2.copy(alpha = 0.18f)) {
-Text(
-text = PluginStrings.text(langCode, "homeBadge"),
-color = colors.accent2,
-fontSize = 8.5.sp,
-fontWeight = FontWeight.Bold,
-modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-)
-}
-}
-val summary = if (pluginList.isEmpty()) {
-PluginStrings.text(langCode, "homeEmpty")
-} else {
-PluginStrings.text(langCode, "homeSummary")
-.replaceFirst("%s", pluginList.size.toString())
-.replaceFirst("%s", activePluginCount.toString())
-}
-Text(text = summary, color = colors.muted, fontSize = 11.sp, lineHeight = 14.sp)
-if (latestPlugin != null) {
-val latest = buildString {
-append(latestPlugin.name)
-if (latestPlugin.version.isNotBlank()) append(" v${latestPlugin.version}")
-}
-Text(
-text = PluginStrings.text(langCode, "homeLatest")
-.replaceFirst("%s", latest),
-color = colors.accent,
-fontSize = 11.sp,
-fontWeight = FontWeight.SemiBold,
-maxLines = 1,
-overflow = TextOverflow.Ellipsis
-)
-}
-}
-Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-Text(
-text = PluginStrings.text(langCode, "homeOpen"),
-color = colors.accent,
-fontSize = 11.sp,
-fontWeight = FontWeight.Bold
-)
-Icon(
-imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-contentDescription = null,
-tint = colors.accent,
-modifier = Modifier.size(20.dp)
-)
-}
-}
 }
 // 6. BAGIAN FAVORIT
 Text(
